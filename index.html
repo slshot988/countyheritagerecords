@@ -206,7 +206,7 @@
         </div>
     </section>
 
-    <!-- MODULAR SECTION 3: NEWS (White Background - Coming Soon) -->
+<!-- MODULAR SECTION 3: NEWS (White Background - Auto-Populated up to 6 Posts) -->
     <section class="module-section module-white" id="news">
         <div class="module-inner">
             <div class="module-header">
@@ -214,8 +214,10 @@
                 <div class="module-divider"></div>
             </div>
 
-            <div class="news-coming-soon">
-                <p>Coming Soon</p>
+            <div class="modular-grid" id="newsGrid">
+                <div class="news-coming-soon">
+                    <p>Coming Soon</p>
+                </div>
             </div>
         </div>
     </section>
@@ -364,6 +366,47 @@
     });
 
     startAutoRotate();
+
+  // --- Dynamic News Feed Loader (Up to 6 Most Recent Posts) ---
+    async function loadRecentNews() {
+        const newsGrid = document.getElementById('newsGrid');
+        if (!newsGrid) return;
+
+        try {
+            const response = await fetch('/news/news.json', { cache: 'no-cache' });
+            if (!response.ok) return;
+
+            const posts = await response.json();
+            if (!Array.isArray(posts) || posts.length === 0) return;
+
+            const recentPosts = posts.slice(0, 6);
+
+            // Center single card nicely if only 1 post exists so far
+            newsGrid.classList.toggle('single-item', recentPosts.length === 1);
+
+            newsGrid.innerHTML = recentPosts.map(post => {
+                const safeTitle = post.title.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const safeDate = post.date.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const safeUrl = post.url || '/#news';
+                const safeImg = post.image || '/images/chrlogo.png';
+
+                return `
+                    <a href="${safeUrl}" class="square-card">
+                        <div class="square-art-wrap">
+                            <img src="${safeImg}" alt="${safeTitle}">
+                        </div>
+                        <h3 class="card-title">${safeTitle}</h3>
+                        <p class="card-subtitle">${safeDate}</p>
+                    </a>
+                `;
+            }).join('');
+        } catch (err) {
+            // Keeps "Coming Soon" fallback if news.json is unavailable
+            console.error('News feed error:', err);
+        }
+    }
+
+    loadRecentNews();
 </script>
 
 </body>
