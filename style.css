@@ -13,6 +13,7 @@
     --chr-text-muted: #5c5850;
     --chr-border-light: #e2dfd7;
     --header-height: 68px;
+    --site-max-width: 1200px;
 }
 
 * {
@@ -23,11 +24,12 @@
 
 html {
     scroll-behavior: smooth;
+    background-color: var(--chr-black);
 }
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--chr-white);
+    background-color: var(--chr-black);
     color: var(--chr-text-dark);
     line-height: 1.6;
     overflow-x: hidden;
@@ -35,7 +37,25 @@ body {
 }
 
 /* ==========================================================================
-   1. STICKY BLACK HEADER & SLIDE-OUT HAMBURGER NAVIGATION
+   1. PAGE SHELL (Full-Bleed on Phones/Portrait; Centered 1200px Frame on PC/Landscape)
+   ========================================================================== */
+.page-shell {
+    width: 100%;
+    margin: 0 auto;
+    background-color: var(--chr-white);
+}
+
+@media screen and (min-width: 900px) {
+    .page-shell {
+        max-width: var(--site-max-width);
+        border-left: 1px solid rgba(212, 195, 161, 0.2);
+        border-right: 1px solid rgba(212, 195, 161, 0.2);
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+    }
+}
+
+/* ==========================================================================
+   2. STICKY BLACK HEADER & SLIDE-OUT HAMBURGER NAVIGATION
    ========================================================================== */
 .site-header {
     position: fixed;
@@ -45,12 +65,20 @@ body {
     height: var(--header-height);
     background-color: var(--chr-black);
     color: var(--chr-white);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212, 195, 161, 0.2);
+}
+
+.header-inner {
+    position: relative;
+    width: 100%;
+    max-width: var(--site-max-width);
+    height: 100%;
+    margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 0 20px;
-    z-index: 1000;
-    border-bottom: 1px solid rgba(212, 195, 161, 0.2);
 }
 
 .hamburger-btn {
@@ -107,25 +135,29 @@ body {
     color: var(--chr-gold);
 }
 
-/* Slide-Out Drawer */
+/* Slide-Out Drawer aligned to left edge of centered shell */
 .nav-drawer {
     position: fixed;
     top: var(--header-height);
-    left: -290px;
+    left: max(0px, calc(50vw - (var(--site-max-width) / 2)));
     width: 280px;
     height: calc(100vh - var(--header-height));
     background-color: var(--chr-black);
     border-right: 1px solid rgba(212, 195, 161, 0.2);
+    border-left: 1px solid rgba(212, 195, 161, 0.2);
     padding: 32px 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: left 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform 0.32s cubic-bezier(0.25, 0.8, 0.25, 1), visibility 0.32s ease;
     z-index: 999;
 }
 
 .nav-drawer.open {
-    left: 0;
+    transform: translateX(0);
+    visibility: visible;
 }
 
 .nav-links {
@@ -164,7 +196,7 @@ body {
     position: fixed;
     inset: 0;
     top: var(--header-height);
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.65);
     z-index: 998;
 }
 
@@ -173,7 +205,7 @@ body {
 }
 
 /* ==========================================================================
-   2. 16:9 HERO BANNER CAROUSEL
+   3. TRUE 16:9 HERO BANNER CAROUSEL (Uncropped Full Frame)
    ========================================================================== */
 .hero-carousel {
     position: relative;
@@ -186,7 +218,6 @@ body {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 9;
-    max-height: 78vh;
 }
 
 .carousel-slide {
@@ -208,7 +239,7 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center top;
     display: block;
 }
 
@@ -267,7 +298,7 @@ body {
 }
 
 /* ==========================================================================
-   3. ALTERNATING MODULAR BANDS (White / Light Grey Editorial Sections)
+   4. ALTERNATING MODULAR BANDS (White / Light Grey Editorial Sections)
    ========================================================================== */
 .module-section {
     width: 100%;
@@ -314,7 +345,7 @@ body {
 }
 
 /* ==========================================================================
-   4. UNIFIED 3-WIDE DESKTOP / 1-WIDE MOBILE 1:1 GRIDS
+   5. UNIFIED 3-WIDE DESKTOP / 1-WIDE MOBILE 1:1 GRIDS
    ========================================================================== */
 .modular-grid {
     display: grid;
@@ -323,7 +354,6 @@ body {
     justify-items: center;
 }
 
-/* When only 1 card is present (e.g., Featured Music placeholder), center it cleanly */
 .modular-grid.single-item {
     grid-template-columns: 1fr;
 }
@@ -383,7 +413,7 @@ body {
 }
 
 /* ==========================================================================
-   5. NEWS COMING SOON PLACEHOLDER
+   6. NEWS COMING SOON PLACEHOLDER
    ========================================================================== */
 .news-coming-soon {
     text-align: center;
@@ -399,13 +429,14 @@ body {
 }
 
 /* ==========================================================================
-   6. BLACK FOOTER BAND
+   7. BLACK FOOTER BAND
    ========================================================================== */
 .site-footer {
     background-color: var(--chr-black);
     color: var(--chr-white);
     padding: 56px 24px 40px;
     text-align: center;
+    border-top: 1px solid rgba(212, 195, 161, 0.2);
 }
 
 .footer-brand {
@@ -466,7 +497,7 @@ body {
 }
 
 /* ==========================================================================
-   7. RESPONSIVE MOBILE ADJUSTMENTS (1-Wide Stack)
+   8. RESPONSIVE MOBILE ADJUSTMENTS (1-Wide Stack)
    ========================================================================== */
 @media screen and (max-width: 768px) {
     .modular-grid {
@@ -510,4 +541,10 @@ body {
     }
 
     .module-header {
-        margin-bottom: 32px
+        margin-bottom: 32px;
+    }
+
+    .module-header h2 {
+        font-size: 1.55rem;
+    }
+}
