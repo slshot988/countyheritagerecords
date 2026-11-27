@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <title>Rearview | Our County Line</title>
+
+    <link rel="stylesheet" href="/assets/squeeze.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WLW4XP09JZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WLW4XP09JZ');
+    </script>
+
+    <!-- Meta Pixel (County Heritage Records + Optional Artist Pixel) -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      
+      fbq('init', '1265745674887608');
+      // Optional Artist Meta Pixel: uncomment and replace ID if artist has their own pixel
+      // fbq('init', 'ARTIST_PIXEL_ID'); 
+      
+      fbq('track', 'PageView');
+    </script>
+    <noscript>
+      <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1265745674887608&ev=PageView&noscript=1"/>
+    </noscript>
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.countyheritagerecords.com/ourcountyline/rearview/">
+    <meta property="og:title" content="Our County Line | Rearview">
+    <meta property="og:description" content="Rock Country with Celtic Flare. Written with heart. Forged in the fire.">
+    <meta property="og:image" content="https://www.countyheritagerecords.com/ourcountyline/images/songpreview_rearview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Our County Line | Rearview">
+    <meta name="twitter:description" content="Rock Country with Celtic Flare. Written with heart. Forged in the fire.">
+    <meta name="twitter:image" content="https://www.countyheritagerecords.com/ourcountyline/images/songpreview_rearview.jpg">
+</head>
+<body>
+
+<div class="squeeze-container">
+    <img src="/ourcountyline/images/song_rearview.jpg" alt="Rearview by Our County Line" class="album-art">
+    <h1>Rearview</h1>
+    <p class="artist-name">Our County Line</p>
+
+    <!-- Spotify Button -->
+    <a href="https://open.spotify.com/track/5ux0A5bP1M1jAOKEcpX4Ph" 
+       class="btn spotify" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       onclick="fbq('track', 'ViewContent', {content_name: 'Rearview - Spotify', content_category: 'Our County Line'}); gtag('event', 'dsp_click', {event_category: 'engagement', event_label: 'rearview-spotify', artist_name: 'Our County Line', track_title: 'Rearview', platform: 'Spotify'});">
+       <i class="fab fa-spotify"></i> Listen on Spotify
+    </a>
+    
+    <!-- Apple Music Button -->
+    <a href="https://music.apple.com/us/song/rearview/6815695870" 
+       class="btn apple" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       onclick="fbq('track', 'ViewContent', {content_name: 'Rearview - Apple Music', content_category: 'Our County Line'}); gtag('event', 'dsp_click', {event_category: 'engagement', event_label: 'rearview-apple', artist_name: 'Our County Line', track_title: 'Rearview', platform: 'Apple Music'});">
+       <i class="fab fa-apple"></i> Listen on Apple Music
+    </a>
+
+    <!-- YouTube Music Button (Paste YouTube Music link into href="" to display) -->
+    <a href="" 
+       class="btn youtube" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       onclick="fbq('track', 'ViewContent', {content_name: 'Rearview - YouTube Music', content_category: 'Our County Line'}); gtag('event', 'dsp_click', {event_category: 'engagement', event_label: 'rearview-youtube-music', artist_name: 'Our County Line', track_title: 'Rearview', platform: 'YouTube Music'});">
+       <i class="fab fa-youtube"></i> Listen on YouTube Music
+    </a>
+
+    <footer class="chr-footer">
+        <a href="https://www.countyheritagerecords.com" target="_blank" rel="noopener">
+            Powered by County Heritage Records &bull; Launch your smart link
+        </a>
+    </footer>
+</div>
+
+<!-- Auto-hide any DSP button with a blank href -->
+<script>
+  document.querySelectorAll('.squeeze-container a.btn').forEach(el => {
+    const href = el.getAttribute('href');
+    if (!href || href.trim() === '') {
+      el.remove();
+    }
+  });
+</script>
+
+</body>
+</html>

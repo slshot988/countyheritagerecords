@@ -1,0 +1,214 @@
+/* /assets/artist.css - County Heritage Records Artist Link-in-Bio Hub */
+body {
+    background-color: #0d0c0a;
+    background-image: radial-gradient(circle at top center, rgba(255, 204, 153, 0.06) 0%, rgba(13, 12, 10, 1) 70%);
+    color: #d4c3a1;
+    font-family: 'Georgia', serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 35px 20px 30px;
+    text-align: center;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.link-tree-container {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* --- Profile Header --- */
+.link-tree-header {
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.link-tree-logo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 16px;
+    border: 2px solid rgba(212, 195, 161, 0.4);
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+.link-tree-title {
+    font-size: 1.8rem;
+    color: #d4c3a1;
+    letter-spacing: 2px;
+    margin: 0;
+    text-shadow: 0px 0px 15px rgba(255, 69, 0, 0.25);
+}
+
+.link-tree-handle {
+    font-size: 0.9rem;
+    color: #ffcc99;
+    opacity: 0.75;
+    margin-top: 6px;
+    letter-spacing: 1px;
+}
+
+/* --- Social Icon Row (Instagram, TikTok, X, Facebook) --- */
+.social-icons {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.social-icons:empty {
+    display: none;
+}
+
+.social-icons a {
+    color: #ffcc99;
+    font-size: 1.55rem;
+    padding: 8px 12px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    opacity: 0.85;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social-icons a:hover,
+.social-icons a:active {
+    opacity: 1;
+    color: #ffffff;
+    transform: scale(1.12);
+    text-shadow: 0px 0px 15px rgba(255, 69, 0, 0.7);
+}
+
+/* --- Pill Action Buttons --- */
+.link-funnel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 16px 48px;
+    margin-bottom: 15px;
+    border-radius: 50px;
+    border: none;
+    text-decoration: none;
+    font-family: 'Georgia', serif;
+    font-size: 1.05rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.link-btn i {
+    position: absolute;
+    left: 24px;
+    font-size: 1.3rem;
+}
+
+.link-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+/* Unified Platform Colors (Matches Our County Line links.html) */
+.btn-spotify {
+    background-color: #1DB954;
+    color: #ffffff;
+}
+
+.btn-apple {
+    background-color: #FC3C44;
+    color: #ffffff;
+}
+
+.btn-youtube {
+    background-color: #050505;
+    color: #ffffff;
+    border: 1px solid rgba(255, 0, 0, 0.5);
+    box-shadow: 0px 0px 15px rgba(255, 0, 0, 0.4);
+}
+
+.btn-youtube i {
+    color: #FF0000;
+}
+
+.btn-youtube:hover {
+    box-shadow: 0px 0px 25px rgba(255, 0, 0, 0.8);
+    border: 1px solid #FF0000;
+}
+
+.btn-store {
+    background-color: #24487a;
+    color: #ffffff;
+}
+
+.btn-website {
+    background-color: #3b2314;
+    color: #ffffff;
+    border: 1px solid rgba(212, 195, 161, 0.3);
+}
+
+/* --- Subtle Creator Footer --- */
+.chr-footer {
+    margin-top: 32px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.5px;
+    opacity: 0.55;
+    transition: opacity 0.25s ease;
+}
+
+.chr-footer:hover {
+    opacity: 0.95;
+}
+
+.chr-footer a {
+    color: #d4c3a1;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(212, 195, 161, 0.35);
+    padding-bottom: 2px;
+}
+
+.chr-footer a:hover {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+/* --- Mobile Adjustments --- */
+@media screen and (max-width: 480px) {
+    .link-tree-title {
+        font-size: 1.55rem;
+    }
+
+    .social-icons a {
+        font-size: 1.35rem;
+        padding: 6px 10px;
+    }
+
+    .link-btn {
+        font-size: 0.98rem;
+        padding: 15px 44px;
+    }
+}
