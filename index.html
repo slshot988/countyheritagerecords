@@ -1,55 +1,329 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>County Heritage Records</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      background-color: #141210;
-      color: #f3eee8;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      text-align: center;
-      padding: 2rem;
-    }
-    .container {
-      max-width: 540px;
-    }
-    .eyebrow {
-      font-size: 0.85rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #c59b6d;
-      margin-bottom: 1rem;
-    }
-    h1 {
-      font-size: 2.25rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      margin-bottom: 1rem;
-      line-height: 1.2;
-    }
-    p {
-      font-size: 1.05rem;
-      color: #b8b0a6;
-      line-height: 1.6;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>County Heritage Records | Independent Country Record Label</title>
+    <meta name="description" content="County Heritage Records is an independent country record label and publishing house featuring Our County Line, Shaw Creek, Dale T. Cunningham, and Amity Lancaster.">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.countyheritagerecords.com/">
+    <meta property="og:title" content="County Heritage Records">
+    <meta property="og:description" content="Independent country music written with heart and built to last.">
+    <meta property="og:image" content="https://www.countyheritagerecords.com/images/01carousel.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="County Heritage Records">
+    <meta name="twitter:description" content="Independent country music written with heart and built to last.">
+    <meta name="twitter:image" content="https://www.countyheritagerecords.com/images/01carousel.jpg">
+
+    <!-- Stylesheet & Font Awesome -->
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WLW4XP09JZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WLW4XP09JZ');
+    </script>
+
+    <!-- Meta Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      
+      fbq('init', '1265745674887608');
+      fbq('track', 'PageView');
+    </script>
+    <noscript>
+      <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1265745674887608&ev=PageView&noscript=1"/>
+    </noscript>
 </head>
 <body>
-  <div class="container">
-    <div class="eyebrow">Independent Country Label &amp; Publishing</div>
-    <h1>County Heritage Records</h1>
-    <p>Official home of Our County Line, Shaw Creek, Dale T. Cunningham, and Amity Lancaster. Full site coming soon.</p>
-  </div>
+
+<!-- ==========================================================================
+     STICKY BLACK HEADER & SLIDE-OUT NAVIGATION
+     ========================================================================== -->
+<header class="site-header">
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <a href="/" class="site-brand">County Heritage Records</a>
+</header>
+
+<nav class="nav-drawer" id="navDrawer" aria-label="Primary Navigation">
+    <ul class="nav-links">
+        <li><a href="#top" class="drawer-link">Home</a></li>
+        <li><a href="#music" class="drawer-link">Featured Music</a></li>
+        <li><a href="#artists" class="drawer-link">Label Artists</a></li>
+        <li><a href="#news" class="drawer-link">News</a></li>
+        <li><a href="/ourcountyline/" class="drawer-link">Our County Line</a></li>
+        <li><a href="#contact" class="drawer-link">Connect</a></li>
+    </ul>
+    <div class="nav-drawer-footer">
+        &copy; 2026 County Heritage Records
+    </div>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- ==========================================================================
+     16:9 HERO BANNER CAROUSEL
+     ========================================================================== -->
+<section class="hero-carousel" id="top" aria-label="Featured Highlights">
+    <div class="carousel-track">
+        <div class="carousel-slide active">
+            <img src="/images/01carousel.jpg" alt="County Heritage Records Featured Slide 1">
+        </div>
+        <div class="carousel-slide">
+            <img src="/images/02carousel.jpg" alt="County Heritage Records Featured Slide 2">
+        </div>
+        <div class="carousel-slide">
+            <img src="/images/03carousel.jpg" alt="County Heritage Records Featured Slide 3">
+        </div>
+        <div class="carousel-slide">
+            <img src="/images/04carousel.jpg" alt="County Heritage Records Featured Slide 4">
+        </div>
+        <div class="carousel-slide">
+            <img src="/images/05carousel.jpg" alt="County Heritage Records Featured Slide 5">
+        </div>
+        <div class="carousel-slide">
+            <img src="/images/06carousel.jpg" alt="County Heritage Records Featured Slide 6">
+        </div>
+        <div class="carousel-slide">
+            <img src="/images/07carousel.jpg" alt="County Heritage Records Featured Slide 7">
+        </div>
+
+        <button class="carousel-arrow carousel-prev" id="carouselPrev" aria-label="Previous Slide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-arrow carousel-next" id="carouselNext" aria-label="Next Slide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="carousel-dots" id="carouselDots">
+            <button class="carousel-dot active" data-slide="0" aria-label="Go to slide 1"></button>
+            <button class="carousel-dot" data-slide="1" aria-label="Go to slide 2"></button>
+            <button class="carousel-dot" data-slide="2" aria-label="Go to slide 3"></button>
+            <button class="carousel-dot" data-slide="3" aria-label="Go to slide 4"></button>
+            <button class="carousel-dot" data-slide="4" aria-label="Go to slide 5"></button>
+            <button class="carousel-dot" data-slide="5" aria-label="Go to slide 6"></button>
+            <button class="carousel-dot" data-slide="6" aria-label="Go to slide 7"></button>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     MODULAR SECTION 1: FEATURED MUSIC (White Background, 1:1 Box)
+     ========================================================================== -->
+<section class="module-section module-white" id="music">
+    <div class="module-inner">
+        <div class="module-header">
+            <h2>Featured Music</h2>
+            <div class="module-divider"></div>
+        </div>
+
+        <!-- Remove "single-item" class once you add a 2nd or 3rd release -->
+        <div class="modular-grid single-item">
+            <a href="/ourcountyline/rearview/" class="square-card">
+                <div class="square-art-wrap">
+                    <img src="/ourcountyline/images/song_rearview.jpg" alt="Rearview - Our County Line">
+                </div>
+                <h3 class="card-title">Rearview</h3>
+                <p class="card-subtitle">Our County Line</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     MODULAR SECTION 2: LABEL ARTISTS (Light Grey Background, 3-Wide Desktop / 1-Wide Mobile, 1:1 Boxes)
+     ========================================================================== -->
+<section class="module-section module-grey" id="artists">
+    <div class="module-inner">
+        <div class="module-header">
+            <h2>Label Artists</h2>
+            <div class="module-divider"></div>
+        </div>
+
+        <div class="modular-grid">
+            <!-- Our County Line -->
+            <a href="/ourcountyline/" class="square-card">
+                <div class="square-art-wrap">
+                    <img src="/ourcountyline/images/artist_ourcountyline.jpg" alt="Our County Line">
+                </div>
+                <h3 class="card-title">Our County Line</h3>
+                <span class="card-subtitle">Explore Links &rarr;</span>
+            </a>
+
+            <!-- Shaw Creek -->
+            <a href="#artists" class="square-card">
+                <div class="square-art-wrap">
+                    <img src="/shawcreek/images/artist_shawcreek.jpg" alt="Shaw Creek">
+                </div>
+                <h3 class="card-title">Shaw Creek</h3>
+                <span class="card-subtitle">Coming Soon</span>
+            </a>
+
+            <!-- Dale T. Cunningham -->
+            <a href="#artists" class="square-card">
+                <div class="square-art-wrap">
+                    <img src="/daletcunningham/images/artist_daletcunningham.jpg" alt="Dale T. Cunningham">
+                </div>
+                <h3 class="card-title">Dale T. Cunningham</h3>
+                <span class="card-subtitle">Coming Soon</span>
+            </a>
+
+            <!-- Amity Lancaster -->
+            <a href="#artists" class="square-card">
+                <div class="square-art-wrap">
+                    <img src="/amitylancaster/images/artist_amitylancaster.jpg" alt="Amity Lancaster">
+                </div>
+                <h3 class="card-title">Amity Lancaster</h3>
+                <span class="card-subtitle">Coming Soon</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     MODULAR SECTION 3: NEWS (White Background - Coming Soon)
+     ========================================================================== -->
+<section class="module-section module-white" id="news">
+    <div class="module-inner">
+        <div class="module-header">
+            <h2>News</h2>
+            <div class="module-divider"></div>
+        </div>
+
+        <div class="news-coming-soon">
+            <p>Coming Soon</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================================================
+     BLACK FOOTER BAND
+     ========================================================================== -->
+<footer class="site-footer" id="contact">
+    <div class="footer-brand">County Heritage Records</div>
+
+    <div class="footer-socials">
+        <a href="https://www.youtube.com/@OurCountyCountry" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+        </a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <i class="fab fa-tiktok"></i>
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <i class="fab fa-facebook"></i>
+        </a>
+    </div>
+
+    <div class="footer-nav">
+        <a href="#top">Home</a>
+        <a href="#music">Music</a>
+        <a href="#artists">Artists</a>
+        <a href="#news">News</a>
+    </div>
+
+    <p class="footer-copyright">&copy; 2026 County Heritage Records</p>
+</footer>
+
+<!-- ==========================================================================
+     INTERACTIVE SCRIPTS (Hamburger Drawer & 16:9 Carousel)
+     ========================================================================== -->
+<script>
+    // --- Hamburger Drawer Toggle ---
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navDrawer = document.getElementById('navDrawer');
+    const navOverlay = document.getElementById('navOverlay');
+    const drawerLinks = document.querySelectorAll('.drawer-link');
+
+    function toggleMenu(forceClose = false) {
+        const isOpen = forceClose ? false : !navDrawer.classList.contains('open');
+        navDrawer.classList.toggle('open', isOpen);
+        navOverlay.classList.toggle('open', isOpen);
+        hamburgerBtn.classList.toggle('active', isOpen);
+        hamburgerBtn.setAttribute('aria-expanded', isOpen);
+    }
+
+    hamburgerBtn.addEventListener('click', () => toggleMenu());
+    navOverlay.addEventListener('click', () => toggleMenu(true));
+    drawerLinks.forEach(link => link.addEventListener('click', () => toggleMenu(true)));
+
+    // --- 7-Slide 16:9 Carousel Controller ---
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll('.carousel-dot');
+    const prevBtn = document.getElementById('carouselPrev');
+    const nextBtn = document.getElementById('carouselNext');
+    let currentSlide = 0;
+    let slideInterval;
+
+    function showSlide(index) {
+        if (index >= slides.length) currentSlide = 0;
+        else if (index < 0) currentSlide = slides.length - 1;
+        else currentSlide = index;
+
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+    }
+
+    function nextSlide() {
+        showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+        showSlide(currentSlide - 1);
+    }
+
+    function startAutoRotate() {
+        slideInterval = setInterval(nextSlide, 5500);
+    }
+
+    function resetAutoRotate() {
+        clearInterval(slideInterval);
+        startAutoRotate();
+    }
+
+    nextBtn.addEventListener('click', () => {
+        nextSlide();
+        resetAutoRotate();
+    });
+
+    prevBtn.addEventListener('click', () => {
+        prevSlide();
+        resetAutoRotate();
+    });
+
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+            showSlide(parseInt(dot.getAttribute('data-slide'), 10));
+            resetAutoRotate();
+        });
+    });
+
+    const heroCarousel = document.querySelector('.hero-carousel');
+    heroCarousel.addEventListener('mouseenter', () => clearInterval(slideInterval));
+    heroCarousel.addEventListener('mouseleave', startAutoRotate);
+
+    startAutoRotate();
+</script>
+
 </body>
 </html>

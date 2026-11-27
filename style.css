@@ -1,0 +1,513 @@
+/* ==========================================================================
+   style.css - County Heritage Records Main Label Website
+   ========================================================================== */
+
+:root {
+    --chr-black: #0d0c0a;
+    --chr-charcoal: #1a1815;
+    --chr-gold: #d4c3a1;
+    --chr-gold-bright: #ffcc99;
+    --chr-white: #ffffff;
+    --chr-light-grey: #f4f3ef;
+    --chr-text-dark: #1c1b18;
+    --chr-text-muted: #5c5850;
+    --chr-border-light: #e2dfd7;
+    --header-height: 68px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--chr-white);
+    color: var(--chr-text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-top: var(--header-height);
+}
+
+/* ==========================================================================
+   1. STICKY BLACK HEADER & SLIDE-OUT HAMBURGER NAVIGATION
+   ========================================================================== */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    background-color: var(--chr-black);
+    color: var(--chr-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212, 195, 161, 0.2);
+}
+
+.hamburger-btn {
+    position: absolute;
+    left: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 44px;
+    height: 38px;
+    z-index: 1002;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--chr-white);
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.hamburger-btn:hover span {
+    background-color: var(--chr-gold-bright);
+}
+
+.hamburger-btn.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+.hamburger-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+.hamburger-btn.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+.site-brand {
+    font-family: 'Georgia', serif;
+    font-size: 1.35rem;
+    font-weight: normal;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--chr-white);
+    text-decoration: none;
+    text-align: center;
+    transition: color 0.25s ease;
+}
+
+.site-brand:hover {
+    color: var(--chr-gold);
+}
+
+/* Slide-Out Drawer */
+.nav-drawer {
+    position: fixed;
+    top: var(--header-height);
+    left: -290px;
+    width: 280px;
+    height: calc(100vh - var(--header-height));
+    background-color: var(--chr-black);
+    border-right: 1px solid rgba(212, 195, 161, 0.2);
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: left 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 999;
+}
+
+.nav-drawer.open {
+    left: 0;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.nav-links a {
+    font-family: 'Georgia', serif;
+    font-size: 1.15rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--chr-gold);
+    text-decoration: none;
+    display: block;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(212, 195, 161, 0.1);
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--chr-white);
+    padding-left: 8px;
+}
+
+.nav-drawer-footer {
+    font-size: 0.75rem;
+    color: rgba(212, 195, 161, 0.5);
+    letter-spacing: 1px;
+}
+
+.nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    top: var(--header-height);
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 998;
+}
+
+.nav-overlay.open {
+    display: block;
+}
+
+/* ==========================================================================
+   2. 16:9 HERO BANNER CAROUSEL
+   ========================================================================== */
+.hero-carousel {
+    position: relative;
+    width: 100%;
+    background-color: var(--chr-black);
+    overflow: hidden;
+}
+
+.carousel-track {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 78vh;
+}
+
+.carousel-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.75s ease-in-out;
+    display: block;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: rgba(13, 12, 10, 0.45);
+    color: var(--chr-white);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.carousel-arrow:hover {
+    background: var(--chr-black);
+    border-color: var(--chr-gold);
+    color: var(--chr-gold-bright);
+}
+
+.carousel-prev { left: 18px; }
+.carousel-next { right: 18px; }
+
+.carousel-dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 10px;
+}
+
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--chr-white);
+    background: rgba(13, 12, 10, 0.5);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.carousel-dot.active {
+    background: var(--chr-gold-bright);
+    border-color: var(--chr-gold-bright);
+    transform: scale(1.2);
+}
+
+/* ==========================================================================
+   3. ALTERNATING MODULAR BANDS (White / Light Grey Editorial Sections)
+   ========================================================================== */
+.module-section {
+    width: 100%;
+    padding: 72px 24px;
+}
+
+.module-white {
+    background-color: var(--chr-white);
+    color: var(--chr-text-dark);
+}
+
+.module-grey {
+    background-color: var(--chr-light-grey);
+    color: var(--chr-text-dark);
+    border-top: 1px solid var(--chr-border-light);
+    border-bottom: 1px solid var(--chr-border-light);
+}
+
+.module-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.module-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.module-header h2 {
+    font-family: 'Georgia', serif;
+    font-size: 2rem;
+    font-weight: normal;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--chr-black);
+    margin-bottom: 10px;
+}
+
+.module-divider {
+    width: 56px;
+    height: 2px;
+    background-color: #9c7c4c;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   4. UNIFIED 3-WIDE DESKTOP / 1-WIDE MOBILE 1:1 GRIDS
+   ========================================================================== */
+.modular-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+    justify-items: center;
+}
+
+/* When only 1 card is present (e.g., Featured Music placeholder), center it cleanly */
+.modular-grid.single-item {
+    grid-template-columns: 1fr;
+}
+
+.square-card {
+    width: 100%;
+    max-width: 320px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.25s ease;
+}
+
+.square-card:hover {
+    transform: translateY(-5px);
+}
+
+.square-art-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: var(--chr-black);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    margin-bottom: 16px;
+}
+
+.square-art-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.square-card:hover .square-art-wrap img {
+    transform: scale(1.03);
+}
+
+.card-title {
+    font-family: 'Georgia', serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    color: var(--chr-black);
+    margin-bottom: 4px;
+}
+
+.card-subtitle {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #8a6d3b;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   5. NEWS COMING SOON PLACEHOLDER
+   ========================================================================== */
+.news-coming-soon {
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.news-coming-soon p {
+    font-family: 'Georgia', serif;
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--chr-text-muted);
+}
+
+/* ==========================================================================
+   6. BLACK FOOTER BAND
+   ========================================================================== */
+.site-footer {
+    background-color: var(--chr-black);
+    color: var(--chr-white);
+    padding: 56px 24px 40px;
+    text-align: center;
+}
+
+.footer-brand {
+    font-family: 'Georgia', serif;
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--chr-white);
+    margin-bottom: 20px;
+}
+
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.footer-socials a {
+    color: var(--chr-white);
+    font-size: 1.4rem;
+    opacity: 0.85;
+    transition: color 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+}
+
+.footer-socials a:hover {
+    color: var(--chr-gold-bright);
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.footer-nav a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: color 0.2s ease;
+}
+
+.footer-nav a:hover {
+    color: var(--chr-gold-bright);
+}
+
+.footer-copyright {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   7. RESPONSIVE MOBILE ADJUSTMENTS (1-Wide Stack)
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    .modular-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .square-card {
+        max-width: 340px;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    :root {
+        --header-height: 60px;
+    }
+
+    .site-brand {
+        font-size: 1rem;
+        letter-spacing: 2px;
+        max-width: 72%;
+    }
+
+    .hamburger-btn {
+        left: 12px;
+        width: 38px;
+        height: 34px;
+    }
+
+    .carousel-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 0.9rem;
+    }
+
+    .carousel-prev { left: 10px; }
+    .carousel-next { right: 10px; }
+
+    .module-section {
+        padding: 48px 18px;
+    }
+
+    .module-header {
+        margin-bottom: 32px
