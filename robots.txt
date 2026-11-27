@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Allow: /news/
+Allow: /services/
+Allow: /about/
+
+# Keep artist link hubs and song squeeze pages out of search results
+Disallow: /ourcountyline/
+Disallow: /shawcreek/
+Disallow: /daletcunningham/
+Disallow: /amitylancaster/
+
+Sitemap: https://www.countyheritagerecords.com/sitemap.xml
