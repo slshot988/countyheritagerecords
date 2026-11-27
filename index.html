@@ -137,7 +137,7 @@
         </div>
     </section>
 
-    <!-- MODULAR SECTION 1: FEATURED MUSIC (White Background, 1:1 Box) -->
+<!-- MODULAR SECTION 1: FEATURED MUSIC (White Background - Auto-Populated up to 3 Releases) -->
     <section class="module-section module-white" id="music">
         <div class="module-inner">
             <div class="module-header">
@@ -145,8 +145,7 @@
                 <div class="module-divider"></div>
             </div>
 
-            <!-- Remove "single-item" class once you add a 2nd or 3rd release -->
-            <div class="modular-grid single-item">
+            <div class="modular-grid single-item" id="musicGrid">
                 <a href="/ourcountyline/rearview/" class="square-card">
                     <div class="square-art-wrap">
                         <img src="/ourcountyline/images/song_rearview.jpg" alt="Rearview - Our County Line">
@@ -366,6 +365,46 @@
     });
 
     startAutoRotate();
+
+  // --- Dynamic Featured Music Loader (Up to 3 Most Recent Releases) ---
+    async function loadFeaturedMusic() {
+        const musicGrid = document.getElementById('musicGrid');
+        if (!musicGrid) return;
+
+        try {
+            const response = await fetch('/music/music.json', { cache: 'no-cache' });
+            if (!response.ok) return;
+
+            const tracks = await response.json();
+            if (!Array.isArray(tracks) || tracks.length === 0) return;
+
+            const recentTracks = tracks.slice(0, 3);
+
+            // Keep single release centered; expand to 3-wide grid for 2–3 releases
+            musicGrid.classList.toggle('single-item', recentTracks.length === 1);
+
+            musicGrid.innerHTML = recentTracks.map(track => {
+                const safeTitle = track.title.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const safeArtist = track.artist.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const safeUrl = track.url || '/#music';
+                const safeImg = track.image || '/images/chrlogo.png';
+
+                return `
+                    <a href="${safeUrl}" class="square-card">
+                        <div class="square-art-wrap">
+                            <img src="${safeImg}" alt="${safeTitle} - ${safeArtist}">
+                        </div>
+                        <h3 class="card-title">${safeTitle}</h3>
+                        <p class="card-subtitle">${safeArtist}</p>
+                    </a>
+                `;
+            }).join('');
+        } catch (err) {
+            console.error('Featured music feed error:', err);
+        }
+    }
+
+    loadFeaturedMusic();
 
   // --- Dynamic News Feed Loader (Up to 6 Most Recent Posts) ---
     async function loadRecentNews() {
