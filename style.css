@@ -205,7 +205,7 @@ body {
 }
 
 /* ==========================================================================
-   3. TRUE 16:9 HERO BANNER CAROUSEL (Uncropped Full Frame)
+   3. TRUE 16:9 HERO BANNER CAROUSEL (Uncropped Full Frame + Pause Pill)
    ========================================================================== */
 .hero-carousel {
     position: relative;
@@ -271,22 +271,34 @@ body {
 .carousel-prev { left: 18px; }
 .carousel-next { right: 18px; }
 
-.carousel-dots {
+/* Carousel Indicator Dots + Pause/Play Control Pill */
+.carousel-controls {
     position: absolute;
     bottom: 14px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 10;
     display: flex;
-    gap: 10px;
+    align-items: center;
+    gap: 12px;
+    background: rgba(13, 12, 10, 0.55);
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.carousel-dots {
+    display: flex;
+    align-items: center;
+    gap: 9px;
 }
 
 .carousel-dot {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     border: 1px solid var(--chr-white);
-    background: rgba(13, 12, 10, 0.5);
+    background: transparent;
     cursor: pointer;
     transition: all 0.25s ease;
 }
@@ -295,6 +307,25 @@ body {
     background: var(--chr-gold-bright);
     border-color: var(--chr-gold-bright);
     transform: scale(1.2);
+}
+
+.carousel-pause-btn {
+    background: transparent;
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+    padding-left: 10px;
+    color: var(--chr-white);
+    font-size: 0.78rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+}
+
+.carousel-pause-btn:hover,
+.carousel-pause-btn.paused {
+    color: var(--chr-gold-bright);
 }
 
 /* ==========================================================================
@@ -497,7 +528,7 @@ body {
 }
 
 /* ==========================================================================
-   8. RESPONSIVE MOBILE ADJUSTMENTS (1-Wide Stack)
+   8. RESPONSIVE MOBILE ADJUSTMENTS (1-Wide Stack + Single-Line Header)
    ========================================================================== */
 @media screen and (max-width: 768px) {
     .modular-grid {
@@ -516,15 +547,17 @@ body {
     }
 
     .site-brand {
-        font-size: 1rem;
-        letter-spacing: 2px;
-        max-width: 72%;
+        font-size: clamp(0.76rem, 3.4vw, 0.98rem);
+        letter-spacing: 1.5px;
+        white-space: nowrap;
+        padding-left: 28px;
     }
 
     .hamburger-btn {
-        left: 12px;
-        width: 38px;
-        height: 34px;
+        left: 10px;
+        width: 36px;
+        height: 32px;
+        padding: 8px;
     }
 
     .carousel-arrow {
@@ -535,6 +568,12 @@ body {
 
     .carousel-prev { left: 10px; }
     .carousel-next { right: 10px; }
+
+    .carousel-controls {
+        bottom: 10px;
+        padding: 5px 12px;
+        gap: 10px;
+    }
 
     .module-section {
         padding: 48px 18px;

@@ -118,14 +118,19 @@
                 <i class="fas fa-chevron-right"></i>
             </button>
 
-            <div class="carousel-dots" id="carouselDots">
-                <button class="carousel-dot active" data-slide="0" aria-label="Go to slide 1"></button>
-                <button class="carousel-dot" data-slide="1" aria-label="Go to slide 2"></button>
-                <button class="carousel-dot" data-slide="2" aria-label="Go to slide 3"></button>
-                <button class="carousel-dot" data-slide="3" aria-label="Go to slide 4"></button>
-                <button class="carousel-dot" data-slide="4" aria-label="Go to slide 5"></button>
-                <button class="carousel-dot" data-slide="5" aria-label="Go to slide 6"></button>
-                <button class="carousel-dot" data-slide="6" aria-label="Go to slide 7"></button>
+            <div class="carousel-controls">
+                <div class="carousel-dots" id="carouselDots">
+                    <button class="carousel-dot active" data-slide="0" aria-label="Go to slide 1"></button>
+                    <button class="carousel-dot" data-slide="1" aria-label="Go to slide 2"></button>
+                    <button class="carousel-dot" data-slide="2" aria-label="Go to slide 3"></button>
+                    <button class="carousel-dot" data-slide="3" aria-label="Go to slide 4"></button>
+                    <button class="carousel-dot" data-slide="4" aria-label="Go to slide 5"></button>
+                    <button class="carousel-dot" data-slide="5" aria-label="Go to slide 6"></button>
+                    <button class="carousel-dot" data-slide="6" aria-label="Go to slide 7"></button>
+                </div>
+                <button class="carousel-pause-btn" id="carouselPauseBtn" aria-label="Pause Slideshow" title="Pause Slideshow">
+                    <i class="fas fa-pause"></i>
+                </button>
             </div>
         </div>
     </section>
@@ -266,13 +271,16 @@
     navOverlay.addEventListener('click', () => toggleMenu(true));
     drawerLinks.forEach(link => link.addEventListener('click', () => toggleMenu(true)));
 
-    // --- 7-Slide 16:9 Carousel Controller ---
+    // --- 7-Slide 16:9 Carousel Controller (8s Delay + Manual Pause) ---
     const slides = document.querySelectorAll('.carousel-slide');
     const dots = document.querySelectorAll('.carousel-dot');
     const prevBtn = document.getElementById('carouselPrev');
     const nextBtn = document.getElementById('carouselNext');
+    const pauseBtn = document.getElementById('carouselPauseBtn');
+    const SLIDE_DELAY = 8000; // 8 seconds per slide
     let currentSlide = 0;
-    let slideInterval;
+    let slideInterval = null;
+    let isUserPaused = false;
 
     function showSlide(index) {
         if (index >= slides.length) currentSlide = 0;
@@ -292,13 +300,39 @@
     }
 
     function startAutoRotate() {
-        slideInterval = setInterval(nextSlide, 5500);
+        if (isUserPaused) return;
+        clearInterval(slideInterval);
+        slideInterval = setInterval(nextSlide, SLIDE_DELAY);
+    }
+
+    function stopAutoRotate() {
+        clearInterval(slideInterval);
+        slideInterval = null;
     }
 
     function resetAutoRotate() {
-        clearInterval(slideInterval);
+        stopAutoRotate();
         startAutoRotate();
     }
+
+    pauseBtn.addEventListener('click', () => {
+        isUserPaused = !isUserPaused;
+        const icon = pauseBtn.querySelector('i');
+
+        if (isUserPaused) {
+            stopAutoRotate();
+            pauseBtn.classList.add('paused');
+            pauseBtn.setAttribute('aria-label', 'Play Slideshow');
+            pauseBtn.setAttribute('title', 'Play Slideshow');
+            icon.classList.replace('fa-pause', 'fa-play');
+        } else {
+            pauseBtn.classList.remove('paused');
+            pauseBtn.setAttribute('aria-label', 'Pause Slideshow');
+            pauseBtn.setAttribute('title', 'Pause Slideshow');
+            icon.classList.replace('fa-play', 'fa-pause');
+            startAutoRotate();
+        }
+    });
 
     nextBtn.addEventListener('click', () => {
         nextSlide();
@@ -317,9 +351,12 @@
         });
     });
 
+    // Pause temporarily on hover only if user hasn't manually paused
     const heroCarousel = document.querySelector('.hero-carousel');
-    heroCarousel.addEventListener('mouseenter', () => clearInterval(slideInterval));
-    heroCarousel.addEventListener('mouseleave', startAutoRotate);
+    heroCarousel.addEventListener('mouseenter', stopAutoRotate);
+    heroCarousel.addEventListener('mouseleave', () => {
+        if (!isUserPaused) startAutoRotate();
+    });
 
     startAutoRotate();
 </script>
