@@ -334,7 +334,7 @@ body {
     margin-top: 16px;
 }
 
-/* Behind the Artist Split Feature (3:4 Portrait + Bio Copy) */
+/* Behind the Artist Split Feature (Mandatory 3:4 Portrait + Bio Copy + Lightbox) */
 .creator-split {
     max-width: 960px;
     margin: 0 auto;
@@ -350,10 +350,24 @@ body {
     border-radius: 6px;
     padding: 12px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    margin: 0;
+    cursor: zoom-in;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .module-white .creator-photo-card {
     background-color: var(--chr-light-grey);
+}
+
+.creator-photo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.1);
+    border-color: rgba(138, 109, 59, 0.55);
+}
+
+.creator-photo-card:focus-visible {
+    outline: 2px solid var(--chr-accent);
+    outline-offset: 3px;
 }
 
 .creator-photo-frame {
@@ -370,6 +384,23 @@ body {
     height: 100%;
     object-fit: cover;
     object-position: center top;
+    transition: transform 0.35s ease;
+}
+
+.creator-photo-card:hover .creator-photo-frame img {
+    transform: scale(1.03);
+}
+
+.sr-only-caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 .creator-copy {
@@ -617,7 +648,7 @@ body {
     transform: scale(1.03);
 }
 
-/* Interactive Press Photo Lightbox Modal */
+/* Interactive Photo Lightbox Modal (Press Photos & Behind the Artist) */
 .photo-lightbox {
     position: fixed;
     inset: 0;
@@ -694,7 +725,8 @@ body {
 
 .photo-lightbox-caption {
     margin-top: 12px;
-    font-size: 0.94rem;
+    font-size: 0.96rem;
+    font-weight: 600;
     color: var(--chr-gold);
     line-height: 1.5;
 }
@@ -750,34 +782,70 @@ body {
     margin-bottom: 4px;
 }
 
+/* Centered & Stacked Contact Us Card */
 .contact-box {
-    max-width: 760px;
+    max-width: 680px;
     margin: 0 auto;
     background-color: var(--chr-light-grey);
     border: 1px solid var(--chr-border-light);
-    border-radius: 6px;
-    padding: 32px 24px;
+    border-radius: 8px;
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
+    gap: 24px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
 }
 
 .module-grey .contact-box {
     background-color: var(--chr-white);
 }
 
-.contact-box p {
-    margin-bottom: 12px;
+.contact-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.contact-kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--chr-accent);
+}
+
+.contact-value {
+    font-family: 'Georgia', serif;
+    font-size: 1.35rem;
+    color: var(--chr-black);
+}
+
+.contact-btn-stack {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 6px;
+    width: 100%;
 }
 
 .chr-btn {
-    display: inline-block;
-    margin-top: 8px;
-    padding: 13px 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 220px;
+    padding: 14px 26px;
     background-color: var(--chr-black);
     color: var(--chr-white);
     text-decoration: none;
     font-size: 0.84rem;
     font-weight: 700;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.4px;
     text-transform: uppercase;
     border-radius: 4px;
     border: 1px solid var(--chr-black);
@@ -790,8 +858,20 @@ body {
     border-color: var(--chr-accent);
 }
 
+.chr-btn-outline {
+    background-color: transparent;
+    color: var(--chr-black);
+    border: 1px solid var(--chr-black);
+}
+
+.chr-btn-outline:hover {
+    background-color: var(--chr-black);
+    border-color: var(--chr-black);
+    color: var(--chr-white);
+}
+
 /* ==========================================================================
-   6. BLACK FOOTER BAND & SCROLL-FOLLOWING BOLD SOCIAL DOCK
+   6. BLACK FOOTER BAND, FLOATING 1:1 WATERMARK & BOTTOM SOCIAL DOCK
    ========================================================================== */
 .site-footer {
     background-color: var(--chr-black);
@@ -831,7 +911,30 @@ body {
     color: var(--chr-white);
 }
 
-/* Bold Social Dock that stays clickable & hoverable as user scrolls */
+/* Floating 1:1 Logo Watermark (Inside EPK right edge on widescreen; bottom-left on mobile) */
+.epk-watermark-logo {
+    position: fixed;
+    bottom: 74px;
+    right: calc(max(0px, (100vw - var(--site-max-width)) / 2) + 18px);
+    width: 72px;
+    height: 72px;
+    aspect-ratio: 1 / 1;
+    z-index: 985;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.42;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+}
+
+.epk-watermark-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+
+/* Bold Social & DSP Dock that stays clickable & hoverable as user scrolls */
 .floating-social-dock {
     position: fixed;
     left: 0;
@@ -844,13 +947,13 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 28px;
+    gap: 24px;
     backdrop-filter: blur(6px);
 }
 
 .floating-social-dock a {
     color: var(--chr-white);
-    font-size: 1.75rem;
+    font-size: 1.7rem;
     line-height: 1;
     padding: 6px;
     transition: color 0.22s ease, transform 0.22s ease;
@@ -864,6 +967,12 @@ body {
 /* ==========================================================================
    7. RESPONSIVE MOBILE ADJUSTMENTS & NARROW 3:4 TOP HERO MODE
    ========================================================================== */
+@media screen and (max-width: 899px) {
+    .epk-watermark-logo {
+        right: 16px;
+    }
+}
+
 @media screen and (max-width: 820px) {
     .cards-grid-3 {
         grid-template-columns: 1fr;
@@ -929,6 +1038,15 @@ body {
         font-size: 0.74rem;
         letter-spacing: 0.5px;
     }
+
+    .contact-btn-stack {
+        flex-direction: column;
+    }
+
+    .chr-btn {
+        width: 100%;
+        max-width: 280px;
+    }
 }
 
 /* Narrow displays (Mobile & Tablet in Portrait): 3:4 hero stays at top and washes out on scroll */
@@ -975,12 +1093,22 @@ body {
         padding: 12px;
     }
 
+    .epk-watermark-logo {
+        left: 12px;
+        right: auto;
+        bottom: 66px;
+        width: 56px;
+        height: 56px;
+        opacity: 0.4;
+    }
+
     .floating-social-dock {
-        gap: 22px;
-        padding: 10px 12px;
+        gap: 16px;
+        padding: 10px 10px;
     }
 
     .floating-social-dock a {
-        font-size: 1.6rem;
+        font-size: 1.5rem;
+        padding: 5px;
     }
 }

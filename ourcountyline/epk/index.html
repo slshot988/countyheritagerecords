@@ -20,7 +20,7 @@
     <meta name="twitter:image" content="https://www.countyheritagerecords.com/ourcountyline/images/OCL169.jpg">
 
     <!-- Stylesheet & Font Awesome -->
-    <link rel="stylesheet" href="/assets/epk.css?v=8">
+    <link rel="stylesheet" href="/assets/epk.css?v=12">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Google Analytics -->
@@ -74,7 +74,7 @@
             <li><a href="#songs" class="drawer-link">5 Featured Songs</a></li>
             <li><a href="#press-photos" class="drawer-link">Press Photos</a></li>
             <li><a href="#contact-us" class="drawer-link">Contact Us</a></li>
-            <li><a href="#featured-video" class="drawer-link">Featured Video (YouTube)</a></li>
+            <li><a href="#featured-video" class="drawer-link">Featured Video</a></li>
             <li><a href="#performances" class="drawer-link">Performances</a></li>
             <li><a href="#awards" class="drawer-link">Awards</a></li>
             <li><a href="#behind-the-artist" class="drawer-link">Behind the Artist</a></li>
@@ -308,26 +308,38 @@
                 </div>
 
                 <div class="contact-box">
-                    <p><strong>Label &amp; Management:</strong> County Heritage Records</p>
-                    <p><strong>Press &amp; Booking Inquiries:</strong> Placeholder booking and media contact details</p>
-                    <a href="mailto:press@countyheritagerecords.com" class="chr-btn">Email Label &amp; Press</a>
+                    <div class="contact-group">
+                        <span class="contact-kicker">Record Label</span>
+                        <div class="contact-value">County Heritage Records</div>
+                    </div>
+
+                    <div class="contact-group">
+                        <span class="contact-kicker">Press Inquiries</span>
+                        <div class="contact-btn-stack">
+                            <a href="mailto:business@ourcountyline.com" class="chr-btn">
+                                <i class="fas fa-envelope"></i> Email Press
+                            </a>
+                            <a href="tel:+16146860888" class="chr-btn chr-btn-outline">
+                                <i class="fas fa-phone"></i> 614-686-0888
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 5. FEATURED VIDEO (YOUTUBE) -->
+        <!-- 5. FEATURED VIDEO -->
         <section class="module-section module-white" id="featured-video">
             <div class="module-inner">
                 <div class="module-header">
-                    <h2>Featured Video (YouTube)</h2>
+                    <h2>Featured Video</h2>
                     <div class="module-divider"></div>
-                    <p class="module-subhead">Official music video showcase</p>
                 </div>
 
                 <div class="video-embed-wrap">
                     <iframe
                         src="https://www.youtube.com/embed/R47vf3NqFXI"
-                        title="Our County Line Featured YouTube Video"
+                        title="Our County Line Featured Video"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerpolicy="strict-origin-when-cross-origin"
                         allowfullscreen>
@@ -390,11 +402,12 @@
                 </div>
 
                 <div class="creator-split">
-                    <div class="creator-photo-card">
+                    <figure class="creator-photo-card press-photo-trigger" role="button" tabindex="0" aria-label="Enlarge photo of Shaun Shotwell">
                         <div class="creator-photo-frame">
                             <img src="/ourcountyline/images/shaun01.jpeg" alt="Shaun Shotwell, Executive Producer for Our County Line and Director of County Heritage Records">
                         </div>
-                    </div>
+                        <figcaption class="sr-only-caption">Shaun Shotwell &bull; Executive Producer &amp; Director of County Heritage Records</figcaption>
+                    </figure>
 
                     <div class="creator-copy">
                         <p>While Caleb, Sadie, and Eliza give a face and a voice to the stories, the foundation of Our County Line is built entirely in the real world. Every lyric, melody, and production choice is driven by a singular human heartbeat and a hands-on approach to modern music creation.</p>
@@ -410,12 +423,10 @@
                 <div class="module-header">
                     <h2>AI Process and Disclosures</h2>
                     <div class="module-divider"></div>
-                    <p class="module-subhead">Transparent notes on creative workflow and tooling</p>
                 </div>
 
                 <div class="prose-block">
-                    <p>Placeholder AI process and disclosure statement detailing where human songwriting and direction end and where AI music or visual generation tools assist in production.</p>
-                    <p>Keep disclosures clear, accurate, and aligned with label and platform guidelines.</p>
+                    <p>Our County Line is a human-led, AI-enhanced studio project built on a hybrid creative workflow. Every song begins with 100% human-written lyrics and original creative direction, frequently incorporating live human vocal takes, melodies, and acoustic recordings that are then refined and arranged using modern AI production tools to create finished studio tracks.</p>
                 </div>
             </div>
         </section>
@@ -431,33 +442,44 @@
 
 </div>
 
-<!-- PRESS PHOTO LIGHTBOX MODAL -->
+<!-- FLOATING 1:1 LOGO WATERMARK -->
+<div class="epk-watermark-logo" aria-hidden="true">
+    <img src="/ourcountyline/images/ocltransparentlogo.png" alt="">
+</div>
+
+<!-- PHOTO LIGHTBOX MODAL (Press Photos & Behind the Artist) -->
 <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxCaption">
     <div class="photo-lightbox-dialog">
-        <button type="button" class="photo-lightbox-close" id="photoLightboxClose" aria-label="Close enlarged press photo">&times;</button>
+        <button type="button" class="photo-lightbox-close" id="photoLightboxClose" aria-label="Close enlarged photo">&times;</button>
         <img src="" alt="" class="photo-lightbox-img" id="photoLightboxImg">
         <p class="photo-lightbox-caption" id="photoLightboxCaption"></p>
     </div>
 </div>
 
-<!-- SCROLL-FOLLOWING BOLD SOCIAL ICONS -->
-<div class="floating-social-dock" aria-label="Our County Line Social Links">
-    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+<!-- SCROLL-FOLLOWING BOLD SOCIAL & STREAMING DOCK -->
+<div class="floating-social-dock" aria-label="Our County Line Social and Streaming Links">
+    <a href="https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb" target="_blank" rel="noopener noreferrer" aria-label="Spotify">
+        <i class="fab fa-spotify"></i>
+    </a>
+    <a href="https://music.apple.com/us/artist/our-county-line/1878001942" target="_blank" rel="noopener noreferrer" aria-label="Apple Music">
+        <i class="fab fa-apple"></i>
+    </a>
+    <a href="https://www.youtube.com/@OurCountyLine" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
         <i class="fab fa-youtube"></i>
     </a>
-    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+    <a href="https://www.instagram.com/ourcountyline/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
         <i class="fab fa-instagram"></i>
     </a>
-    <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+    <a href="https://www.tiktok.com/@ourcountyline" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
         <i class="fab fa-tiktok"></i>
     </a>
-    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+    <a href="https://www.facebook.com/OurCountyLine" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
         <i class="fab fa-facebook"></i>
     </a>
 </div>
 
 <!-- ==========================================================================
-     INTERACTIVE SCRIPTS (Drawer, Scroll Wash-Out Hero, & Press Photo Lightbox)
+     INTERACTIVE SCRIPTS (Drawer, Scroll Wash-Out Hero, & Photo Lightbox)
      ========================================================================== -->
 <script>
     // --- Hamburger Drawer Toggle ---
@@ -504,7 +526,7 @@
     window.addEventListener('resize', updateHeroWash);
     updateHeroWash();
 
-    // --- Press Photo Lightbox (Tap/Click to Expand, Click Off or Escape to Shrink Back) ---
+    // --- Photo Lightbox (Tap/Click to Expand, Click Off or Escape to Shrink Back) ---
     const photoTriggers = document.querySelectorAll('.press-photo-trigger');
     const photoLightbox = document.getElementById('photoLightbox');
     const photoLightboxImg = document.getElementById('photoLightboxImg');
