@@ -1,0 +1,808 @@
+/* ==========================================================================
+   /assets/epk.css - County Heritage Records Artist Electronic Press Kit (EPK)
+   ========================================================================== */
+
+:root {
+    --chr-black: #0d0c0a;
+    --chr-charcoal: #1a1815;
+    --chr-gold: #d4c3a1;
+    --chr-gold-bright: #ffcc99;
+    --chr-white: #ffffff;
+    --chr-light-grey: #f4f3ef;
+    --chr-text-dark: #1c1b18;
+    --chr-text-muted: #5c5850;
+    --chr-border-light: #e2dfd7;
+    --chr-accent: #8a6d3b;
+    --header-height: 68px;
+    --site-max-width: 1200px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--chr-black);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--chr-black);
+    color: var(--chr-text-dark);
+    line-height: 1.65;
+    overflow-x: hidden;
+    padding-top: var(--header-height);
+    padding-bottom: 84px;
+}
+
+/* ==========================================================================
+   1. PAGE SHELL (Full-Bleed on Phones/Portrait; Centered 1200px Frame on PC/Landscape)
+   ========================================================================== */
+.page-shell {
+    width: 100%;
+    margin: 0 auto;
+    background-color: var(--chr-white);
+}
+
+@media screen and (min-width: 900px) {
+    .page-shell {
+        max-width: var(--site-max-width);
+        border-left: 1px solid rgba(212, 195, 161, 0.2);
+        border-right: 1px solid rgba(212, 195, 161, 0.2);
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+    }
+}
+
+/* ==========================================================================
+   2. STICKY BLACK HEADER & SLIDE-OUT HAMBURGER NAVIGATION
+   ========================================================================== */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    background-color: var(--chr-black);
+    color: var(--chr-white);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212, 195, 161, 0.2);
+}
+
+.header-inner {
+    position: relative;
+    width: 100%;
+    max-width: var(--site-max-width);
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+}
+
+.hamburger-btn {
+    position: absolute;
+    left: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 44px;
+    height: 38px;
+    z-index: 1002;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--chr-white);
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.hamburger-btn:hover span {
+    background-color: var(--chr-gold-bright);
+}
+
+.hamburger-btn.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-btn.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+.site-brand {
+    font-family: 'Georgia', serif;
+    font-size: 1.35rem;
+    font-weight: normal;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--chr-white);
+    text-decoration: none;
+    text-align: center;
+    transition: color 0.25s ease;
+}
+
+.site-brand:hover {
+    color: var(--chr-gold);
+}
+
+/* Slide-Out Drawer aligned to left edge of centered shell */
+.nav-drawer {
+    position: fixed;
+    top: var(--header-height);
+    left: max(0px, calc(50vw - (var(--site-max-width) / 2)));
+    width: 290px;
+    height: calc(100vh - var(--header-height));
+    background-color: var(--chr-black);
+    border-right: 1px solid rgba(212, 195, 161, 0.2);
+    border-left: 1px solid rgba(212, 195, 161, 0.2);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform 0.32s cubic-bezier(0.25, 0.8, 0.25, 1), visibility 0.32s ease;
+    z-index: 999;
+}
+
+.nav-drawer.open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.nav-section-label {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(212, 195, 161, 0.65);
+    margin: 14px 0 6px;
+}
+
+.nav-section-label:first-child {
+    margin-top: 0;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-links a {
+    font-family: 'Georgia', serif;
+    font-size: 1.02rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--chr-gold);
+    text-decoration: none;
+    display: block;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(212, 195, 161, 0.1);
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active-page {
+    color: var(--chr-white);
+    padding-left: 8px;
+}
+
+.nav-drawer-footer {
+    font-size: 0.75rem;
+    color: rgba(212, 195, 161, 0.5);
+    letter-spacing: 1px;
+    padding-top: 18px;
+}
+
+.nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    top: var(--header-height);
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 998;
+}
+
+.nav-overlay.open {
+    display: block;
+}
+
+/* ==========================================================================
+   3. FULL-COLOR HERO WITH SCROLL WASH-OUT FADE
+   ========================================================================== */
+.epk-hero {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 290px;
+    max-height: 540px;
+    background-color: var(--chr-black);
+    overflow: hidden;
+}
+
+.epk-hero-wash {
+    width: 100%;
+    height: 100%;
+    opacity: var(--hero-opacity, 1);
+    filter: saturate(var(--hero-saturation, 1)) contrast(var(--hero-contrast, 1));
+    transform: translateY(var(--hero-shift, 0px)) scale(var(--hero-scale, 1));
+    transform-origin: center top;
+    transition: opacity 0.08s linear, filter 0.08s linear, transform 0.08s linear;
+    will-change: opacity, filter, transform;
+}
+
+.epk-hero-placeholder {
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(135deg, rgba(13, 12, 10, 0.82) 0%, rgba(138, 109, 59, 0.35) 55%, rgba(13, 12, 10, 0.9) 100%),
+        repeating-linear-gradient(
+            -45deg,
+            #1a1815,
+            #1a1815 14px,
+            #26221c 14px,
+            #26221c 28px
+        );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 28px 20px;
+    color: var(--chr-white);
+}
+
+.epk-hero-kicker {
+    font-size: 0.78rem;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: var(--chr-gold-bright);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.epk-hero-title {
+    font-family: 'Georgia', serif;
+    font-size: clamp(1.8rem, 4.4vw, 3rem);
+    font-weight: normal;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--chr-white);
+    margin-bottom: 10px;
+}
+
+.epk-hero-tagline {
+    max-width: 620px;
+    font-size: 1rem;
+    color: var(--chr-gold);
+}
+
+/* ==========================================================================
+   4. SECTION ORDER CONTROLLER BAR (Directly Below Hero)
+   ========================================================================== */
+.epk-order-bar {
+    background-color: var(--chr-charcoal);
+    color: var(--chr-white);
+    border-bottom: 1px solid rgba(212, 195, 161, 0.25);
+    padding: 16px 24px;
+}
+
+.epk-order-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.epk-order-label {
+    font-size: 0.82rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--chr-gold);
+    font-weight: 700;
+}
+
+.epk-order-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.order-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(212, 195, 161, 0.35);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    color: var(--chr-white);
+}
+
+.order-chip-name {
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+.order-move-btn {
+    background: transparent;
+    border: 1px solid rgba(212, 195, 161, 0.45);
+    color: var(--chr-gold-bright);
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 0.72rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.order-move-btn:hover:not(:disabled) {
+    background-color: var(--chr-gold-bright);
+    color: var(--chr-black);
+}
+
+.order-move-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.order-reset-btn {
+    background: transparent;
+    border: 1px solid var(--chr-gold);
+    color: var(--chr-gold);
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.order-reset-btn:hover {
+    background-color: var(--chr-gold);
+    color: var(--chr-black);
+}
+
+/* ==========================================================================
+   5. ALTERNATING MODULAR BANDS (White / Light Grey Editorial Sections)
+   ========================================================================== */
+#epk-sections-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.module-section {
+    width: 100%;
+    padding: 64px 24px;
+    scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+.module-white {
+    background-color: var(--chr-white);
+    color: var(--chr-text-dark);
+}
+
+.module-grey {
+    background-color: var(--chr-light-grey);
+    color: var(--chr-text-dark);
+    border-top: 1px solid var(--chr-border-light);
+    border-bottom: 1px solid var(--chr-border-light);
+}
+
+.module-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.module-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.module-header h2 {
+    font-family: 'Georgia', serif;
+    font-size: 1.85rem;
+    font-weight: normal;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--chr-black);
+    margin-bottom: 10px;
+}
+
+.module-header p.module-subhead {
+    max-width: 680px;
+    margin: 14px auto 0;
+    font-size: 1rem;
+    color: var(--chr-text-muted);
+}
+
+.module-divider {
+    width: 56px;
+    height: 2px;
+    background-color: #9c7c4c;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   6. BIO, SONGS, PRESS PHOTOS, VIDEO, PERFORMANCES, AWARDS & DISCLOSURES
+   ========================================================================== */
+.prose-block {
+    max-width: 780px;
+    margin: 0 auto;
+    font-size: 1.04rem;
+    color: var(--chr-text-dark);
+    text-align: center;
+}
+
+.prose-block p + p {
+    margin-top: 16px;
+}
+
+.song-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.song-card {
+    background-color: var(--chr-light-grey);
+    border: 1px solid var(--chr-border-light);
+    border-radius: 6px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.module-grey .song-card {
+    background-color: var(--chr-white);
+}
+
+.song-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+}
+
+.song-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--chr-black);
+    color: var(--chr-gold-bright);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.song-title {
+    font-family: 'Georgia', serif;
+    font-size: 1.15rem;
+    color: var(--chr-black);
+}
+
+.song-note {
+    font-size: 0.88rem;
+    color: var(--chr-text-muted);
+}
+
+.streaming-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.stream-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: 4px;
+    background-color: var(--chr-black);
+    color: var(--chr-white);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.stream-btn:hover {
+    background-color: var(--chr-accent);
+    transform: translateY(-1px);
+}
+
+.cards-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.epk-card {
+    background-color: var(--chr-white);
+    border: 1px solid var(--chr-border-light);
+    border-radius: 6px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.module-white .epk-card {
+    background-color: var(--chr-light-grey);
+}
+
+.photo-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
+    border: 1px dashed rgba(138, 109, 59, 0.65);
+    background: linear-gradient(145deg, #e9e5dc, #f8f6f0);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    margin-bottom: 14px;
+    color: var(--chr-text-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.photo-placeholder i {
+    font-size: 1.5rem;
+    color: var(--chr-accent);
+    margin-bottom: 8px;
+}
+
+.video-placeholder {
+    max-width: 780px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+    border: 2px dashed var(--chr-accent);
+    background: linear-gradient(135deg, #1a1815, #2b261f);
+    color: var(--chr-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    text-align: center;
+    gap: 12px;
+}
+
+.video-placeholder i {
+    font-size: 3rem;
+    color: var(--chr-gold-bright);
+}
+
+.epk-item-list {
+    list-style: none;
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.epk-item-row {
+    background-color: var(--chr-white);
+    border: 1px solid var(--chr-border-light);
+    border-radius: 6px;
+    padding: 18px 22px;
+    text-align: left;
+}
+
+.module-white .epk-item-row {
+    background-color: var(--chr-light-grey);
+}
+
+.epk-item-row strong {
+    display: block;
+    font-family: 'Georgia', serif;
+    font-size: 1.08rem;
+    color: var(--chr-black);
+    margin-bottom: 4px;
+}
+
+.contact-box {
+    max-width: 680px;
+    margin: 0 auto;
+    background-color: var(--chr-light-grey);
+    border: 1px solid var(--chr-border-light);
+    border-radius: 6px;
+    padding: 32px 24px;
+    text-align: center;
+}
+
+.module-grey .contact-box {
+    background-color: var(--chr-white);
+}
+
+.contact-box p {
+    margin-bottom: 12px;
+}
+
+.chr-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 13px 26px;
+    background-color: var(--chr-black);
+    color: var(--chr-white);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    border: 1px solid var(--chr-black);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.chr-btn:hover {
+    background-color: var(--chr-accent);
+    border-color: var(--chr-accent);
+}
+
+/* ==========================================================================
+   7. BLACK FOOTER BAND & SCROLL-FOLLOWING BOLD SOCIAL DOCK
+   ========================================================================== */
+.site-footer {
+    background-color: var(--chr-black);
+    color: var(--chr-white);
+    padding: 48px 24px 36px;
+    text-align: center;
+    border-top: 1px solid rgba(212, 195, 161, 0.2);
+}
+
+.footer-powered {
+    font-family: 'Georgia', serif;
+    font-size: 1.15rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--chr-gold);
+    margin-bottom: 14px;
+}
+
+.footer-copyright {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.footer-report-link {
+    display: inline-block;
+    font-size: 0.76rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--chr-gold-bright);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.footer-report-link:hover {
+    color: var(--chr-white);
+}
+
+/* Bold Social Dock that stays clickable & hoverable as user scrolls */
+.floating-social-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 990;
+    background-color: rgba(13, 12, 10, 0.95);
+    border-top: 1px solid rgba(212, 195, 161, 0.35);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    backdrop-filter: blur(6px);
+}
+
+.floating-social-dock a {
+    color: var(--chr-white);
+    font-size: 1.75rem;
+    line-height: 1;
+    padding: 6px;
+    transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.floating-social-dock a:hover {
+    color: var(--chr-gold-bright);
+    transform: translateY(-3px) scale(1.08);
+}
+
+/* ==========================================================================
+   8. RESPONSIVE MOBILE ADJUSTMENTS
+   ========================================================================== */
+@media screen and (max-width: 820px) {
+    .cards-grid-3 {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        margin: 0 auto;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    :root {
+        --header-height: 60px;
+    }
+
+    .site-brand {
+        font-size: clamp(0.76rem, 3.4vw, 0.98rem);
+        letter-spacing: 1.5px;
+        white-space: nowrap;
+        padding-left: 28px;
+    }
+
+    .hamburger-btn {
+        left: 10px;
+        width: 36px;
+        height: 32px;
+        padding: 8px;
+    }
+
+    .epk-hero {
+        aspect-ratio: 4 / 3;
+        min-height: 260px;
+    }
+
+    .module-section {
+        padding: 46px 18px;
+    }
+
+    .module-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .floating-social-dock {
+        gap: 22px;
+        padding: 10px 12px;
+    }
+
+    .floating-social-dock a {
+        font-size: 1.6rem;
+    }
+}
