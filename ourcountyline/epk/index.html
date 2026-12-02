@@ -20,7 +20,7 @@
     <meta name="twitter:image" content="https://www.countyheritagerecords.com/ourcountyline/images/OCL169.jpg">
 
     <!-- Stylesheet & Font Awesome -->
-    <link rel="stylesheet" href="/assets/epk.css">
+    <link rel="stylesheet" href="/assets/epk.css?v=3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Google Analytics -->
@@ -102,15 +102,17 @@
     <!-- 16:9 WIDESCREEN HERO / 3:4 NARROW FIXED WASH-OUT BACKDROP -->
     <section class="epk-hero" id="top" aria-label="Our County Line Hero">
         <div class="epk-hero-wash" id="heroWash">
-            <img src="/ourcountyline/images/OCL169.jpg" alt="Our County Line Widescreen Hero" class="hero-img-landscape">
-            <img src="/ourcountyline/images/ocl34.jpg" alt="Our County Line Portrait Hero" class="hero-img-portrait">
+            <picture>
+                <source media="(max-width: 767px) and (orientation: portrait), (max-width: 767px) and (max-aspect-ratio: 1/1), (max-width: 640px)" srcset="/ourcountyline/images/ocl34.jpg">
+                <img src="/ourcountyline/images/OCL169.jpg" alt="Our County Line Hero">
+            </picture>
         </div>
     </section>
 
     <!-- EPK SECTIONS -->
     <main id="epk-sections-container">
 
-        <!-- 1. ARTIST BIO -->
+        <!-- 1. ARTIST BIO (699 Characters) -->
         <section class="module-section module-white" id="bio">
             <div class="module-inner">
                 <div class="module-header">
@@ -119,8 +121,7 @@
                     <p class="module-subhead">Our County Line on County Heritage Records</p>
                 </div>
                 <div class="prose-block">
-                    <p>Placeholder artist biography for Our County Line. Introduce the group's storytelling roots, vocal chemistry, and signature country sound built around real-life themes of home, season changes, and small-town loyalty.</p>
-                    <p>Replace this copy with the finalized press bio for media kits, radio programming notes, festival buyers, and playlist curators.</p>
+                    <p>Our County Line blends gritty rock, Scottish Highland folk, and American Heartland country into a raw, story-driven catalog anchored by a human heartbeat. Fronted by three distinct performing personas—Telecaster-driven anchor Caleb Thorne, acoustic vocalist Sadie Vale, and fiery fiddler Eliza Morris—the project turns working-class resilience, family loyalty, and hard-won hope into anthems built to last. Behind the music, Ohio composer and County Heritage Records executive producer Shaun Shotwell writes the lyrics and foundational melodies, uniting traditional acoustic roots with modern hybrid production to give real stories an unforgettable voice.</p>
                 </div>
             </div>
         </section>
@@ -144,9 +145,9 @@
                             </div>
                         </div>
                         <div class="streaming-btns">
-                            <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="stream-btn"><i class="fab fa-spotify"></i> Spotify</a>
-                            <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer" class="stream-btn"><i class="fab fa-apple"></i> Apple</a>
-                            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="stream-btn"><i class="fab fa-youtube"></i> YouTube</a>
+                            <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="stream-btn spotify"><i class="fab fa-spotify"></i> Spotify</a>
+                            <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer" class="stream-btn apple"><i class="fab fa-apple"></i> Apple</a>
+                            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="stream-btn youtube"><i class="fab fa-youtube"></i> YouTube</a>
                         </div>
                     </div>
 
@@ -159,9 +160,9 @@
                             </div>
                         </div>
                         <div class="streaming-btns">
-                            <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="stream-btn"><i class="fab fa-spotify"></i> Spotify</a>
-                            <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer" class="stream-btn"><i class="fab fa-apple"></i> Apple</a>
-                            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="stream-btn"><i class="fab fa-youtube"></i> YouTube</a>
+                            <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="stream-btn spotify"><i class="fab fa-spotify"></i> Spotify</a>
+                            <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer" class="stream-btn apple"><i class="fab fa-apple"></i> Apple</a>
+                            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="stream-btn youtube"><i class="fab fa-youtube"></i> YouTube</a>
                         </div>
                     </div>
 
@@ -174,9 +175,9 @@
                             </div>
                         </div>
                         <div class="streaming-btns">
-                            <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="stream-btn"><i class="fab fa-spotify"></i> Spotify</a>
-                            <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer" class="stream-btn"><i class="fab fa-apple"></i> Apple</a>
-                            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="stream-btn"><i class="fab fa-youtube"></i> YouTube</a>
+                            <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="stream-btn spotify"><i class="fab fa-spotify"></i> Spotify</a>
+                            <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer" class="stream-btn apple"><i class="fab fa-apple"></i> Apple</a>
+                            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="stream-btn youtube"><i class="fab fa-youtube"></i> YouTube</a>
                         </div>
                     </div>
 
@@ -189,9 +190,9 @@
                             </div>
                         </div>
                         <div class="streaming-btns">
-                            <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="stream-btn"><i class="fab fa-spotify"></i> Spotify</a>
-                            <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer" class="stream-btn"><i class="fab fa-apple"></i> Apple</a>
-                            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="stream-btn"><i class="fab fa-youtube"></i> YouTube</a>
+                            <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="stream-btn spotify"><i class="fab fa-spotify"></i> Spotify</a>
+                            <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer" class="stream-btn apple"><i class="fab fa-apple"></i> Apple</a>
+                            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="stream-btn youtube"><i class="fab fa-youtube"></i> YouTube</a>
                         </div>
                     </div>
 
@@ -204,9 +205,9 @@
                             </div>
                         </div>
                         <div class="streaming-btns">
-                            <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="stream-btn"><i class="fab fa-spotify"></i> Spotify</a>
-                            <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer" class="stream-btn"><i class="fab fa-apple"></i> Apple</a>
-                            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="stream-btn"><i class="fab fa-youtube"></i> YouTube</a>
+                            <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="stream-btn spotify"><i class="fab fa-spotify"></i> Spotify</a>
+                            <a href="https://music.apple.com/" target="_blank" rel="noopener noreferrer" class="stream-btn apple"><i class="fab fa-apple"></i> Apple</a>
+                            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="stream-btn youtube"><i class="fab fa-youtube"></i> YouTube</a>
                         </div>
                     </div>
                 </div>
@@ -271,13 +272,17 @@
                 <div class="module-header">
                     <h2>Featured Video (YouTube)</h2>
                     <div class="module-divider"></div>
-                    <p class="module-subhead">Official music video or visual showcase placeholder</p>
+                    <p class="module-subhead">Official music video showcase</p>
                 </div>
 
-                <div class="video-placeholder">
-                    <i class="fab fa-youtube"></i>
-                    <strong>YouTube Featured Video Placeholder</strong>
-                    <p>Embed or link Our County Line's flagship YouTube release here once finalized.</p>
+                <div class="video-embed-wrap">
+                    <iframe
+                        src="https://www.youtube.com/embed/R47vf3NqFXI"
+                        title="Our County Line Featured YouTube Video"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
                 </div>
             </div>
         </section>

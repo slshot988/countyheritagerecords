@@ -249,16 +249,9 @@ body {
     will-change: opacity, filter, transform;
 }
 
-.epk-hero-wash img.hero-img-landscape {
+.epk-hero-wash picture,
+.epk-hero-wash img {
     display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-.epk-hero-wash img.hero-img-portrait {
-    display: none;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -402,6 +395,7 @@ body {
     gap: 10px;
 }
 
+/* Streaming Buttons (Color & Hover Glow Behavior Matched to squeeze.css) */
 .stream-btn {
     display: inline-flex;
     align-items: center;
@@ -409,18 +403,63 @@ body {
     padding: 9px 14px;
     border-radius: 4px;
     background-color: var(--chr-black);
+    border: 1px solid var(--chr-black);
     color: var(--chr-white);
     text-decoration: none;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.8px;
     text-transform: uppercase;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition: all 0.3s ease;
 }
 
-.stream-btn:hover {
-    background-color: var(--chr-accent);
-    transform: translateY(-1px);
+.stream-btn.spotify {
+    background-color: #1DB954;
+    border: 1px solid #1DB954;
+    color: #fff;
+}
+
+.stream-btn.apple {
+    background-color: #FC3C44;
+    border: 1px solid #FC3C44;
+    color: #fff;
+}
+
+.stream-btn.youtube {
+    background-color: #080808;
+    border: 1px solid #FF0000;
+    color: #fff;
+    box-shadow: 0px 0px 12px rgba(255, 0, 0, 0.35);
+}
+
+.stream-btn.youtube i {
+    color: #FF0000;
+}
+
+.stream-btn:hover,
+.stream-btn:active {
+    transform: scale(1.03);
+    background-color: transparent;
+    color: var(--chr-text-dark);
+}
+
+.stream-btn.spotify:hover,
+.stream-btn.spotify:active {
+    border-color: #1DB954;
+    box-shadow: 0px 0px 20px rgba(29, 185, 84, 0.6);
+}
+
+.stream-btn.apple:hover,
+.stream-btn.apple:active {
+    border-color: #FC3C44;
+    box-shadow: 0px 0px 20px rgba(252, 60, 68, 0.6);
+}
+
+.stream-btn.youtube:hover,
+.stream-btn.youtube:active {
+    background-color: rgba(255, 0, 0, 0.08);
+    border-color: #FF0000;
+    box-shadow: 0px 0px 22px rgba(255, 0, 0, 0.7);
 }
 
 .cards-grid-3 {
@@ -465,26 +504,26 @@ body {
     margin-bottom: 8px;
 }
 
-.video-placeholder {
+/* Responsive 16:9 YouTube Video Embed */
+.video-embed-wrap {
+    position: relative;
+    width: 100%;
     max-width: 780px;
     margin: 0 auto;
     aspect-ratio: 16 / 9;
     border-radius: 6px;
-    border: 2px dashed var(--chr-accent);
-    background: linear-gradient(135deg, #1a1815, #2b261f);
-    color: var(--chr-white);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 28px;
-    text-align: center;
-    gap: 12px;
+    overflow: hidden;
+    background-color: var(--chr-black);
+    border: 1px solid var(--chr-border-light);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
 }
 
-.video-placeholder i {
-    font-size: 3rem;
-    color: var(--chr-gold-bright);
+.video-embed-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
 
 .epk-item-list {
@@ -665,14 +704,6 @@ body {
         width: 36px;
         height: 32px;
         padding: 8px;
-    }
-
-    .epk-hero-wash img.hero-img-landscape {
-        display: none;
-    }
-
-    .epk-hero-wash img.hero-img-portrait {
-        display: block;
     }
 
     /* Fixed 3:4 frame pinned below header across the viewport while scrolling */
