@@ -249,16 +249,20 @@ body {
     will-change: opacity, filter, transform;
 }
 
-.epk-hero-wash img {
+.epk-hero-wash img.hero-img-landscape {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
-    display: block;
 }
 
-.hero-img-portrait {
+.epk-hero-wash img.hero-img-portrait {
     display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
 /* ==========================================================================
@@ -635,7 +639,7 @@ body {
 }
 
 /* Narrow displays (Mobile & Tablet in Portrait): 3:4 fixed backdrop behind translucent sections */
-@media screen and (max-width: 767px) and (orientation: portrait), screen and (max-width: 640px) {
+@media screen and (max-width: 767px) and (orientation: portrait), screen and (max-width: 767px) and (max-aspect-ratio: 1/1), screen and (max-width: 640px) {
     :root {
         --header-height: 60px;
     }
@@ -663,11 +667,11 @@ body {
         padding: 8px;
     }
 
-    .hero-img-landscape {
+    .epk-hero-wash img.hero-img-landscape {
         display: none;
     }
 
-    .hero-img-portrait {
+    .epk-hero-wash img.hero-img-portrait {
         display: block;
     }
 

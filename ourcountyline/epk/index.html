@@ -412,7 +412,7 @@
     const sectionsContainer = document.getElementById('epk-sections-container');
 
     function isNarrowBackdropMode() {
-        return window.matchMedia('(max-width: 767px) and (orientation: portrait), (max-width: 640px)').matches;
+        return window.matchMedia('(max-width: 767px) and (orientation: portrait), (max-width: 767px) and (max-aspect-ratio: 1/1), (max-width: 640px)').matches;
     }
 
     function updateHeroWash() {
