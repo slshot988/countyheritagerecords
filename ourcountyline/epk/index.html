@@ -20,7 +20,7 @@
     <meta name="twitter:image" content="https://www.countyheritagerecords.com/ourcountyline/images/OCL169.jpg">
 
     <!-- Stylesheet & Font Awesome -->
-    <link rel="stylesheet" href="/assets/epk.css?v=4">
+    <link rel="stylesheet" href="/assets/epk.css?v=6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Google Analytics -->
@@ -99,7 +99,7 @@
      ========================================================================== -->
 <div class="page-shell">
 
-    <!-- 16:9 WIDESCREEN HERO / 3:4 NARROW FIXED WASH-OUT BACKDROP -->
+    <!-- 16:9 WIDESCREEN HERO / 3:4 NARROW TOP HERO WITH SCROLL WASH-OUT -->
     <section class="epk-hero" id="top" aria-label="Our County Line Hero">
         <div class="epk-hero-wash" id="heroWash">
             <picture>
@@ -121,7 +121,7 @@
                     <p class="module-subhead">Our County Line on County Heritage Records</p>
                 </div>
                 <div class="prose-block">
-                    <p>Our County Line blends gritty rock, Scottish Highland folk, and American Heartland country into a raw, story-driven catalog anchored by a human heartbeat. Fronted by three distinct performing personas—Telecaster-driven anchor Caleb Thorne, acoustic vocalist Sadie Vale, and fiery fiddler Eliza Morris—the project turns working-class resilience, family loyalty, and hard-won hope into anthems built to last. Behind the music, Ohio composer and County Heritage Records executive producer Shaun Shotwell writes the lyrics and foundational melodies, uniting traditional acoustic roots with modern hybrid production to give real stories an unforgettable voice.</p>
+                    <p>Our County Line blends gritty rock, Scottish Highland folk, and American Heartland country into a raw, story-driven catalog anchored by a human heartbeat. Fronted by three distinct performing personas, Telecaster-driven anchor Caleb Thorne, acoustic vocalist Sadie Vale, and fiery fiddler Eliza Morris, the project turns working-class resilience, family loyalty, and hard-won hope into anthems built to last. Behind the music, Ohio composer and County Heritage Records executive producer Shaun Shotwell writes the lyrics and foundational melodies, uniting traditional acoustic roots with modern hybrid production to give real stories an unforgettable voice.</p>
                 </div>
             </div>
         </section>
@@ -220,25 +220,25 @@
                 <div class="module-header">
                     <h2>Press Photos</h2>
                     <div class="module-divider"></div>
-                    <p class="module-subhead">High-resolution promotional photography</p>
+                    <p class="module-subhead">High-resolution promotional photography (tap or click any photo to enlarge)</p>
                 </div>
 
                 <div class="cards-grid-3">
-                    <figure class="epk-card">
+                    <figure class="epk-card press-photo-trigger" role="button" tabindex="0" aria-label="Enlarge press photo: On the Road">
                         <div class="press-photo-frame">
                             <img src="/ourcountyline/images/ocl43carload.jpg" alt="Caleb Thorne, Sadie Vale, and Eliza Morris loading instruments into a classic blue Camaro">
                         </div>
                         <figcaption class="song-note">On the Road: Caleb Thorne, Sadie Vale, and Eliza Morris loading gear before a show</figcaption>
                     </figure>
 
-                    <figure class="epk-card">
+                    <figure class="epk-card press-photo-trigger" role="button" tabindex="0" aria-label="Enlarge press photo: Live on Stage">
                         <div class="press-photo-frame">
                             <img src="/ourcountyline/images/ocl43stage.jpg" alt="Our County Line performing live on stage in front of a county fair Ferris wheel at night">
                         </div>
                         <figcaption class="song-note">Live on Stage: Performing under the lights at a nighttime county fair showcase</figcaption>
                     </figure>
 
-                    <figure class="epk-card">
+                    <figure class="epk-card press-photo-trigger" role="button" tabindex="0" aria-label="Enlarge press photo: In the Studio">
                         <div class="press-photo-frame">
                             <img src="/ourcountyline/images/ocl43studio.jpg" alt="Our County Line tracking Telecaster, acoustic guitar, and fiddle in a wood-paneled recording studio">
                         </div>
@@ -373,6 +373,15 @@
 
 </div>
 
+<!-- PRESS PHOTO LIGHTBOX MODAL -->
+<div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxCaption">
+    <div class="photo-lightbox-dialog">
+        <button type="button" class="photo-lightbox-close" id="photoLightboxClose" aria-label="Close enlarged press photo">&times;</button>
+        <img src="" alt="" class="photo-lightbox-img" id="photoLightboxImg">
+        <p class="photo-lightbox-caption" id="photoLightboxCaption"></p>
+    </div>
+</div>
+
 <!-- SCROLL-FOLLOWING BOLD SOCIAL ICONS -->
 <div class="floating-social-dock" aria-label="Our County Line Social Links">
     <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
@@ -390,7 +399,7 @@
 </div>
 
 <!-- ==========================================================================
-     INTERACTIVE SCRIPTS (Drawer & Scroll Wash-Out Hero)
+     INTERACTIVE SCRIPTS (Drawer, Scroll Wash-Out Hero, & Press Photo Lightbox)
      ========================================================================== -->
 <script>
     // --- Hamburger Drawer Toggle ---
@@ -411,35 +420,20 @@
     navOverlay.addEventListener('click', () => toggleMenu(true));
     drawerLinks.forEach(link => link.addEventListener('click', () => toggleMenu(true)));
 
-    // --- Hero Scroll Wash-Out Effect (Widescreen 16:9 & Narrow 3:4 Fixed Backdrop) ---
+    // --- Hero Scroll Wash-Out Effect (16:9 Widescreen & 3:4 Narrow Top Hero) ---
     const heroWash = document.getElementById('heroWash');
-    const sectionsContainer = document.getElementById('epk-sections-container');
-
-    function isNarrowBackdropMode() {
-        return window.matchMedia('(max-width: 767px) and (orientation: portrait), (max-width: 767px) and (max-aspect-ratio: 1/1), (max-width: 640px)').matches;
-    }
 
     function updateHeroWash() {
         if (!heroWash) return;
+        const heroHeight = Math.max(heroWash.parentElement.getBoundingClientRect().height, 1);
+        const scrolledPast = Math.min(Math.max(window.scrollY, 0), heroHeight);
+        const progress = scrolledPast / heroHeight;
 
-        let progress = 0;
-        if (isNarrowBackdropMode()) {
-            const heroHeight = sectionsContainer
-                ? parseFloat(getComputedStyle(sectionsContainer).marginTop) || Math.max(window.innerWidth * (4 / 3), 1)
-                : Math.max(window.innerWidth * (4 / 3), 1);
-            const fadeDistance = Math.max(heroHeight * 0.75, 1);
-            progress = Math.min(Math.max(window.scrollY / fadeDistance, 0), 1);
-        } else {
-            const heroHeight = Math.max(heroWash.parentElement.getBoundingClientRect().height, 1);
-            const scrolledPast = Math.min(Math.max(window.scrollY, 0), heroHeight);
-            progress = scrolledPast / heroHeight;
-        }
-
-        const opacity = Math.max(0.14, 1 - progress * 0.86);
-        const saturation = Math.max(0.08, 1 - progress * 0.92);
-        const contrast = Math.min(1.12, 1 + progress * 0.12);
-        const shift = isNarrowBackdropMode() ? 0 : Math.round(progress * 24);
-        const scale = isNarrowBackdropMode() ? 1 : 1 + progress * 0.04;
+        const opacity = Math.max(0.08, 1 - progress * 0.92);
+        const saturation = Math.max(0.1, 1 - progress * 0.9);
+        const contrast = Math.min(1.15, 1 + progress * 0.15);
+        const shift = Math.round(progress * 24);
+        const scale = 1 + progress * 0.04;
 
         heroWash.style.setProperty('--hero-opacity', opacity.toFixed(3));
         heroWash.style.setProperty('--hero-saturation', saturation.toFixed(3));
@@ -451,6 +445,62 @@
     window.addEventListener('scroll', updateHeroWash, { passive: true });
     window.addEventListener('resize', updateHeroWash);
     updateHeroWash();
+
+    // --- Press Photo Lightbox (Tap/Click to Expand, Click Off or Escape to Shrink Back) ---
+    const photoTriggers = document.querySelectorAll('.press-photo-trigger');
+    const photoLightbox = document.getElementById('photoLightbox');
+    const photoLightboxImg = document.getElementById('photoLightboxImg');
+    const photoLightboxCaption = document.getElementById('photoLightboxCaption');
+    const photoLightboxClose = document.getElementById('photoLightboxClose');
+    let lastFocusedTrigger = null;
+
+    function openPhotoLightbox(card) {
+        const img = card.querySelector('img');
+        const caption = card.querySelector('figcaption');
+        if (!img || !photoLightbox) return;
+
+        lastFocusedTrigger = card;
+        photoLightboxImg.src = img.src;
+        photoLightboxImg.alt = img.alt;
+        photoLightboxCaption.textContent = caption ? caption.textContent : '';
+        photoLightbox.classList.add('open');
+        photoLightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        photoLightboxClose.focus();
+    }
+
+    function closePhotoLightbox() {
+        if (!photoLightbox || !photoLightbox.classList.contains('open')) return;
+        photoLightbox.classList.remove('open');
+        photoLightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocusedTrigger) {
+            lastFocusedTrigger.focus();
+            lastFocusedTrigger = null;
+        }
+    }
+
+    photoTriggers.forEach(card => {
+        card.addEventListener('click', () => openPhotoLightbox(card));
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openPhotoLightbox(card);
+            }
+        });
+    });
+
+    photoLightbox.addEventListener('click', (e) => {
+        if (e.target === photoLightbox || e.target === photoLightboxClose) {
+            closePhotoLightbox();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closePhotoLightbox();
+        }
+    });
 </script>
 
 </body>

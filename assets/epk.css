@@ -228,7 +228,7 @@ body {
 }
 
 /* ==========================================================================
-   3. WIDESCREEN 16:9 HERO & NARROW 3:4 FIXED WASH-OUT BACKDROP
+   3. WIDESCREEN 16:9 HERO & NARROW 3:4 TOP HERO WITH SCROLL WASH-OUT FADE
    ========================================================================== */
 .epk-hero {
     position: relative;
@@ -305,7 +305,7 @@ body {
 }
 
 .module-header p.module-subhead {
-    max-width: 680px;
+    max-width: 760px;
     margin: 14px auto 0;
     font-size: 1rem;
     color: var(--chr-text-muted);
@@ -322,9 +322,10 @@ body {
    5. BIO, SONGS, PRESS PHOTOS, VIDEO, PERFORMANCES, AWARDS & DISCLOSURES
    ========================================================================== */
 .prose-block {
-    max-width: 780px;
+    max-width: 960px;
     margin: 0 auto;
-    font-size: 1.04rem;
+    font-size: 1.08rem;
+    line-height: 1.75;
     color: var(--chr-text-dark);
     text-align: center;
 }
@@ -337,7 +338,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    max-width: 880px;
+    max-width: 960px;
     margin: 0 auto;
 }
 
@@ -476,10 +477,23 @@ body {
     text-align: center;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
     margin: 0;
+    cursor: zoom-in;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .module-white .epk-card {
     background-color: var(--chr-light-grey);
+}
+
+.epk-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.1);
+    border-color: rgba(138, 109, 59, 0.55);
+}
+
+.epk-card:focus-visible {
+    outline: 2px solid var(--chr-accent);
+    outline-offset: 3px;
 }
 
 .press-photo-frame {
@@ -504,11 +518,93 @@ body {
     transform: scale(1.03);
 }
 
+/* Interactive Press Photo Lightbox Modal */
+.photo-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background-color: rgba(13, 12, 10, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.26s ease, visibility 0.26s ease;
+    cursor: zoom-out;
+    backdrop-filter: blur(4px);
+}
+
+.photo-lightbox.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.photo-lightbox-dialog {
+    position: relative;
+    max-width: min(940px, 92vw);
+    width: 100%;
+    background-color: var(--chr-charcoal);
+    border: 1px solid rgba(212, 195, 161, 0.35);
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    text-align: center;
+    transform: scale(0.88);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: default;
+}
+
+.photo-lightbox.open .photo-lightbox-dialog {
+    transform: scale(1);
+}
+
+.photo-lightbox-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 195, 161, 0.45);
+    background-color: rgba(13, 12, 10, 0.85);
+    color: var(--chr-white);
+    font-size: 1.15rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.photo-lightbox-close:hover {
+    background-color: var(--chr-gold-bright);
+    color: var(--chr-black);
+}
+
+.photo-lightbox-img {
+    display: block;
+    width: 100%;
+    max-height: 74vh;
+    object-fit: contain;
+    border-radius: 4px;
+    background-color: var(--chr-black);
+}
+
+.photo-lightbox-caption {
+    margin-top: 12px;
+    font-size: 0.94rem;
+    color: var(--chr-gold);
+    line-height: 1.5;
+}
+
 /* Responsive 16:9 YouTube Video Embed */
 .video-embed-wrap {
     position: relative;
     width: 100%;
-    max-width: 780px;
+    max-width: 860px;
     margin: 0 auto;
     aspect-ratio: 16 / 9;
     border-radius: 6px;
@@ -528,7 +624,7 @@ body {
 
 .epk-item-list {
     list-style: none;
-    max-width: 780px;
+    max-width: 860px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -556,7 +652,7 @@ body {
 }
 
 .contact-box {
-    max-width: 680px;
+    max-width: 760px;
     margin: 0 auto;
     background-color: var(--chr-light-grey);
     border: 1px solid var(--chr-border-light);
@@ -667,7 +763,7 @@ body {
 }
 
 /* ==========================================================================
-   7. RESPONSIVE MOBILE ADJUSTMENTS & NARROW 3:4 FIXED BACKDROP MODE
+   7. RESPONSIVE MOBILE ADJUSTMENTS & NARROW 3:4 TOP HERO MODE
    ========================================================================== */
 @media screen and (max-width: 820px) {
     .cards-grid-3 {
@@ -677,19 +773,10 @@ body {
     }
 }
 
-/* Narrow displays (Mobile & Tablet in Portrait): 3:4 fixed backdrop behind translucent sections */
+/* Narrow displays (Mobile & Tablet in Portrait): 3:4 hero stays at top and washes out on scroll */
 @media screen and (max-width: 767px) and (orientation: portrait), screen and (max-width: 767px) and (max-aspect-ratio: 1/1), screen and (max-width: 640px) {
     :root {
         --header-height: 60px;
-    }
-
-    html,
-    body {
-        background-color: transparent;
-    }
-
-    .page-shell {
-        background-color: transparent;
     }
 
     .site-brand {
@@ -706,53 +793,28 @@ body {
         padding: 8px;
     }
 
-    /* Fixed 3:4 frame pinned below header across the viewport while scrolling */
     .epk-hero {
-        position: fixed;
-        top: var(--header-height);
-        left: 50%;
-        transform: translateX(-50%);
-        width: min(100vw, calc((100vh - var(--header-height)) * 0.75));
-        aspect-ratio: 3 / 4;
-        z-index: 0;
-        background-color: var(--chr-black);
-    }
-
-    /* Push content down by one 3:4 hero height so full-color image shows at top */
-    #epk-sections-container {
-        margin-top: min(133.333vw, calc((100vh - var(--header-height)) * 1.3333));
         position: relative;
-        z-index: 1;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        background-color: var(--chr-black);
+        overflow: hidden;
     }
 
-    /* Semi-transparent bands so the washed-out 3:4 photo stays visible behind content */
     .module-section {
         padding: 46px 18px;
     }
 
-    .module-white {
-        background-color: rgba(255, 255, 255, 0.84);
-    }
-
-    .module-grey {
-        background-color: rgba(244, 243, 239, 0.86);
-    }
-
-    .epk-card,
-    .epk-item-row,
-    .contact-box,
-    .song-card {
-        background-color: rgba(255, 255, 255, 0.92);
-    }
-
-    .site-footer {
-        position: relative;
-        z-index: 1;
-        background-color: rgba(13, 12, 10, 0.94);
-    }
-
     .module-header h2 {
         font-size: 1.5rem;
+    }
+
+    .photo-lightbox {
+        padding: 14px;
+    }
+
+    .photo-lightbox-dialog {
+        padding: 12px;
     }
 
     .floating-social-dock {
