@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="country-heritage">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -20,7 +20,7 @@
     <meta name="twitter:image" content="https://www.countyheritagerecords.com/ourcountyline/images/OCL169.jpg">
 
     <!-- Stylesheet & Font Awesome -->
-    <link rel="stylesheet" href="/assets/epk.css?v=18">
+    <link rel="stylesheet" href="/assets/epk.css?v=22">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Google Analytics -->
@@ -79,12 +79,19 @@
             <li><a href="#awards" class="drawer-link">Awards</a></li>
             <li><a href="#behind-the-artist" class="drawer-link">Behind the Artist</a></li>
             <li><a href="#ai-disclosures" class="drawer-link">AI Process and Disclosures</a></li>
-            <li><a href="https://www.countyheritagerecords.com/services/" target="_blank" rel="noopener noreferrer" class="drawer-link">County Heritage</a></li>
         </ul>
     </div>
 
-    <div class="nav-drawer-footer">
-        &copy; 2026 County Heritage Records
+    <div class="nav-drawer-bottom">
+        <div class="nav-promo-card">
+            <span class="nav-promo-kicker">County Heritage Records</span>
+            <a href="https://www.countyheritagerecords.com/services/" target="_blank" rel="noopener noreferrer" class="nav-promo-btn drawer-link">
+                Get Your Own EPK
+            </a>
+        </div>
+        <div class="nav-drawer-footer">
+            &copy; 2026 County Heritage Records
+        </div>
     </div>
 </nav>
 <div class="nav-overlay" id="navOverlay"></div>
@@ -303,12 +310,14 @@
                 </div>
 
                 <div class="contact-box">
-                    <div class="contact-group">
+                    <div class="contact-identity">
                         <span class="contact-kicker">Business Contact</span>
                         <div class="contact-value">Shaun L. Shotwell</div>
                     </div>
 
-                    <div class="contact-group">
+                    <div class="contact-card-rule"></div>
+
+                    <div class="contact-actions">
                         <span class="contact-kicker">Press Inquiries</span>
                         <div class="contact-btn-stack">
                             <a href="mailto:business@ourcountyline.com" class="chr-btn" id="emailContactBtn">
@@ -437,6 +446,20 @@
         </div>
         <p class="footer-copyright">&copy; 2026 County Heritage Records</p>
         <a href="#contact-us" class="footer-report-link">Report</a>
+
+        <div class="footer-theme-tester">
+            <label for="epkThemeSelect" class="footer-theme-label">Color Theme (Testing)</label>
+            <select id="epkThemeSelect" class="footer-theme-select" aria-label="Select EPK Color Theme">
+                <option value="country-heritage" selected>Country Heritage (Default)</option>
+                <option value="summer">Summer</option>
+                <option value="ocean">Ocean</option>
+                <option value="patriot">Patriot</option>
+                <option value="military">Military</option>
+                <option value="dark-mode">Dark Mode</option>
+                <option value="winter">Winter</option>
+                <option value="princess">Princess</option>
+            </select>
+        </div>
     </footer>
 
 </div>
@@ -510,7 +533,7 @@
 </div>
 
 <!-- ==========================================================================
-     INTERACTIVE SCRIPTS (Drawer, Scroll Wash-Out Hero, Lightbox & Contact Modals)
+     INTERACTIVE SCRIPTS (Drawer, Scroll Wash-Out Hero, Lightbox, Modals & Theme)
      ========================================================================== -->
 <script>
     // --- Hamburger Drawer Toggle ---
@@ -530,6 +553,12 @@
     hamburgerBtn.addEventListener('click', () => toggleMenu());
     navOverlay.addEventListener('click', () => toggleMenu(true));
     drawerLinks.forEach(link => link.addEventListener('click', () => toggleMenu(true)));
+
+    // --- Enforce New-Tab Behavior on All Featured Track Streaming Buttons ---
+    document.querySelectorAll('.streaming-btns a').forEach(link => {
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener noreferrer');
+    });
 
     // --- Hero Scroll Wash-Out Effect (16:9 Widescreen & 3:4 Narrow Top Hero) ---
     const heroWash = document.getElementById('heroWash');
@@ -706,6 +735,14 @@
             } catch (err) {
                 copyEmailBtn.textContent = 'business@ourcountyline.com';
             }
+        });
+    }
+
+    // --- Footer Theme Selector (Testing) ---
+    const epkThemeSelect = document.getElementById('epkThemeSelect');
+    if (epkThemeSelect) {
+        epkThemeSelect.addEventListener('change', (e) => {
+            document.documentElement.setAttribute('data-theme', e.target.value);
         });
     }
 
