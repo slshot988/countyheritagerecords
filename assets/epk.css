@@ -956,6 +956,9 @@ body {
     font-size: 1.7rem;
     line-height: 1;
     padding: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     transition: color 0.22s ease, transform 0.22s ease;
 }
 
@@ -1055,6 +1058,10 @@ body {
         --header-height: 60px;
     }
 
+    body {
+        padding-bottom: calc(108px + env(safe-area-inset-bottom, 16px));
+    }
+
     .site-brand {
         font-size: clamp(0.76rem, 3.4vw, 0.98rem);
         letter-spacing: 1.5px;
@@ -1096,19 +1103,21 @@ body {
     .epk-watermark-logo {
         right: 12px;
         left: auto;
-        bottom: 66px;
+        bottom: calc(92px + env(safe-area-inset-bottom, 16px));
         width: 112px;
         height: 112px;
         opacity: 0.70;
     }
 
     .floating-social-dock {
-        gap: 16px;
-        padding: 10px 10px;
+        gap: 10px;
+        padding: 12px 10px calc(22px + env(safe-area-inset-bottom, 18px));
     }
 
     .floating-social-dock a {
-        font-size: 1.5rem;
-        padding: 5px;
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 1.55rem;
+        padding: 8px;
     }
 }
