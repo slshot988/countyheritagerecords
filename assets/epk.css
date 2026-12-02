@@ -731,6 +731,93 @@ body {
     line-height: 1.5;
 }
 
+/* Desktop Phone Number Modal */
+.phone-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1250;
+    background-color: rgba(13, 12, 10, 0.82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.24s ease, visibility 0.24s ease;
+    backdrop-filter: blur(4px);
+}
+
+.phone-modal.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.phone-modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--chr-white);
+    border: 1px solid var(--chr-border-light);
+    border-radius: 8px;
+    padding: 36px 28px 30px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    transform: scale(0.92);
+    transition: transform 0.24s ease;
+}
+
+.phone-modal.open .phone-modal-dialog {
+    transform: scale(1);
+}
+
+.phone-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--chr-border-light);
+    background-color: var(--chr-light-grey);
+    color: var(--chr-black);
+    font-size: 1.1rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.phone-modal-close:hover {
+    background-color: var(--chr-black);
+    color: var(--chr-white);
+}
+
+.phone-modal-kicker {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--chr-accent);
+    margin-bottom: 8px;
+}
+
+.phone-modal-number {
+    font-family: 'Georgia', serif;
+    font-size: 1.9rem;
+    color: var(--chr-black);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.phone-modal-sub {
+    font-size: 0.9rem;
+    color: var(--chr-text-muted);
+    margin-bottom: 20px;
+}
+
 /* Responsive 16:9 YouTube Video Embed */
 .video-embed-wrap {
     position: relative;
@@ -951,8 +1038,14 @@ body {
     backdrop-filter: blur(6px);
 }
 
-.floating-social-dock a {
+.floating-social-dock a,
+.floating-social-dock a:link,
+.floating-social-dock a:visited,
+.floating-social-dock a:hover,
+.floating-social-dock a:active {
     color: var(--chr-white);
+    text-decoration: none;
+    border-bottom: none;
     font-size: 1.7rem;
     line-height: 1;
     padding: 6px;
@@ -960,6 +1053,11 @@ body {
     align-items: center;
     justify-content: center;
     transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.floating-social-dock a i {
+    text-decoration: none;
+    display: block;
 }
 
 .floating-social-dock a:hover {
