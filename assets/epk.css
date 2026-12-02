@@ -911,19 +911,19 @@ body {
     color: var(--chr-white);
 }
 
-/* Floating 1:1 Logo Watermark (Inside EPK right edge on widescreen; bottom-left on mobile) */
+/* Floating 1:1 Logo Watermark (Bottom-right inside EPK body on widescreen; bottom-right on mobile) */
 .epk-watermark-logo {
     position: fixed;
     bottom: 74px;
     right: calc(max(0px, (100vw - var(--site-max-width)) / 2) + 18px);
-    width: 72px;
-    height: 72px;
+    width: 144px;
+    height: 144px;
     aspect-ratio: 1 / 1;
     z-index: 985;
     pointer-events: none;
     user-select: none;
-    opacity: 0.42;
-    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+    opacity: 0.71;
+    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
 }
 
 .epk-watermark-logo img {
@@ -1094,12 +1094,12 @@ body {
     }
 
     .epk-watermark-logo {
-        left: 12px;
-        right: auto;
+        right: 12px;
+        left: auto;
         bottom: 66px;
-        width: 56px;
-        height: 56px;
-        opacity: 0.4;
+        width: 112px;
+        height: 112px;
+        opacity: 0.70;
     }
 
     .floating-social-dock {
