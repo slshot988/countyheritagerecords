@@ -1004,7 +1004,7 @@ body {
     color: var(--chr-white);
 }
 
-/* Floating 1:1 Logo Watermark (Bottom-right inside EPK body on widescreen; bottom-right on mobile) */
+/* Floating 1:1 Logo Watermark (Bottom-right inside EPK body; full color + zoom on hover/touch) */
 .epk-watermark-logo {
     position: fixed;
     bottom: 74px;
@@ -1013,10 +1013,20 @@ body {
     height: 144px;
     aspect-ratio: 1 / 1;
     z-index: 985;
-    pointer-events: none;
+    pointer-events: auto;
     user-select: none;
     opacity: 0.71;
-    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
+    filter: saturate(0.85) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
+    transform-origin: bottom right;
+    transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+}
+
+.epk-watermark-logo:hover,
+.epk-watermark-logo:active,
+.epk-watermark-logo.is-active {
+    opacity: 1;
+    filter: saturate(1.12) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.55));
+    transform: scale(1.08);
 }
 
 .epk-watermark-logo img {
@@ -1027,7 +1037,7 @@ body {
     object-fit: contain;
 }
 
-/* Bold Social & DSP Dock that stays clickable & hoverable as user scrolls */
+/* Bold Social, Store & Artist Home Dock that stays clickable & hoverable as user scrolls */
 .floating-social-dock {
     position: fixed;
     left: 0;
@@ -1040,7 +1050,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 24px;
+    gap: 22px;
     backdrop-filter: blur(6px);
 }
 
@@ -1052,7 +1062,7 @@ body {
     color: var(--chr-white);
     text-decoration: none;
     border-bottom: none;
-    font-size: 1.7rem;
+    font-size: 1.65rem;
     line-height: 1;
     padding: 6px;
     display: inline-flex;
@@ -1069,6 +1079,19 @@ body {
 .floating-social-dock a:hover {
     color: var(--chr-gold-bright);
     transform: translateY(-3px) scale(1.08);
+}
+
+.floating-social-dock a.dock-logo-link {
+    padding: 4px;
+}
+
+.floating-social-dock .dock-logo-icon {
+    display: block;
+    width: 30px;
+    height: 30px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    filter: saturate(1.1);
 }
 
 /* ==========================================================================
@@ -1213,15 +1236,31 @@ body {
         opacity: 0.70;
     }
 
-    .floating-social-dock {
-        gap: 10px;
-        padding: 12px 10px calc(22px + env(safe-area-inset-bottom, 18px));
+    .epk-watermark-logo:hover,
+    .epk-watermark-logo:active,
+    .epk-watermark-logo.is-active {
+        opacity: 1;
+        transform: scale(1.08);
     }
 
-    .floating-social-dock a {
-        min-width: 44px;
+    .floating-social-dock {
+        gap: 4px;
+        padding: 12px 6px calc(22px + env(safe-area-inset-bottom, 18px));
+    }
+
+    .floating-social-dock a,
+    .floating-social-dock a:link,
+    .floating-social-dock a:visited,
+    .floating-social-dock a:hover,
+    .floating-social-dock a:active {
+        min-width: 40px;
         min-height: 44px;
-        font-size: 1.55rem;
-        padding: 8px;
+        font-size: 1.35rem;
+        padding: 6px;
+    }
+
+    .floating-social-dock .dock-logo-icon {
+        width: 26px;
+        height: 26px;
     }
 }

@@ -20,7 +20,7 @@
     <meta name="twitter:image" content="https://www.countyheritagerecords.com/ourcountyline/images/OCL169.jpg">
 
     <!-- Stylesheet & Font Awesome -->
-    <link rel="stylesheet" href="/assets/epk.css?v=17">
+    <link rel="stylesheet" href="/assets/epk.css?v=18">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Google Analytics -->
@@ -71,7 +71,7 @@
         <div class="nav-section-label">EPK Sections</div>
         <ul class="nav-links" id="drawerSectionLinks">
             <li><a href="#bio" class="drawer-link">Artist Bio</a></li>
-            <li><a href="#songs" class="drawer-link">5 Featured Songs</a></li>
+            <li><a href="#songs" class="drawer-link">Featured Songs</a></li>
             <li><a href="#press-photos" class="drawer-link">Press Photos</a></li>
             <li><a href="#contact-us" class="drawer-link">Contact Us</a></li>
             <li><a href="#featured-video" class="drawer-link">Featured Video</a></li>
@@ -79,12 +79,7 @@
             <li><a href="#awards" class="drawer-link">Awards</a></li>
             <li><a href="#behind-the-artist" class="drawer-link">Behind the Artist</a></li>
             <li><a href="#ai-disclosures" class="drawer-link">AI Process and Disclosures</a></li>
-        </ul>
-
-        <div class="nav-section-label">Label &amp; Artist</div>
-        <ul class="nav-links">
-            <li><a href="/ourcountyline/" class="drawer-link">Our County Line</a></li>
-            <li><a href="/" class="drawer-link">Label Home</a></li>
+            <li><a href="https://www.countyheritagerecords.com/services/" target="_blank" rel="noopener noreferrer" class="drawer-link">County Heritage</a></li>
         </ul>
     </div>
 
@@ -126,7 +121,7 @@
             </div>
         </section>
 
-        <!-- 2. 5 FEATURED SONGS -->
+        <!-- 2. FEATURED SONGS -->
         <section class="module-section module-grey" id="songs">
             <div class="module-inner">
                 <div class="module-header">
@@ -309,8 +304,8 @@
 
                 <div class="contact-box">
                     <div class="contact-group">
-                        <span class="contact-kicker">Record Label</span>
-                        <div class="contact-value">County Heritage Records</div>
+                        <span class="contact-kicker">Business Contact</span>
+                        <div class="contact-value">Shaun L. Shotwell</div>
                     </div>
 
                     <div class="contact-group">
@@ -447,7 +442,7 @@
 </div>
 
 <!-- FLOATING 1:1 LOGO WATERMARK -->
-<div class="epk-watermark-logo" aria-hidden="true">
+<div class="epk-watermark-logo" id="epkWatermarkLogo" aria-hidden="true">
     <img src="/ourcountyline/images/ocltransparentlogo.png" alt="">
 </div>
 
@@ -486,8 +481,8 @@
     </div>
 </div>
 
-<!-- SCROLL-FOLLOWING BOLD SOCIAL & STREAMING DOCK -->
-<div class="floating-social-dock" aria-label="Our County Line Social and Streaming Links">
+<!-- SCROLL-FOLLOWING BOLD SOCIAL, STREAMING, STORE & ARTIST HOME DOCK -->
+<div class="floating-social-dock" aria-label="Our County Line Social, Streaming, Store, and Official Site Links">
     <a href="https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb" target="_blank" rel="noopener noreferrer" aria-label="Spotify">
         <i class="fab fa-spotify"></i>
     </a>
@@ -505,6 +500,12 @@
     </a>
     <a href="https://www.facebook.com/OurCountyLine" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
         <i class="fab fa-facebook"></i>
+    </a>
+    <a href="https://shop.ourcountyline.com/" target="_blank" rel="noopener noreferrer" aria-label="Official Merch Store">
+        <i class="fas fa-shopping-cart"></i>
+    </a>
+    <a href="https://www.ourcountyline.com" target="_blank" rel="noopener noreferrer" aria-label="Our County Line Official Website" class="dock-logo-link">
+        <img src="/ourcountyline/images/ocltransparentlogo.png" alt="Our County Line" class="dock-logo-icon">
     </a>
 </div>
 
@@ -555,6 +556,14 @@
     window.addEventListener('scroll', updateHeroWash, { passive: true });
     window.addEventListener('resize', updateHeroWash);
     updateHeroWash();
+
+    // --- Floating Watermark Touch/Hover State ---
+    const watermarkLogo = document.getElementById('epkWatermarkLogo');
+    if (watermarkLogo) {
+        watermarkLogo.addEventListener('touchstart', () => watermarkLogo.classList.add('is-active'), { passive: true });
+        watermarkLogo.addEventListener('touchend', () => watermarkLogo.classList.remove('is-active'), { passive: true });
+        watermarkLogo.addEventListener('touchcancel', () => watermarkLogo.classList.remove('is-active'), { passive: true });
+    }
 
     // --- Photo Lightbox (Tap/Click to Expand, Click Off or Escape to Shrink Back) ---
     const photoTriggers = document.querySelectorAll('.press-photo-trigger');
