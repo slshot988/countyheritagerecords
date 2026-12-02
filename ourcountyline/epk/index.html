@@ -99,10 +99,11 @@
      ========================================================================== -->
 <div class="page-shell">
 
-    <!-- 16:9 FULL-COLOR HERO WITH SCROLL WASH-OUT -->
+    <!-- 16:9 WIDESCREEN HERO / 3:4 NARROW FIXED WASH-OUT BACKDROP -->
     <section class="epk-hero" id="top" aria-label="Our County Line Hero">
         <div class="epk-hero-wash" id="heroWash">
-            <img src="/ourcountyline/images/OCL169.jpg" alt="Our County Line Hero Graphic">
+            <img src="/ourcountyline/images/OCL169.jpg" alt="Our County Line Widescreen Hero" class="hero-img-landscape">
+            <img src="/ourcountyline/images/ocl34.jpg" alt="Our County Line Portrait Hero" class="hero-img-portrait">
         </div>
     </section>
 
@@ -406,22 +407,35 @@
     navOverlay.addEventListener('click', () => toggleMenu(true));
     drawerLinks.forEach(link => link.addEventListener('click', () => toggleMenu(true)));
 
-    // --- Hero Scroll Wash-Out Effect ---
-    const heroSection = document.getElementById('top');
+    // --- Hero Scroll Wash-Out Effect (Widescreen 16:9 & Narrow 3:4 Fixed Backdrop) ---
     const heroWash = document.getElementById('heroWash');
+    const sectionsContainer = document.getElementById('epk-sections-container');
+
+    function isNarrowBackdropMode() {
+        return window.matchMedia('(max-width: 767px) and (orientation: portrait), (max-width: 640px)').matches;
+    }
 
     function updateHeroWash() {
-        if (!heroSection || !heroWash) return;
-        const rect = heroSection.getBoundingClientRect();
-        const heroHeight = Math.max(rect.height, 1);
-        const scrolledPast = Math.min(Math.max(-rect.top, 0), heroHeight);
-        const progress = scrolledPast / heroHeight;
+        if (!heroWash) return;
 
-        const opacity = Math.max(0.08, 1 - progress * 0.92);
-        const saturation = Math.max(0.1, 1 - progress * 0.9);
-        const contrast = Math.min(1.15, 1 + progress * 0.15);
-        const shift = Math.round(progress * 24);
-        const scale = 1 + progress * 0.04;
+        let progress = 0;
+        if (isNarrowBackdropMode()) {
+            const heroHeight = sectionsContainer
+                ? parseFloat(getComputedStyle(sectionsContainer).marginTop) || Math.max(window.innerWidth * (4 / 3), 1)
+                : Math.max(window.innerWidth * (4 / 3), 1);
+            const fadeDistance = Math.max(heroHeight * 0.75, 1);
+            progress = Math.min(Math.max(window.scrollY / fadeDistance, 0), 1);
+        } else {
+            const heroHeight = Math.max(heroWash.parentElement.getBoundingClientRect().height, 1);
+            const scrolledPast = Math.min(Math.max(window.scrollY, 0), heroHeight);
+            progress = scrolledPast / heroHeight;
+        }
+
+        const opacity = Math.max(0.14, 1 - progress * 0.86);
+        const saturation = Math.max(0.08, 1 - progress * 0.92);
+        const contrast = Math.min(1.12, 1 + progress * 0.12);
+        const shift = isNarrowBackdropMode() ? 0 : Math.round(progress * 24);
+        const scale = isNarrowBackdropMode() ? 1 : 1 + progress * 0.04;
 
         heroWash.style.setProperty('--hero-opacity', opacity.toFixed(3));
         heroWash.style.setProperty('--hero-saturation', saturation.toFixed(3));

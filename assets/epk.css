@@ -47,6 +47,8 @@ body {
     width: 100%;
     margin: 0 auto;
     background-color: var(--chr-white);
+    position: relative;
+    z-index: 1;
 }
 
 @media screen and (min-width: 900px) {
@@ -226,7 +228,7 @@ body {
 }
 
 /* ==========================================================================
-   3. 16:9 FULL-COLOR HERO WITH SCROLL WASH-OUT FADE
+   3. WIDESCREEN 16:9 HERO & NARROW 3:4 FIXED WASH-OUT BACKDROP
    ========================================================================== */
 .epk-hero {
     position: relative;
@@ -253,6 +255,10 @@ body {
     object-fit: cover;
     object-position: center;
     display: block;
+}
+
+.hero-img-portrait {
+    display: none;
 }
 
 /* ==========================================================================
@@ -618,7 +624,7 @@ body {
 }
 
 /* ==========================================================================
-   7. RESPONSIVE MOBILE ADJUSTMENTS
+   7. RESPONSIVE MOBILE ADJUSTMENTS & NARROW 3:4 FIXED BACKDROP MODE
    ========================================================================== */
 @media screen and (max-width: 820px) {
     .cards-grid-3 {
@@ -628,9 +634,19 @@ body {
     }
 }
 
-@media screen and (max-width: 640px) {
+/* Narrow displays (Mobile & Tablet in Portrait): 3:4 fixed backdrop behind translucent sections */
+@media screen and (max-width: 767px) and (orientation: portrait), screen and (max-width: 640px) {
     :root {
         --header-height: 60px;
+    }
+
+    html,
+    body {
+        background-color: transparent;
+    }
+
+    .page-shell {
+        background-color: transparent;
     }
 
     .site-brand {
@@ -647,8 +663,57 @@ body {
         padding: 8px;
     }
 
+    .hero-img-landscape {
+        display: none;
+    }
+
+    .hero-img-portrait {
+        display: block;
+    }
+
+    /* Fixed 3:4 frame pinned below header across the viewport while scrolling */
+    .epk-hero {
+        position: fixed;
+        top: var(--header-height);
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(100vw, calc((100vh - var(--header-height)) * 0.75));
+        aspect-ratio: 3 / 4;
+        z-index: 0;
+        background-color: var(--chr-black);
+    }
+
+    /* Push content down by one 3:4 hero height so full-color image shows at top */
+    #epk-sections-container {
+        margin-top: min(133.333vw, calc((100vh - var(--header-height)) * 1.3333));
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Semi-transparent bands so the washed-out 3:4 photo stays visible behind content */
     .module-section {
         padding: 46px 18px;
+    }
+
+    .module-white {
+        background-color: rgba(255, 255, 255, 0.84);
+    }
+
+    .module-grey {
+        background-color: rgba(244, 243, 239, 0.86);
+    }
+
+    .epk-card,
+    .epk-item-row,
+    .contact-box,
+    .song-card {
+        background-color: rgba(255, 255, 255, 0.92);
+    }
+
+    .site-footer {
+        position: relative;
+        z-index: 1;
+        background-color: rgba(13, 12, 10, 0.94);
     }
 
     .module-header h2 {
