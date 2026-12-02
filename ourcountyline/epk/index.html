@@ -20,7 +20,7 @@
     <meta name="twitter:image" content="https://www.countyheritagerecords.com/ourcountyline/images/OCL169.jpg">
 
     <!-- Stylesheet & Font Awesome -->
-    <link rel="stylesheet" href="/assets/epk.css?v=15">
+    <link rel="stylesheet" href="/assets/epk.css?v=17">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Google Analytics -->
@@ -316,10 +316,10 @@
                     <div class="contact-group">
                         <span class="contact-kicker">Press Inquiries</span>
                         <div class="contact-btn-stack">
-                            <a href="mailto:business@ourcountyline.com" class="chr-btn">
+                            <a href="mailto:business@ourcountyline.com" class="chr-btn" id="emailContactBtn">
                                 <i class="fas fa-envelope"></i> Email
                             </a>
-                            <a href="tel:+16146860888" class="chr-btn chr-btn-outline" id="phoneContactBtn">
+                            <a href="tel:+16146860888" class="chr-btn" id="phoneContactBtn">
                                 <i class="fas fa-phone"></i> Phone
                             </a>
                         </div>
@@ -435,7 +435,11 @@
 
     <!-- FOOTER -->
     <footer class="site-footer" id="footer">
-        <div class="footer-powered">Powered by County Heritage Records</div>
+        <div class="chr-footer-cta">
+            <a href="https://www.countyheritagerecords.com/services/" target="_blank" rel="noopener noreferrer">
+                Powered by County Heritage Records &bull; Launch your own EPK
+            </a>
+        </div>
         <p class="footer-copyright">&copy; 2026 County Heritage Records</p>
         <a href="#contact-us" class="footer-report-link">Report</a>
     </footer>
@@ -457,14 +461,27 @@
 </div>
 
 <!-- DESKTOP PHONE NUMBER POPUP MODAL -->
-<div class="phone-modal" id="phoneModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="phoneModalNumber">
-    <div class="phone-modal-dialog">
-        <button type="button" class="phone-modal-close" id="phoneModalClose" aria-label="Close phone number dialog">&times;</button>
-        <span class="phone-modal-kicker">County Heritage Records &bull; Press Line</span>
-        <div class="phone-modal-number" id="phoneModalNumber">614-686-0888</div>
-        <p class="phone-modal-sub">Call or text for press, booking, and label inquiries.</p>
+<div class="contact-modal" id="phoneModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="phoneModalNumber">
+    <div class="contact-modal-dialog">
+        <button type="button" class="contact-modal-close" id="phoneModalClose" aria-label="Close phone number dialog">&times;</button>
+        <span class="contact-modal-kicker">Our County Line &bull; Contact Phone</span>
+        <div class="contact-modal-value" id="phoneModalNumber">614-686-0888</div>
+        <p class="contact-modal-sub">Call or text for press, and other inquiries.</p>
         <button type="button" class="chr-btn" id="copyPhoneBtn">
             <i class="fas fa-copy"></i> Copy Number
+        </button>
+    </div>
+</div>
+
+<!-- DESKTOP EMAIL POPUP MODAL -->
+<div class="contact-modal" id="emailModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="emailModalAddress">
+    <div class="contact-modal-dialog">
+        <button type="button" class="contact-modal-close" id="emailModalClose" aria-label="Close email address dialog">&times;</button>
+        <span class="contact-modal-kicker">Our County Line &bull; Contact Email</span>
+        <div class="contact-modal-value" id="emailModalAddress">business@ourcountyline.com</div>
+        <p class="contact-modal-sub">Email for press, booking, and other inquiries.</p>
+        <button type="button" class="chr-btn" id="copyEmailBtn">
+            <i class="fas fa-copy"></i> Copy Email
         </button>
     </div>
 </div>
@@ -492,7 +509,7 @@
 </div>
 
 <!-- ==========================================================================
-     INTERACTIVE SCRIPTS (Drawer, Scroll Wash-Out Hero, Lightbox & Phone Modal)
+     INTERACTIVE SCRIPTS (Drawer, Scroll Wash-Out Hero, Lightbox & Contact Modals)
      ========================================================================== -->
 <script>
     // --- Hamburger Drawer Toggle ---
@@ -589,38 +606,43 @@
         }
     });
 
-    // --- Phone Button Behavior (Native tel: Dialer on Mobile; Modal Display on Desktop) ---
+    // --- Contact Buttons Behavior (Native tel:/mailto: on Mobile; Popout Modals on Desktop) ---
     const phoneContactBtn = document.getElementById('phoneContactBtn');
     const phoneModal = document.getElementById('phoneModal');
     const phoneModalClose = document.getElementById('phoneModalClose');
     const copyPhoneBtn = document.getElementById('copyPhoneBtn');
 
-    function isMobilePhoneDevice() {
+    const emailContactBtn = document.getElementById('emailContactBtn');
+    const emailModal = document.getElementById('emailModal');
+    const emailModalClose = document.getElementById('emailModalClose');
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+
+    function isMobileDevice() {
         return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
             || window.matchMedia('(max-width: 820px) and (pointer: coarse)').matches;
     }
 
-    function openPhoneModal() {
-        if (!phoneModal) return;
-        phoneModal.classList.add('open');
-        phoneModal.setAttribute('aria-hidden', 'false');
+    function openContactModal(modalEl, closeBtnEl) {
+        if (!modalEl) return;
+        modalEl.classList.add('open');
+        modalEl.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
-        phoneModalClose.focus();
+        if (closeBtnEl) closeBtnEl.focus();
     }
 
-    function closePhoneModal() {
-        if (!phoneModal || !phoneModal.classList.contains('open')) return;
-        phoneModal.classList.remove('open');
-        phoneModal.setAttribute('aria-hidden', 'true');
+    function closeContactModal(modalEl, triggerBtnEl) {
+        if (!modalEl || !modalEl.classList.contains('open')) return;
+        modalEl.classList.remove('open');
+        modalEl.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
-        if (phoneContactBtn) phoneContactBtn.focus();
+        if (triggerBtnEl) triggerBtnEl.focus();
     }
 
     if (phoneContactBtn) {
         phoneContactBtn.addEventListener('click', (e) => {
-            if (!isMobilePhoneDevice()) {
+            if (!isMobileDevice()) {
                 e.preventDefault();
-                openPhoneModal();
+                openContactModal(phoneModal, phoneModalClose);
             }
         });
     }
@@ -628,7 +650,7 @@
     if (phoneModal) {
         phoneModal.addEventListener('click', (e) => {
             if (e.target === phoneModal || e.target === phoneModalClose) {
-                closePhoneModal();
+                closeContactModal(phoneModal, phoneContactBtn);
             }
         });
     }
@@ -647,10 +669,42 @@
         });
     }
 
+    if (emailContactBtn) {
+        emailContactBtn.addEventListener('click', (e) => {
+            if (!isMobileDevice()) {
+                e.preventDefault();
+                openContactModal(emailModal, emailModalClose);
+            }
+        });
+    }
+
+    if (emailModal) {
+        emailModal.addEventListener('click', (e) => {
+            if (e.target === emailModal || e.target === emailModalClose) {
+                closeContactModal(emailModal, emailContactBtn);
+            }
+        });
+    }
+
+    if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText('business@ourcountyline.com');
+                copyEmailBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+                setTimeout(() => {
+                    copyEmailBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Email';
+                }, 2000);
+            } catch (err) {
+                copyEmailBtn.textContent = 'business@ourcountyline.com';
+            }
+        });
+    }
+
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closePhotoLightbox();
-            closePhoneModal();
+            closeContactModal(phoneModal, phoneContactBtn);
+            closeContactModal(emailModal, emailContactBtn);
         }
     });
 </script>

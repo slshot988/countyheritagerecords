@@ -731,8 +731,8 @@ body {
     line-height: 1.5;
 }
 
-/* Desktop Phone Number Modal */
-.phone-modal {
+/* Desktop Contact Popout Modal (Phone & Email) */
+.contact-modal {
     position: fixed;
     inset: 0;
     z-index: 1250;
@@ -747,15 +747,15 @@ body {
     backdrop-filter: blur(4px);
 }
 
-.phone-modal.open {
+.contact-modal.open {
     opacity: 1;
     visibility: visible;
 }
 
-.phone-modal-dialog {
+.contact-modal-dialog {
     position: relative;
     width: 100%;
-    max-width: 420px;
+    max-width: 440px;
     background-color: var(--chr-white);
     border: 1px solid var(--chr-border-light);
     border-radius: 8px;
@@ -766,11 +766,11 @@ body {
     transition: transform 0.24s ease;
 }
 
-.phone-modal.open .phone-modal-dialog {
+.contact-modal.open .contact-modal-dialog {
     transform: scale(1);
 }
 
-.phone-modal-close {
+.contact-modal-close {
     position: absolute;
     top: 10px;
     right: 12px;
@@ -789,12 +789,12 @@ body {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.phone-modal-close:hover {
+.contact-modal-close:hover {
     background-color: var(--chr-black);
     color: var(--chr-white);
 }
 
-.phone-modal-kicker {
+.contact-modal-kicker {
     display: block;
     font-size: 0.75rem;
     font-weight: 700;
@@ -804,15 +804,16 @@ body {
     margin-bottom: 8px;
 }
 
-.phone-modal-number {
+.contact-modal-value {
     font-family: 'Georgia', serif;
-    font-size: 1.9rem;
+    font-size: 1.75rem;
     color: var(--chr-black);
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
     margin-bottom: 8px;
+    word-break: break-word;
 }
 
-.phone-modal-sub {
+.contact-modal-sub {
     font-size: 0.9rem;
     color: var(--chr-text-muted);
     margin-bottom: 20px;
@@ -945,18 +946,6 @@ body {
     border-color: var(--chr-accent);
 }
 
-.chr-btn-outline {
-    background-color: transparent;
-    color: var(--chr-black);
-    border: 1px solid var(--chr-black);
-}
-
-.chr-btn-outline:hover {
-    background-color: var(--chr-black);
-    border-color: var(--chr-black);
-    color: var(--chr-white);
-}
-
 /* ==========================================================================
    6. BLACK FOOTER BAND, FLOATING 1:1 WATERMARK & BOTTOM SOCIAL DOCK
    ========================================================================== */
@@ -968,13 +957,30 @@ body {
     border-top: 1px solid rgba(212, 195, 161, 0.2);
 }
 
-.footer-powered {
-    font-family: 'Georgia', serif;
-    font-size: 1.15rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--chr-gold);
-    margin-bottom: 14px;
+.chr-footer-cta {
+    margin-bottom: 18px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.5px;
+    opacity: 0.65;
+    transition: opacity 0.25s ease;
+}
+
+.chr-footer-cta:hover {
+    opacity: 1;
+}
+
+.chr-footer-cta a {
+    color: #d4c3a1;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(212, 195, 161, 0.35);
+    padding-bottom: 2px;
+    transition: color 0.25s ease, border-bottom-color 0.25s ease;
+}
+
+.chr-footer-cta a:hover {
+    color: #fff;
+    border-bottom-color: #fff;
 }
 
 .footer-copyright {
