@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Spin Submissions | Our County Country &amp; County Heritage Records</title>
+    <meta name="description" content="Submit your country or folk-country single for airplay consideration on Our County Country Radio, presented by County Heritage Records.">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.countyheritagerecords.com/radiospin/">
+    <meta property="og:title" content="Radio Spin Submissions | Our County Country">
+    <meta property="og:description" content="Submit your track metadata and cloud MP3 link for editorial airplay consideration on Our County Country Radio.">
+    <meta property="og:image" content="https://www.countyheritagerecords.com/radiospin/images/radiospinbanner.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Radio Spin Submissions | Our County Country">
+    <meta name="twitter:description" content="Submit your track metadata and cloud MP3 link for editorial airplay consideration on Our County Country Radio.">
+    <meta name="twitter:image" content="https://www.countyheritagerecords.com/radiospin/images/radiospinbanner.jpg">
+
+    <!-- Interior Page Stylesheet, Intake Form Stylesheet & Font Awesome -->
+    <link rel="stylesheet" href="/assets/page.css">
+    <link rel="stylesheet" href="/assets/intake.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Supabase JS v2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WLW4XP09JZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WLW4XP09JZ');
+    </script>
+
+    <!-- Meta Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      
+      fbq('init', '1265745674887608');
+      fbq('track', 'PageView');
+    </script>
+    <noscript>
+      <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1265745674887608&ev=PageView&noscript=1"/>
+    </noscript>
+</head>
+<body>
+
+<!-- ==========================================================================
+     STICKY BLACK HEADER & SLIDE-OUT NAVIGATION
+     ========================================================================== -->
+<header class="site-header">
+    <div class="header-inner">
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <a href="/" class="site-brand">County Heritage Records</a>
+    </div>
+</header>
+
+<nav class="nav-drawer" id="navDrawer" aria-label="Primary Navigation">
+    <ul class="nav-links">
+        <li><a href="/" class="drawer-link">Home</a></li>
+        <li><a href="/#music" class="drawer-link">Featured Music</a></li>
+        <li><a href="/#artists" class="drawer-link">Label Artists</a></li>
+        <li><a href="/#news" class="drawer-link">News</a></li>
+        <li><a href="https://www.youtube.com/@OurCountyCountry" target="_blank" rel="noopener noreferrer" class="drawer-link">Radio</a></li>
+        <li><a href="/radiospin/" class="drawer-link active-page">Radio Spin Intake</a></li>
+        <li><a href="/services/" class="drawer-link">Creator Services</a></li>
+        <li><a href="/about/" class="drawer-link">About Us</a></li>
+        <li><a href="#contact" class="drawer-link">Connect</a></li>
+    </ul>
+    <div class="nav-drawer-footer">
+        &copy; 2026 County Heritage Records
+    </div>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- ==========================================================================
+     CENTERED PAGE SHELL (Full-bleed on phones; 1200px framed on PC/landscape)
+     ========================================================================== -->
+<div class="page-shell">
+
+    <!-- STATIC 16:9 HERO BANNER -->
+    <section class="page-hero" aria-label="Our County Country Radio Spin Submissions">
+        <img src="/radiospin/images/radiospinbanner.jpg" alt="Our County Country Radio Spin Submissions - County Heritage Records">
+    </section>
+
+    <!-- INTRO BAND (White Background) -->
+    <section class="module-section module-white">
+        <div class="module-inner">
+            <div class="module-header">
+                <h2>Our County Country &bull; Radio Spin Intake</h2>
+                <div class="module-divider"></div>
+                <p class="module-subhead">
+                    Submit your single directly to our editorial curation desk for airplay consideration on Our County Country Radio—no portal account required.
+                </p>
+            </div>
+
+            <div class="intake-intro">
+                <p>
+                    Complete the track details below and paste a direct share link to your MP3 master hosted on <strong>Dropbox</strong>, <strong>Google Drive</strong>, or <strong>OneDrive</strong>.
+                </p>
+                <p>
+                    Fields marked with <span style="color: #991b26; font-weight: 700;">*</span> are required. Streaming destinations, genre/mood tags, pitch notes, and lyrics are optional and can be expanded below.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUBMISSION FORM BAND (Light Grey Background) -->
+    <section class="module-section module-grey">
+        <div class="module-inner">
+            <div class="intake-wrapper">
+
+                <!-- Confirmation Receipt (Shown after successful submission) -->
+                <div id="submissionReceipt" class="submission-receipt" role="status" aria-live="polite">
+                    <span class="receipt-badge">Submission Received</span>
+                    <h3>Thank You for Submitting to Our County Country</h3>
+                    <p style="color: var(--chr-text-muted); font-size: 0.96rem;">
+                        Your track has been logged in our editorial curation queue for review.
+                    </p>
+                    <div id="receiptSummary" class="receipt-summary"></div>
+                    <div class="cta-button-row">
+                        <button type="button" id="submitAnotherBtn" class="chr-btn">
+                            Submit Another Track
+                        </button>
+                        <a href="https://www.youtube.com/@OurCountyCountry" target="_blank" rel="noopener noreferrer" class="chr-btn chr-btn-outline">
+                            Visit Our County Country
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Main Intake Form -->
+                <form id="radiospinForm" class="intake-form" novalidate>
+
+                    <!-- Honeypot anti-spam field -->
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="websiteConfirm">Leave this field blank</label>
+                        <input type="text" id="websiteConfirm" name="websiteConfirm" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div id="formErrorBanner" class="form-alert-error" role="alert"></div>
+
+                    <!-- SECTION 1: REQUIRED TRACK & ARTIST DETAILS -->
+                    <div class="intake-card">
+                        <div class="intake-card-header">
+                            <h3>1. Track &amp; Artist Details</h3>
+                            <span class="intake-card-hint">* Required Fields</span>
+                        </div>
+
+                        <div class="intake-grid-2">
+                            <div class="intake-field">
+                                <label class="intake-label" for="artistName">
+                                    Artist Name <span class="req">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="artistName"
+                                    name="artistName"
+                                    required
+                                    maxlength="120"
+                                    placeholder="e.g., Our County Line"
+                                    class="intake-input"
+                                >
+                            </div>
+
+                            <div class="intake-field">
+                                <label class="intake-label" for="featuredArtist">
+                                    Featured Artist (Optional)
+                                </label>
+                                <input
+                                    type="text"
+                                    id="featuredArtist"
+                                    name="featuredArtist"
+                                    maxlength="120"
+                                    placeholder="e.g., feat. Amity Lancaster"
+                                    class="intake-input"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="intake-grid-2 intake-block-gap">
+                            <div class="intake-field">
+                                <label class="intake-label" for="songTitle">
+                                    Song Title <span class="req">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="songTitle"
+                                    name="songTitle"
+                                    required
+                                    maxlength="160"
+                                    placeholder="e.g., Barbed Wire and a Sunday Dress"
+                                    class="intake-input"
+                                >
+                            </div>
+
+                            <div class="intake-field">
+                                <label class="intake-label" for="contactEmail">
+                                    Contact E-Mail <span class="req">*</span>
+                                </label>
+                                <input
+                                    type="email"
+                                    id="contactEmail"
+                                    name="contactEmail"
+                                    required
+                                    maxlength="180"
+                                    placeholder="you@example.com"
+                                    class="intake-input"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Track Length Dropdowns (Minutes 0-6, Seconds 0-59; Default 0:00) -->
+                        <div class="intake-field intake-block-gap">
+                            <label class="intake-label" for="durationMinutes">
+                                Track Length (Minutes &amp; Seconds) <span class="req">*</span>
+                            </label>
+                            <div class="duration-row">
+                                <select id="durationMinutes" name="durationMinutes" class="intake-select" aria-label="Track length minutes">
+                                    <option value="0" selected>0 min</option>
+                                    <option value="1">1 min</option>
+                                    <option value="2">2 min</option>
+                                    <option value="3">3 min</option>
+                                    <option value="4">4 min</option>
+                                    <option value="5">5 min</option>
+                                    <option value="6">6 min</option>
+                                </select>
+
+                                <select id="durationSeconds" name="durationSeconds" class="intake-select" aria-label="Track length seconds">
+                                </select>
+
+                                <div id="durationPreview" class="duration-badge">
+                                    Runtime: 0:00
+                                </div>
+                            </div>
+                            <p id="durationError" class="intake-field-error">
+                                Please select a track length greater than 0:00.
+                            </p>
+                        </div>
+
+                        <!-- Track Creation & AI Disclosure (6 Cards) -->
+                        <div class="intake-field intake-block-gap">
+                            <label class="intake-label">
+                                Track Creation &amp; AI Disclosure <span class="req">*</span>
+                            </label>
+                            <input type="hidden" id="songType" name="songType" value="ai_audio_human_lyrics">
+                            <div id="disclosureGrid" class="disclosure-grid"></div>
+                        </div>
+
+                        <!-- Explicit Lyrics / Content Checkbox -->
+                        <div class="explicit-row">
+                            <label class="checkbox-item crimson-check" for="explicitContent">
+                                <input type="checkbox" id="explicitContent" name="explicitContent">
+                                <span>
+                                    <strong>Explicit Lyrics / Content</strong> (Flagged for radio &amp; Smart Page)
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2: CLOUD MEDIA LINKS (MP3 REQUIRED, ARTWORK OPTIONAL) -->
+                    <div class="intake-card intake-card--crimson">
+                        <div class="intake-card-header">
+                            <h3>2. Cloud Audio &amp; Cover Art Links</h3>
+                            <span class="intake-card-hint">Dropbox, Google Drive, or OneDrive Only</span>
+                        </div>
+
+                        <div class="intake-field">
+                            <label class="intake-label" for="mp3Url">
+                                Dropbox / Google Drive / OneDrive &mdash; Link to Song MP3 <span class="req">*</span>
+                            </label>
+                            <input
+                                type="url"
+                                id="mp3Url"
+                                name="mp3Url"
+                                required
+                                placeholder="https://www.dropbox.com/... or https://drive.google.com/... or https://1drv.ms/..."
+                                class="intake-input"
+                            >
+                            <p id="mp3UrlError" class="intake-field-error">
+                                Please enter a valid https:// link from Dropbox, Google Drive, or OneDrive.
+                            </p>
+                            <div class="intake-helper-note">
+                                <strong>Sharing Permission Reminder:</strong> Please set your MP3 file sharing permissions to <strong>&ldquo;Anyone with the link can view&rdquo;</strong> (with no sign-in or access-request approval required) so our curation team can audition your track without delay.
+                            </div>
+                        </div>
+
+                        <div class="intake-field intake-block-gap">
+                            <label class="intake-label" for="artworkUrl">
+                                Dropbox / Google Drive / OneDrive &mdash; Link to Album Art (Optional)
+                            </label>
+                            <input
+                                type="url"
+                                id="artworkUrl"
+                                name="artworkUrl"
+                                placeholder="https://www.dropbox.com/... or https://drive.google.com/... or https://1drv.ms/..."
+                                class="intake-input"
+                            >
+                            <p id="artworkUrlError" class="intake-field-error">
+                                Please enter a valid https:// link from Dropbox, Google Drive, or OneDrive (or leave blank).
+                            </p>
+                            <div class="intake-helper-note">
+                                <strong>Sharing Permission Reminder:</strong> If providing cover artwork (1:1 square JPG, PNG, or WebP recommended), please set the file to <strong>&ldquo;Anyone with the link can view&rdquo;</strong> so our team can access it.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 3: COLLAPSED OPTIONAL STREAMING LINKS -->
+                    <details class="intake-details">
+                        <summary>
+                            <div class="summary-title-group">
+                                <span class="summary-title">3. Streaming &amp; Smart-Link Destinations</span>
+                                <span class="optional-pill">Optional</span>
+                            </div>
+                            <span class="summary-toggle-icon">
+                                <span class="closed-text">+ Expand</span>
+                                <span class="open-text">&minus; Collapse</span>
+                            </span>
+                        </summary>
+                        <div class="intake-details-body">
+                            <p style="font-size: 0.85rem; color: var(--chr-text-muted); margin-bottom: 18px;">
+                                If your track is already live on streaming platforms, share any of the links below (all optional).
+                            </p>
+                            <div class="intake-grid-3">
+                                <div class="intake-field">
+                                    <label class="intake-label" for="spotifyUrl">Spotify Track URL</label>
+                                    <input
+                                        type="url"
+                                        id="spotifyUrl"
+                                        name="spotifyUrl"
+                                        placeholder="https://open.spotify.com/track/..."
+                                        class="intake-input"
+                                    >
+                                </div>
+
+                                <div class="intake-field">
+                                    <label class="intake-label" for="appleMusicUrl">Apple Music Track URL</label>
+                                    <input
+                                        type="url"
+                                        id="appleMusicUrl"
+                                        name="appleMusicUrl"
+                                        placeholder="https://music.apple.com/..."
+                                        class="intake-input"
+                                    >
+                                </div>
+
+                                <div class="intake-field">
+                                    <label class="intake-label" for="youtubeMusicUrl">YouTube / YouTube Music URL</label>
+                                    <input
+                                        type="url"
+                                        id="youtubeMusicUrl"
+                                        name="youtubeMusicUrl"
+                                        placeholder="https://music.youtube.com/watch?v=..."
+                                        class="intake-input"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- SECTION 4: COLLAPSED OPTIONAL CURATION TAGS, PITCH & LYRICS -->
+                    <details class="intake-details">
+                        <summary>
+                            <div class="summary-title-group">
+                                <span class="summary-title">4. Radio Curation Tags, Pitch &amp; Lyrics</span>
+                                <span class="optional-pill">Optional</span>
+                            </div>
+                            <span class="summary-toggle-icon">
+                                <span class="closed-text">+ Expand</span>
+                                <span class="open-text">&minus; Collapse</span>
+                            </span>
+                        </summary>
+                        <div class="intake-details-body">
+                            <div class="intake-grid-2">
+                                <div class="intake-field">
+                                    <label class="intake-label" for="vocalType">Lead Vocal Style</label>
+                                    <select id="vocalType" name="vocalType" class="intake-select">
+                                        <option value="">Select Vocal Style (Optional)</option>
+                                        <option value="male">Male Vocal</option>
+                                        <option value="female">Female Vocal</option>
+                                        <option value="duet">Duet</option>
+                                        <option value="group">Group / Band Harmonies</option>
+                                        <option value="instrumental">Instrumental</option>
+                                    </select>
+                                </div>
+
+                                <div class="intake-field">
+                                    <label class="intake-label" for="tempo">Track Tempo / Groove</label>
+                                    <select id="tempo" name="tempo" class="intake-select">
+                                        <option value="">Select Tempo (Optional)</option>
+                                        <option value="slow">Slow</option>
+                                        <option value="ballad">Ballad</option>
+                                        <option value="mid_tempo">Mid-Tempo</option>
+                                        <option value="medium">Medium</option>
+                                        <option value="fast">Fast / Up-Tempo</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="intake-field intake-block-gap">
+                                <label class="intake-label">Genres (Optional &mdash; Select up to 3)</label>
+                                <div id="genreChips" class="chip-group"></div>
+                            </div>
+
+                            <div class="intake-field intake-block-gap">
+                                <label class="intake-label">Mood &amp; Vibe (Optional &mdash; Select up to 3)</label>
+                                <div id="moodChips" class="chip-group"></div>
+                            </div>
+
+                            <div class="intake-field intake-block-gap">
+                                <label class="intake-label">Lyrical Themes (Optional &mdash; Select up to 3)</label>
+                                <div id="themeChips" class="chip-group"></div>
+                            </div>
+
+                            <div class="intake-field intake-block-gap">
+                                <div class="pitch-header-row">
+                                    <label class="intake-label" for="pitchNote" style="margin-bottom: 0;">
+                                        Host Pitch Note (Story behind the song for radio intro)
+                                    </label>
+                                    <span id="pitchCounter" class="pitch-counter">0 / 600</span>
+                                </div>
+                                <textarea
+                                    id="pitchNote"
+                                    name="pitchNote"
+                                    rows="3"
+                                    maxlength="600"
+                                    placeholder="Share the story behind the track, inspiration, or credits for the Our County Country host..."
+                                    class="intake-textarea"
+                                ></textarea>
+                            </div>
+
+                            <div class="intake-field intake-block-gap">
+                                <label class="intake-label" for="lyrics">Lyrics (Optional)</label>
+                                <textarea
+                                    id="lyrics"
+                                    name="lyrics"
+                                    rows="5"
+                                    placeholder="Paste song lyrics here..."
+                                    class="intake-textarea"
+                                ></textarea>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- SECTION 5: REQUIRED CONTENT STANDARDS & COMPLIANCE ATTESTATIONS -->
+                    <div class="intake-card intake-card--black">
+                        <div class="intake-card-header">
+                            <h3>5. Content Standards &amp; Compliance Attestations <span style="color: #991b26;">*</span></h3>
+                            <span class="intake-card-hint">All 3 Required</span>
+                        </div>
+
+                        <div class="checkbox-list">
+                            <label class="checkbox-item" for="originalLyricsAttested">
+                                <input type="checkbox" id="originalLyricsAttested" required>
+                                <span>
+                                    <strong>Original Lyrics Attestation:</strong> I certify that all lyrics associated with this track are wholly original to me or properly licensed with full authorization for distribution and presentation on County Heritage Records.
+                                </span>
+                            </label>
+
+                            <label class="checkbox-item" for="noArtistImitationAttested">
+                                <input type="checkbox" id="noArtistImitationAttested" required>
+                                <span>
+                                    <strong>Non-Imitation of Existing Artists:</strong> I certify that this recording, vocal performance, arrangement, and persona do not intentionally imitate, clone, or impersonate any identifiable living or deceased recording artist without express written authorization.
+                                </span>
+                            </label>
+
+                            <label class="checkbox-item crimson-check" for="enforcementPolicyAttested">
+                                <input type="checkbox" id="enforcementPolicyAttested" required>
+                                <span>
+                                    <strong>Policy Enforcement &amp; Standing:</strong> I acknowledge and agree that any submission found to violate these originality, intellectual property, or non-imitation standards will be promptly removed from consideration and archives.
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 6: REQUIRED OUR COUNTY COUNTRY RADIO AIRPLAY SUBMISSION -->
+                    <div class="intake-card intake-card--radio">
+                        <div class="intake-card-header">
+                            <h3>6. Our County Country Radio Airplay Submission <span style="color: #991b26;">*</span></h3>
+                            <span class="intake-card-hint">All 3 Required</span>
+                        </div>
+
+                        <div class="checkbox-list">
+                            <label class="checkbox-item" for="copyrightAttested">
+                                <input type="checkbox" id="copyrightAttested" required>
+                                <span>
+                                    <strong>Copyright Ownership Attestation *:</strong> I confirm that I own or control 100% of the master recording and underlying composition rights (or hold full commercial distribution rights) for this track.
+                                </span>
+                            </label>
+
+                            <label class="checkbox-item" for="broadcastReleaseAttested">
+                                <input type="checkbox" id="broadcastReleaseAttested" required>
+                                <span>
+                                    <strong>Non-Exclusive Broadcast Release *:</strong> I grant County Heritage Records a non-exclusive, royalty-free promotional license to air and archive this track on the Our County Country show and promotional clips.
+                                </span>
+                            </label>
+
+                            <label class="checkbox-item" for="noAirplayGuaranteeAttested">
+                                <input type="checkbox" id="noAirplayGuaranteeAttested" required>
+                                <span>
+                                    <strong>No Airplay Guarantee *:</strong> I understand that submitting a track enters it into editorial curation and does not guarantee broadcast airplay or inclusion on any episode of Our County Country.
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- SUBMIT BUTTON -->
+                    <div class="intake-submit-row">
+                        <button type="submit" id="submitBtn" class="chr-btn chr-btn-crimson">
+                            Submit Song to Radio Spin
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BLACK FOOTER BAND -->
+    <footer class="site-footer" id="contact">
+        <div class="footer-brand">County Heritage Records</div>
+
+        <div class="footer-socials">
+            <a href="https://www.youtube.com/@OurCountyCountry" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <i class="fab fa-facebook"></i>
+            </a>
+        </div>
+
+        <div class="footer-nav">
+            <a href="/">Home</a>
+            <a href="/#music">Music</a>
+            <a href="/#artists">Artists</a>
+            <a href="/#news">News</a>
+            <a href="https://www.youtube.com/@OurCountyCountry" target="_blank" rel="noopener noreferrer">Radio</a>
+            <a href="/radiospin/">Radio Spin Intake</a>
+            <a href="/services/">Creator Services</a>
+            <a href="/about/">About Us</a>
+        </div>
+
+        <p class="footer-copyright">&copy; 2026 County Heritage Records</p>
+    </footer>
+
+</div>
+
+<!-- ==========================================================================
+     HAMBURGER DRAWER & RADIOSPIN INTAKE LOGIC
+     ========================================================================== -->
+<script>
+    // 1. Navigation Drawer
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navDrawer = document.getElementById('navDrawer');
+    const navOverlay = document.getElementById('navOverlay');
+    const drawerLinks = document.querySelectorAll('.drawer-link');
+
+    function toggleMenu(forceClose = false) {
+        const isOpen = forceClose ? false : !navDrawer.classList.contains('open');
+        navDrawer.classList.toggle('open', isOpen);
+        navOverlay.classList.toggle('open', isOpen);
+        hamburgerBtn.classList.toggle('active', isOpen);
+        hamburgerBtn.setAttribute('aria-expanded', isOpen);
+    }
+
+    hamburgerBtn.addEventListener('click', () => toggleMenu());
+    navOverlay.addEventListener('click', () => toggleMenu(true));
+    drawerLinks.forEach(link => link.addEventListener('click', () => toggleMenu(true)));
+
+    // 2. Supabase Public Client Configuration
+    const SUPABASE_URL = 'https://jkvbmwazxlqhehvvcqfa.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_X4bWL3qn-lfXnkzDuIjx8Q_DVJNSZRP';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    // 3. Form Options Matching Portal SongFormClient
+    const SONG_TYPES = [
+        {
+            value: 'ai_generated',
+            label: 'AI Generated',
+            desc: 'Lyrics and audio both generated with AI tools.'
+        },
+        {
+            value: 'ai_audio_human_lyrics',
+            label: 'AI Assisted (Human Lyrics + AI Audio)',
+            desc: 'Original human-written lyrics brought to life with AI vocals/instrumentation.'
+        },
+        {
+            value: 'ai_vocals_human_instruments',
+            label: 'AI Vocals + Human Instruments',
+            desc: 'Live human instrumentation paired with an AI vocal model.'
+        },
+        {
+            value: 'human_in_the_mix',
+            label: 'Human in the Mix',
+            desc: 'Hybrid recording combining live human performances and AI elements.'
+        },
+        {
+            value: 'ai_mixing_only',
+            label: 'Human (AI Mixing / Mastering)',
+            desc: '100% human vocals and instruments with AI-assisted mixing or mastering.'
+        },
+        {
+            value: 'human_100',
+            label: '100% Human',
+            desc: 'Written, performed, recorded, and mixed entirely by humans.'
+        }
+    ];
+
+    const GENRE_OPTIONS = [
+        'Country',
+        'Rock',
+        'Pop',
+        'Americana',
+        'Celtic',
+        'Singer-Songwriter',
+        'Folk',
+        'Bluegrass',
+        'Red Dirt / Outlaw',
+        'Other'
+    ];
+
+    const MOOD_OPTIONS = [
+        'Fun',
+        'Upbeat / Feel-Good',
+        'Romantic',
+        'Nostalgic',
+        'Heartbreak',
+        'Sad',
+        'Emotional',
+        'Angry / Revenge',
+        'Empowering',
+        'Storytelling',
+        'Party / Drinking',
+        'Spiritual / Faith'
+    ];
+
+    const THEME_OPTIONS = [
+        'Small Town',
+        'Love & Marriage',
+        'Breakup',
+        'Family & Home',
+        'Backroads & Trucks',
+        'Faith',
+        'Working Class',
+        'Summer / Tailgate',
+        'Holiday / Seasonal',
+        'Other'
+    ];
+
+    const selectedGenres = ['Country'];
+    const selectedMoods = [];
+    const selectedThemes = [];
+
+    // Populate Seconds Dropdown (0-59, default 0)
+    const minutesSelect = document.getElementById('durationMinutes');
+    const secondsSelect = document.getElementById('durationSeconds');
+    const durationPreview = document.getElementById('durationPreview');
+    const durationError = document.getElementById('durationError');
+
+    for (let s = 0; s <= 59; s++) {
+        const opt = document.createElement('option');
+        opt.value = String(s);
+        opt.textContent = `${String(s).padStart(2, '0')} sec`;
+        if (s === 0) opt.selected = true;
+        secondsSelect.appendChild(opt);
+    }
+
+    function getTotalDurationSeconds() {
+        const mins = parseInt(minutesSelect.value, 10) || 0;
+        const secs = parseInt(secondsSelect.value, 10) || 0;
+        return mins * 60 + secs;
+    }
+
+    function updateDurationDisplay(showZeroError = false) {
+        const mins = parseInt(minutesSelect.value, 10) || 0;
+        const secs = parseInt(secondsSelect.value, 10) || 0;
+        const total = mins * 60 + secs;
+        durationPreview.textContent = `Runtime: ${mins}:${String(secs).padStart(2, '0')}`;
+
+        if (total > 0) {
+            minutesSelect.classList.remove('is-invalid');
+            secondsSelect.classList.remove('is-invalid');
+            durationError.classList.remove('visible');
+        } else if (showZeroError) {
+            minutesSelect.classList.add('is-invalid');
+            secondsSelect.classList.add('is-invalid');
+            durationError.classList.add('visible');
+        }
+    }
+
+    minutesSelect.addEventListener('change', () => updateDurationDisplay(false));
+    secondsSelect.addEventListener('change', () => updateDurationDisplay(false));
+
+    // Render Track Creation & AI Disclosure Cards
+    const songTypeInput = document.getElementById('songType');
+    const disclosureGrid = document.getElementById('disclosureGrid');
+
+    function renderDisclosureCards() {
+        disclosureGrid.innerHTML = '';
+        SONG_TYPES.forEach(item => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'disclosure-card' + (songTypeInput.value === item.value ? ' selected' : '');
+            btn.innerHTML = `
+                <div class="disclosure-card-title">${item.label}</div>
+                <div class="disclosure-card-desc">${item.desc}</div>
+            `;
+            btn.addEventListener('click', () => {
+                songTypeInput.value = item.value;
+                renderDisclosureCards();
+            });
+            disclosureGrid.appendChild(btn);
+        });
+    }
+    renderDisclosureCards();
+
+    // Render Toggle Chips (Genres, Moods, Themes)
+    function renderChipGroup(containerId, options, stateArray, activeClass, max = 3) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        options.forEach(option => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const isActive = stateArray.includes(option);
+            btn.className = 'tag-chip' + (isActive ? ` ${activeClass}` : '');
+            btn.textContent = option;
+            btn.addEventListener('click', () => {
+                const idx = stateArray.indexOf(option);
+                if (idx >= 0) {
+                    stateArray.splice(idx, 1);
+                } else if (stateArray.length < max) {
+                    stateArray.push(option);
+                }
+                renderChipGroup(containerId, options, stateArray, activeClass, max);
+            });
+            container.appendChild(btn);
+        });
+    }
+
+    renderChipGroup('genreChips', GENRE_OPTIONS, selectedGenres, 'active-navy', 3);
+    renderChipGroup('moodChips', MOOD_OPTIONS, selectedMoods, 'active-black', 3);
+    renderChipGroup('themeChips', THEME_OPTIONS, selectedThemes, 'active-crimson', 3);
+
+    // Pitch Character Counter
+    const pitchNoteInput = document.getElementById('pitchNote');
+    const pitchCounter = document.getElementById('pitchCounter');
+    pitchNoteInput.addEventListener('input', () => {
+        pitchCounter.textContent = `${pitchNoteInput.value.length} / 600`;
+    });
+
+    // Cloud URL Validation (Dropbox, Google Drive, OneDrive https:// only)
+    const ALLOWED_CLOUD_HOSTS = [
+        'dropbox.com',
+        'dl.dropboxusercontent.com',
+        'drive.google.com',
+        'docs.google.com',
+        'onedrive.live.com',
+        '1drv.ms',
+        'sharepoint.com'
+    ];
+
+    function isValidCloudUrl(rawValue) {
+        const trimmed = rawValue.trim();
+        if (!trimmed) return false;
+        try {
+            const parsed = new URL(trimmed);
+            if (parsed.protocol !== 'https:') return false;
+            const host = parsed.hostname.toLowerCase();
+            return ALLOWED_CLOUD_HOSTS.some(
+                allowed => host === allowed || host.endsWith(`.${allowed}`)
+            );
+        } catch {
+            return false;
+        }
+    }
+
+    const mp3UrlInput = document.getElementById('mp3Url');
+    const mp3UrlError = document.getElementById('mp3UrlError');
+    const artworkUrlInput = document.getElementById('artworkUrl');
+    const artworkUrlError = document.getElementById('artworkUrlError');
+
+    function validateCloudField(inputEl, errorEl, required) {
+        const val = inputEl.value.trim();
+        if (!val) {
+            if (required) {
+                inputEl.classList.add('is-invalid');
+                errorEl.classList.add('visible');
+                return false;
+            }
+            inputEl.classList.remove('is-invalid');
+            errorEl.classList.remove('visible');
+            return true;
+        }
+
+        const valid = isValidCloudUrl(val);
+        inputEl.classList.toggle('is-invalid', !valid);
+        errorEl.classList.toggle('visible', !valid);
+        return valid;
+    }
+
+    // Immediate red highlight as user types or leaves field
+    mp3UrlInput.addEventListener('input', () => {
+        if (!mp3UrlInput.value.trim()) {
+            mp3UrlInput.classList.remove('is-invalid');
+            mp3UrlError.classList.remove('visible');
+            return;
+        }
+        validateCloudField(mp3UrlInput, mp3UrlError, true);
+    });
+    mp3UrlInput.addEventListener('blur', () => validateCloudField(mp3UrlInput, mp3UrlError, true));
+
+    artworkUrlInput.addEventListener('input', () => validateCloudField(artworkUrlInput, artworkUrlError, false));
+    artworkUrlInput.addEventListener('blur', () => validateCloudField(artworkUrlInput, artworkUrlError, false));
+
+    function normalizeOptionalUrl(raw) {
+        const trimmed = raw.trim();
+        if (!trimmed) return null;
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return `https://${trimmed}`;
+    }
+
+    function validateDspUrl(rawUrl, expectedHost, label) {
+        if (!rawUrl) return null;
+        try {
+            const parsed = new URL(rawUrl);
+            const host = parsed.hostname.toLowerCase();
+            if (host !== expectedHost && !host.endsWith(`.${expectedHost}`)) {
+                return `${label} URL must be from ${expectedHost}.`;
+            }
+            return null;
+        } catch {
+            return `Please enter a valid ${label} URL.`;
+        }
+    }
+
+    // Form Submission
+    const form = document.getElementById('radiospinForm');
+    const errorBanner = document.getElementById('formErrorBanner');
+    const submitBtn = document.getElementById('submitBtn');
+    const receiptBox = document.getElementById('submissionReceipt');
+    const receiptSummary = document.getElementById('receiptSummary');
+    const submitAnotherBtn = document.getElementById('submitAnotherBtn');
+
+    function showError(msg) {
+        errorBanner.textContent = msg;
+        errorBanner.classList.add('visible');
+        errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function clearError() {
+        errorBanner.textContent = '';
+        errorBanner.classList.remove('visible');
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearError();
+
+        // Honeypot check
+        if (document.getElementById('websiteConfirm').value.trim() !== '') {
+            return;
+        }
+
+        const artistName = document.getElementById('artistName').value.trim();
+        const featuredArtist = document.getElementById('featuredArtist').value.trim() || null;
+        const songTitle = document.getElementById('songTitle').value.trim();
+        const contactEmail = document.getElementById('contactEmail').value.trim();
+        const durationSeconds = getTotalDurationSeconds();
+        const songType = songTypeInput.value;
+        const explicitContent = document.getElementById('explicitContent').checked;
+        const mp3Url = mp3UrlInput.value.trim();
+        const artworkUrl = artworkUrlInput.value.trim() || null;
+
+        if (!artistName) {
+            showError('Artist Name is required.');
+            document.getElementById('artistName').focus();
+            return;
+        }
+
+        if (!songTitle) {
+            showError('Song Title is required.');
+            document.getElementById('songTitle').focus();
+            return;
+        }
+
+        if (!contactEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
+            showError('Please enter a valid Contact E-mail address.');
+            document.getElementById('contactEmail').focus();
+            return;
+        }
+
+        if (durationSeconds <= 0) {
+            updateDurationDisplay(true);
+            showError('Track Length is required and must be greater than 0:00.');
+            minutesSelect.focus();
+            return;
+        }
+
+        const mp3Valid = validateCloudField(mp3UrlInput, mp3UrlError, true);
+        if (!mp3Valid) {
+            showError('Please provide a valid https:// Dropbox, Google Drive, or OneDrive link to your song MP3.');
+            mp3UrlInput.focus();
+            return;
+        }
+
+        const artValid = validateCloudField(artworkUrlInput, artworkUrlError, false);
+        if (!artValid) {
+            showError('Album Art link must be a valid https:// Dropbox, Google Drive, or OneDrive URL (or leave it blank).');
+            artworkUrlInput.focus();
+            return;
+        }
+
+        // Optional DSP links
+        const normSpotify = normalizeOptionalUrl(document.getElementById('spotifyUrl').value);
+        const normApple = normalizeOptionalUrl(document.getElementById('appleMusicUrl').value);
+        const normYoutube = normalizeOptionalUrl(document.getElementById('youtubeMusicUrl').value);
+
+        const spotifyErr = validateDspUrl(normSpotify, 'open.spotify.com', 'Spotify');
+        if (spotifyErr) {
+            showError(spotifyErr);
+            return;
+        }
+        const appleErr = validateDspUrl(normApple, 'music.apple.com', 'Apple Music');
+        if (appleErr) {
+            showError(appleErr);
+            return;
+        }
+        const youtubeErr = validateDspUrl(normYoutube, 'youtube.com', 'YouTube');
+        if (youtubeErr) {
+            showError(youtubeErr);
+            return;
+        }
+
+        const dspLinks = {};
+        if (normSpotify) dspLinks.spotify = normSpotify;
+        if (normApple) dspLinks.apple_music = normApple;
+        if (normYoutube) dspLinks.youtube_music = normYoutube;
+
+        // Required Attestations
+        const originalLyricsAttested = document.getElementById('originalLyricsAttested').checked;
+        const noArtistImitationAttested = document.getElementById('noArtistImitationAttested').checked;
+        const enforcementPolicyAttested = document.getElementById('enforcementPolicyAttested').checked;
+        const copyrightAttested = document.getElementById('copyrightAttested').checked;
+        const broadcastReleaseAttested = document.getElementById('broadcastReleaseAttested').checked;
+        const noAirplayGuaranteeAttested = document.getElementById('noAirplayGuaranteeAttested').checked;
+
+        if (!originalLyricsAttested || !noArtistImitationAttested || !enforcementPolicyAttested) {
+            showError('Please review and check all three Content Standards & Compliance Attestations.');
+            return;
+        }
+
+        if (!copyrightAttested || !broadcastReleaseAttested || !noAirplayGuaranteeAttested) {
+            showError('Please review and check all three Our County Country Radio Airplay Submission boxes.');
+            return;
+        }
+
+        const vocalType = document.getElementById('vocalType').value || null;
+        const tempo = document.getElementById('tempo').value || null;
+        const pitchNote = pitchNoteInput.value.trim() || null;
+        const lyrics = document.getElementById('lyrics').value
+            .replace(/\r\n/g, '\n')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim() || null;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting Track...';
+
+        try {
+            const { data, error } = await supabaseClient.rpc('submit_radiospin_song', {
+                p_guest_artist_name: artistName,
+                p_featured_artist: featuredArtist,
+                p_song_title: songTitle,
+                p_submitter_email: contactEmail,
+                p_song_type: songType,
+                p_duration_seconds: durationSeconds,
+                p_explicit_content: explicitContent,
+                p_external_mp3_url: mp3Url,
+                p_external_artwork_url: artworkUrl,
+                p_vocal_type: vocalType,
+                p_tempo: tempo,
+                p_genre_tags: selectedGenres.length > 0 ? selectedGenres : ['Country'],
+                p_mood_tags: selectedMoods,
+                p_themes: selectedThemes,
+                p_pitch_note: pitchNote,
+                p_lyrics: lyrics,
+                p_dsp_links: dspLinks,
+                p_original_lyrics_attested: originalLyricsAttested,
+                p_no_artist_imitation_attested: noArtistImitationAttested,
+                p_enforcement_policy_attested: enforcementPolicyAttested,
+                p_copyright_attested: copyrightAttested,
+                p_broadcast_release_attested: broadcastReleaseAttested,
+                p_no_airplay_guarantee_attested: noAirplayGuaranteeAttested
+            });
+
+            if (error) {
+                throw new Error(error.message || 'Unable to submit song.');
+            }
+
+            const mins = Math.floor(durationSeconds / 60);
+            const secs = durationSeconds % 60;
+            const formattedRuntime = `${mins}:${String(secs).padStart(2, '0')}`;
+
+            receiptSummary.innerHTML = `
+                <div><strong>Artist:</strong> ${escapeHtml(artistName)}${featuredArtist ? ` (feat. ${escapeHtml(featuredArtist)})` : ''}</div>
+                <div><strong>Song Title:</strong> ${escapeHtml(songTitle)}</div>
+                <div><strong>Track Length:</strong> ${formattedRuntime}</div>
+                <div><strong>Contact E-Mail:</strong> ${escapeHtml(contactEmail)}</div>
+                <div><strong>Reference ID:</strong> <code>${escapeHtml(data || 'Confirmed')}</code></div>
+            `;
+
+            form.style.display = 'none';
+            receiptBox.classList.add('visible');
+            receiptBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (err) {
+            showError(err instanceof Error ? err.message : 'Unexpected error submitting track.');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Song to Radio Spin';
+        }
+    });
+
+    submitAnotherBtn.addEventListener('click', () => {
+        form.reset();
+        songTypeInput.value = 'ai_audio_human_lyrics';
+        renderDisclosureCards();
+        selectedGenres.splice(0, selectedGenres.length, 'Country');
+        selectedMoods.splice(0, selectedMoods.length);
+        selectedThemes.splice(0, selectedThemes.length);
+        renderChipGroup('genreChips', GENRE_OPTIONS, selectedGenres, 'active-navy', 3);
+        renderChipGroup('moodChips', MOOD_OPTIONS, selectedMoods, 'active-black', 3);
+        renderChipGroup('themeChips', THEME_OPTIONS, selectedThemes, 'active-crimson', 3);
+        pitchCounter.textContent = '0 / 600';
+        minutesSelect.value = '0';
+        secondsSelect.value = '0';
+        updateDurationDisplay(false);
+        mp3UrlInput.classList.remove('is-invalid');
+        mp3UrlError.classList.remove('visible');
+        artworkUrlInput.classList.remove('is-invalid');
+        artworkUrlError.classList.remove('visible');
+        clearError();
+        receiptBox.classList.remove('visible');
+        form.style.display = 'flex';
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+</script>
+
+</body>
+</html>
