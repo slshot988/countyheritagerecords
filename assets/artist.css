@@ -1,5 +1,5 @@
 /* ==========================================================================
-   /assets/artist.css - County Heritage Records Multi-Layout Link Hub (v5)
+   /assets/artist.css - County Heritage Records Multi-Layout Link Hub (v6)
    Supports 3 Layouts (Classic Stack, Daisy Petal Hub, Sleek Pro Remote)
    and all 9 Official County Heritage Records Color Themes.
    ========================================================================== */
@@ -350,7 +350,7 @@ body {
     filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
 }
 
-/* Social Petal Accents (shown in Daisy mode) */
+/* Social Petal Accents (shown ONLY in Daisy mode) */
 .btn-instagram {
     background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
     border: 1px solid rgba(255, 255, 255, 0.28);
@@ -378,9 +378,9 @@ body {
     width: 100%;
 }
 
-/* Social petals only render inside the radial bloom in Daisy mode */
-.layout-classic .daisy-social-petal,
-.layout-remote .daisy-social-petal {
+/* Social petals ONLY render inside the radial bloom in Daisy mode */
+.layout-classic .link-funnel .daisy-social-petal,
+.layout-remote .link-funnel .daisy-social-petal {
     display: none;
 }
 
