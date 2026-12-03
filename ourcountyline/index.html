@@ -52,8 +52,8 @@
       <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1265745674887608&ev=PageView&noscript=1"/>
     </noscript>
 
-    <!-- Global Artist Hub CSS & Font Awesome -->
-    <link rel="stylesheet" href="/assets/artist.css">
+    <!-- Global Artist Hub CSS (v3 cache-buster) & Font Awesome -->
+    <link rel="stylesheet" href="/assets/artist.css?v=3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -68,7 +68,7 @@
             <span>CH 01</span>
         </div>
 
-        <img src="/ourcountyline/images/artist_ourcountyline.jpg" alt="Our County Line" class="artist-avatar">
+        <img src="/ourcountyline/images/artist_ourcountyline.jpg" alt="Our County Line" width="138" height="138" class="artist-avatar">
         <h1 class="artist-title">Our County Line</h1>
 
         <div class="social-icons">
@@ -94,7 +94,7 @@
     <!-- PRIMARY LINK STAGE (Adapts automatically to Classic Stack, Daisy Bloom, or Remote Deck) -->
     <section class="daisy-stage" aria-label="Artist Links">
         <div class="daisy-center-disc">
-            <img src="/ourcountyline/images/artist_ourcountyline.jpg" alt="Our County Line">
+            <img src="/ourcountyline/images/artist_ourcountyline.jpg" alt="Our County Line" width="144" height="144">
         </div>
 
         <div class="link-funnel" id="linkFunnel">
@@ -148,7 +148,7 @@
     <div class="hub-tester-bar">
         <div class="tester-control">
             <label for="layoutSelect" class="tester-label">Layout Style (Test)</label>
-            <select id="layoutSelect" class="tester-select">
+            <select id="layoutSelect" class="tester-select" onchange="setHubLayout(this.value)">
                 <option value="layout-classic" selected>1. Classic Stack</option>
                 <option value="layout-daisy">2. Daisy Petal Bloom</option>
                 <option value="layout-remote">3. Sleek Pro Remote</option>
@@ -157,7 +157,7 @@
 
         <div class="tester-control">
             <label for="themeSelect" class="tester-label">Color Theme (Test)</label>
-            <select id="themeSelect" class="tester-select">
+            <select id="themeSelect" class="tester-select" onchange="setHubTheme(this.value)">
                 <option value="country-heritage" selected>Country Heritage</option>
                 <option value="summer">Summer</option>
                 <option value="ocean">Ocean</option>
@@ -173,15 +173,9 @@
 </footer>
 
 <script>
-  // 1. Auto-hide any unconfigured social icons or buttons
-  document.querySelectorAll('.social-icons a, .link-funnel a').forEach(el => {
-    const href = el.getAttribute('href');
-    if (!href || href.trim() === '') {
-      el.remove();
-    }
-  });
+  const VALID_THEMES = ['country-heritage', 'summer', 'ocean', 'patriot', 'military', 'dark-mode', 'winter', 'princess', 'oak'];
+  const VALID_LAYOUTS = ['layout-classic', 'layout-daisy', 'layout-remote'];
 
-  // 2. Calculate radial spacing indices for active petals in Daisy mode
   function updateDaisyPetals() {
     const funnel = document.getElementById('linkFunnel');
     if (!funnel) return;
@@ -191,44 +185,48 @@
       btn.style.setProperty('--petal-index', idx);
     });
   }
+
+  function setHubTheme(theme) {
+    if (!VALID_THEMES.includes(theme)) return;
+    document.documentElement.setAttribute('data-theme', theme);
+    const themeSelect = document.getElementById('themeSelect');
+    if (themeSelect && themeSelect.value !== theme) {
+      themeSelect.value = theme;
+    }
+  }
+
+  function setHubLayout(layout) {
+    if (!VALID_LAYOUTS.includes(layout)) return;
+    const hubEl = document.getElementById('linkHub');
+    if (hubEl) {
+      hubEl.classList.remove(...VALID_LAYOUTS);
+      hubEl.classList.add(layout);
+    }
+    const layoutSelect = document.getElementById('layoutSelect');
+    if (layoutSelect && layoutSelect.value !== layout) {
+      layoutSelect.value = layout;
+    }
+    updateDaisyPetals();
+  }
+
+  // 1. Auto-hide any unconfigured social icons or buttons
+  document.querySelectorAll('.social-icons a, .link-funnel a').forEach(el => {
+    const href = el.getAttribute('href');
+    if (!href || href.trim() === '') {
+      el.remove();
+    }
+  });
+
+  // 2. Calculate radial spacing indices for active petals in Daisy mode
   updateDaisyPetals();
 
-  // 3. Theme & Layout Tester Dropdowns (with optional ?theme= and ?layout= URL support)
+  // 3. Apply optional ?theme= and ?layout= URL parameters on initial load
   (function () {
-    const htmlEl = document.documentElement;
-    const hubEl = document.getElementById('linkHub');
-    const themeSelect = document.getElementById('themeSelect');
-    const layoutSelect = document.getElementById('layoutSelect');
     const params = new URLSearchParams(window.location.search);
-
-    const validThemes = ['country-heritage', 'summer', 'ocean', 'patriot', 'military', 'dark-mode', 'winter', 'princess', 'oak'];
-    const validLayouts = ['layout-classic', 'layout-daisy', 'layout-remote'];
-
     const initialTheme = params.get('theme');
-    if (initialTheme && validThemes.includes(initialTheme)) {
-      htmlEl.setAttribute('data-theme', initialTheme);
-      if (themeSelect) themeSelect.value = initialTheme;
-    }
-
     const initialLayout = params.get('layout');
-    if (initialLayout && validLayouts.includes(initialLayout) && hubEl) {
-      hubEl.classList.remove(...validLayouts);
-      hubEl.classList.add(initialLayout);
-      if (layoutSelect) layoutSelect.value = initialLayout;
-    }
-
-    if (themeSelect) {
-      themeSelect.addEventListener('change', function () {
-        htmlEl.setAttribute('data-theme', this.value);
-      });
-    }
-
-    if (layoutSelect && hubEl) {
-      layoutSelect.addEventListener('change', function () {
-        hubEl.classList.remove(...validLayouts);
-        hubEl.classList.add(this.value);
-      });
-    }
+    if (initialTheme) setHubTheme(initialTheme);
+    if (initialLayout) setHubLayout(initialLayout);
   })();
 </script>
 

@@ -1,11 +1,29 @@
 /* ==========================================================================
-   /assets/artist.css - County Heritage Records Multi-Layout Link Hub
+   /assets/artist.css - County Heritage Records Multi-Layout Link Hub (v3)
    Supports 3 Layouts (Classic Stack, Daisy Petal Hub, Sleek Pro Remote)
    and all 9 Official County Heritage Records Color Themes.
    ========================================================================== */
 
-:root,
-[data-theme="country-heritage"] {
+:root {
+    --chr-black: #0d0c0a;
+    --chr-charcoal: #1a1815;
+    --chr-surface: #161411;
+    --chr-surface-elevated: #221f1a;
+    --chr-gold: #d4c3a1;
+    --chr-gold-bright: #ffcc99;
+    --chr-white: #ffffff;
+    --chr-text-primary: #f5efe6;
+    --chr-text-muted: #c2b296;
+    --chr-border: rgba(212, 195, 161, 0.28);
+    --chr-accent: #8a6d3b;
+    --chr-glow: rgba(255, 204, 153, 0.14);
+    --chr-chassis-top: #26231e;
+    --chr-chassis-bottom: #11100d;
+    --chr-btn-website: #3b2314;
+    --chr-btn-store: #24487a;
+}
+
+html[data-theme="country-heritage"] {
     --chr-black: #0d0c0a;
     --chr-charcoal: #1a1815;
     --chr-surface: #161411;
@@ -25,7 +43,7 @@
 }
 
 /* Sun-first Summer */
-[data-theme="summer"] {
+html[data-theme="summer"] {
     --chr-black: #6e4708;
     --chr-charcoal: #8c5c0d;
     --chr-surface: #593905;
@@ -37,7 +55,7 @@
     --chr-text-muted: #fef08a;
     --chr-border: rgba(254, 240, 138, 0.35);
     --chr-accent: #0284c7;
-    --chr-glow: rgba(253, 224, 71, 0.2);
+    --chr-glow: rgba(253, 224, 71, 0.22);
     --chr-chassis-top: #9c6710;
     --chr-chassis-bottom: #573704;
     --chr-btn-website: #0369a1;
@@ -45,7 +63,7 @@
 }
 
 /* Ocean */
-[data-theme="ocean"] {
+html[data-theme="ocean"] {
     --chr-black: #063847;
     --chr-charcoal: #0c5266;
     --chr-surface: #052c38;
@@ -57,7 +75,7 @@
     --chr-text-muted: #bae6fd;
     --chr-border: rgba(153, 246, 228, 0.3);
     --chr-accent: #0f766e;
-    --chr-glow: rgba(153, 246, 228, 0.16);
+    --chr-glow: rgba(153, 246, 228, 0.18);
     --chr-chassis-top: #0f627a;
     --chr-chassis-bottom: #042934;
     --chr-btn-website: #0f766e;
@@ -65,7 +83,7 @@
 }
 
 /* Patriot */
-[data-theme="patriot"] {
+html[data-theme="patriot"] {
     --chr-black: #8b1526;
     --chr-charcoal: #a81c30;
     --chr-surface: #6e101e;
@@ -77,7 +95,7 @@
     --chr-text-muted: #dce7f5;
     --chr-border: rgba(255, 255, 255, 0.34);
     --chr-accent: #1e3a8a;
-    --chr-glow: rgba(255, 255, 255, 0.16);
+    --chr-glow: rgba(255, 255, 255, 0.18);
     --chr-chassis-top: #1a2f63;
     --chr-chassis-bottom: #0f1b3b;
     --chr-btn-website: #1e3a8a;
@@ -85,7 +103,7 @@
 }
 
 /* Military */
-[data-theme="military"] {
+html[data-theme="military"] {
     --chr-black: #181c14;
     --chr-charcoal: #252b1f;
     --chr-surface: #1d2218;
@@ -97,7 +115,7 @@
     --chr-text-muted: #c2b898;
     --chr-border: rgba(194, 184, 152, 0.3);
     --chr-accent: #4b5d34;
-    --chr-glow: rgba(194, 184, 152, 0.14);
+    --chr-glow: rgba(194, 184, 152, 0.16);
     --chr-chassis-top: #343d2b;
     --chr-chassis-bottom: #161a12;
     --chr-btn-website: #4b5d34;
@@ -105,7 +123,7 @@
 }
 
 /* Dark Mode */
-[data-theme="dark-mode"] {
+html[data-theme="dark-mode"] {
     --chr-black: #070709;
     --chr-charcoal: #1e1e26;
     --chr-surface: #141418;
@@ -117,7 +135,7 @@
     --chr-text-muted: #a1a1aa;
     --chr-border: rgba(228, 228, 231, 0.22);
     --chr-accent: #6366f1;
-    --chr-glow: rgba(99, 102, 241, 0.18);
+    --chr-glow: rgba(99, 102, 241, 0.2);
     --chr-chassis-top: #272732;
     --chr-chassis-bottom: #101014;
     --chr-btn-website: #312e81;
@@ -125,7 +143,7 @@
 }
 
 /* Winter */
-[data-theme="winter"] {
+html[data-theme="winter"] {
     --chr-black: #1e3a5f;
     --chr-charcoal: #2b4c7e;
     --chr-surface: #172e4d;
@@ -137,7 +155,7 @@
     --chr-text-muted: #bae6fd;
     --chr-border: rgba(224, 242, 254, 0.32);
     --chr-accent: #1d4ed8;
-    --chr-glow: rgba(224, 242, 254, 0.18);
+    --chr-glow: rgba(224, 242, 254, 0.2);
     --chr-chassis-top: #335c99;
     --chr-chassis-bottom: #162b47;
     --chr-btn-website: #1d4ed8;
@@ -145,7 +163,7 @@
 }
 
 /* Princess */
-[data-theme="princess"] {
+html[data-theme="princess"] {
     --chr-black: #9d2966;
     --chr-charcoal: #b8377b;
     --chr-surface: #831f54;
@@ -157,7 +175,7 @@
     --chr-text-muted: #fbcfe8;
     --chr-border: rgba(255, 240, 247, 0.36);
     --chr-accent: #db2777;
-    --chr-glow: rgba(255, 240, 247, 0.22);
+    --chr-glow: rgba(255, 240, 247, 0.24);
     --chr-chassis-top: #cc418a;
     --chr-chassis-bottom: #7a1c4d;
     --chr-btn-website: #be185d;
@@ -165,7 +183,7 @@
 }
 
 /* Oak */
-[data-theme="oak"] {
+html[data-theme="oak"] {
     --chr-black: #3a2314;
     --chr-charcoal: #52331e;
     --chr-surface: #2e1b0f;
@@ -177,7 +195,7 @@
     --chr-text-muted: #e6c79c;
     --chr-border: rgba(230, 199, 156, 0.32);
     --chr-accent: #7c4a21;
-    --chr-glow: rgba(247, 227, 194, 0.16);
+    --chr-glow: rgba(247, 227, 194, 0.18);
     --chr-chassis-top: #5e3b23;
     --chr-chassis-bottom: #29180d;
     --chr-btn-website: #7c4a21;
@@ -192,7 +210,7 @@
 
 html {
     background-color: var(--chr-black);
-    transition: background-color 0.3s ease;
+    transition: background-color 0.25s ease;
 }
 
 body {
@@ -211,7 +229,7 @@ body {
     padding: 36px 20px 32px;
     text-align: center;
     overflow-x: hidden;
-    transition: background 0.3s ease, color 0.3s ease;
+    transition: background 0.25s ease, color 0.25s ease;
 }
 
 /* ==========================================================================
@@ -323,6 +341,12 @@ body {
     border: 1px solid var(--chr-border);
 }
 
+/* Ensure stage wrapper spans full container width in Classic & Remote modes */
+.layout-classic .daisy-stage,
+.layout-remote .daisy-stage {
+    width: 100%;
+}
+
 /* ==========================================================================
    VERSION 1: CLASSIC LINKTREE STACK (layout-classic)
    ========================================================================== */
@@ -420,7 +444,6 @@ body {
     justify-content: center;
 }
 
-/* Subtle decorative botanical ring connecting the petals */
 .layout-daisy .daisy-stage::before {
     content: "";
     position: absolute;
@@ -537,7 +560,6 @@ body {
     position: relative;
 }
 
-/* Top IR emitter / studio status bar */
 .layout-remote::before {
     content: "";
     display: block;
@@ -548,7 +570,6 @@ body {
     margin: 0 auto 16px;
 }
 
-/* Recessed Remote Display Bezel */
 .layout-remote .hub-header {
     width: 100%;
     background-color: rgba(0, 0, 0, 0.34);
@@ -659,7 +680,7 @@ body {
     font-weight: 700;
 }
 
-/* If there is an odd final button (e.g., 5th button), span both columns like a master deck key */
+/* Odd final button spans both columns like a master deck key */
 .layout-remote .link-btn:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     flex-direction: row;
@@ -688,13 +709,11 @@ body {
         inset 0 2px 5px rgba(0, 0, 0, 0.4);
 }
 
-/* Hide Daisy-only center wrapper in Classic & Remote modes */
 .layout-classic .daisy-center-disc,
 .layout-remote .daisy-center-disc {
     display: none;
 }
 
-/* Hide Remote-only status bar in Classic & Daisy modes */
 .layout-classic .remote-status-row,
 .layout-daisy .remote-status-row {
     display: none;
