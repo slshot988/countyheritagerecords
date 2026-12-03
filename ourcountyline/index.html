@@ -52,8 +52,8 @@
       <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1265745674887608&ev=PageView&noscript=1"/>
     </noscript>
 
-    <!-- Global Artist Hub CSS (v3 cache-buster) & Font Awesome -->
-    <link rel="stylesheet" href="/assets/artist.css?v=3">
+    <!-- Global Artist Hub CSS (v5 cache-buster) & Font Awesome -->
+    <link rel="stylesheet" href="/assets/artist.css?v=5">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -63,32 +63,30 @@
     
     <!-- PROFILE HEADER & SOCIALS -->
     <header class="hub-header">
-        <div class="remote-status-row" aria-hidden="true">
-            <span class="remote-led"><span class="remote-led-dot"></span> CHR REMOTE</span>
-            <span>CH 01</span>
+        <div class="avatar-screen-wrap">
+            <img src="/ourcountyline/images/artist_ourcountyline.jpg" alt="Our County Line" width="340" height="340" class="artist-avatar">
+
+            <div class="social-icons">
+                <a href="https://www.instagram.com/ourcountyline/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                   onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - Instagram'}); gtag('event', 'social_click', {event_category: 'engagement', event_label: 'ourcountyline-instagram', artist_name: 'Our County Line', platform: 'Instagram'});">
+                   <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.tiktok.com/@ourcountyline" target="_blank" rel="noopener noreferrer" aria-label="TikTok"
+                   onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - TikTok'}); gtag('event', 'social_click', {event_category: 'engagement', event_label: 'ourcountyline-tiktok', artist_name: 'Our County Line', platform: 'TikTok'});">
+                   <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://www.facebook.com/OurCountyLine" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+                   onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - Facebook'}); gtag('event', 'social_click', {event_category: 'engagement', event_label: 'ourcountyline-facebook', artist_name: 'Our County Line', platform: 'Facebook'});">
+                   <i class="fab fa-facebook"></i>
+                </a>
+                <a href="" target="_blank" rel="noopener noreferrer" aria-label="X"
+                   onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - X'}); gtag('event', 'social_click', {event_category: 'engagement', event_label: 'ourcountyline-x', artist_name: 'Our County Line', platform: 'X'});">
+                   <i class="fab fa-x-twitter"></i>
+                </a>
+            </div>
         </div>
 
-        <img src="/ourcountyline/images/artist_ourcountyline.jpg" alt="Our County Line" width="138" height="138" class="artist-avatar">
         <h1 class="artist-title">Our County Line</h1>
-
-        <div class="social-icons">
-            <a href="https://www.instagram.com/ourcountyline/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-               onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - Instagram'}); gtag('event', 'social_click', {event_category: 'engagement', event_label: 'ourcountyline-instagram', artist_name: 'Our County Line', platform: 'Instagram'});">
-               <i class="fab fa-instagram"></i>
-            </a>
-            <a href="https://www.tiktok.com/@ourcountyline" target="_blank" rel="noopener noreferrer" aria-label="TikTok"
-               onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - TikTok'}); gtag('event', 'social_click', {event_category: 'engagement', event_label: 'ourcountyline-tiktok', artist_name: 'Our County Line', platform: 'TikTok'});">
-               <i class="fab fa-tiktok"></i>
-            </a>
-            <a href="https://www.facebook.com/OurCountyLine" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
-               onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - Facebook'}); gtag('event', 'social_click', {event_category: 'engagement', event_label: 'ourcountyline-facebook', artist_name: 'Our County Line', platform: 'Facebook'});">
-               <i class="fab fa-facebook"></i>
-            </a>
-            <a href="" target="_blank" rel="noopener noreferrer" aria-label="X"
-               onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - X'}); gtag('event', 'social_click', {event_category: 'engagement', event_label: 'ourcountyline-x', artist_name: 'Our County Line', platform: 'X'});">
-               <i class="fab fa-x-twitter"></i>
-            </a>
-        </div>
     </header>
 
     <!-- PRIMARY LINK STAGE (Adapts automatically to Classic Stack, Daisy Bloom, or Remote Deck) -->
@@ -121,7 +119,9 @@
 
             <a href="https://www.ourcountyline.com" class="link-btn btn-website" target="_blank" rel="noopener noreferrer"
                onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - Website'}); gtag('event', 'link_click', {event_category: 'engagement', event_label: 'ourcountyline-website', artist_name: 'Our County Line', platform: 'Website'});">
-                <i class="fas fa-globe"></i>
+                <img src="/ourcountyline/images/ocltransparentlogo.png" alt="" width="34" height="34" class="btn-brand-logo"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+                <i class="fas fa-globe" style="display:none;"></i>
                 <span class="btn-label-full">Official Website</span>
                 <span class="btn-label-short">Website</span>
             </a>
@@ -131,6 +131,35 @@
                 <i class="fas fa-shopping-cart"></i>
                 <span class="btn-label-full">Official Storefront</span>
                 <span class="btn-label-short">Store</span>
+            </a>
+
+            <!-- Social Petals (Automatically shown in Daisy Petal Bloom mode; hidden in Classic & Remote) -->
+            <a href="https://www.instagram.com/ourcountyline/" class="link-btn btn-instagram daisy-social-petal" target="_blank" rel="noopener noreferrer"
+               onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - Instagram'}); gtag('event', 'social_click', {event_category: 'engagement', event_label: 'ourcountyline-instagram', artist_name: 'Our County Line', platform: 'Instagram'});">
+                <i class="fab fa-instagram"></i>
+                <span class="btn-label-full">Follow on Instagram</span>
+                <span class="btn-label-short">Instagram</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@ourcountyline" class="link-btn btn-tiktok daisy-social-petal" target="_blank" rel="noopener noreferrer"
+               onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - TikTok'}); gtag('event', 'social_click', {event_category: 'engagement', event_label: 'ourcountyline-tiktok', artist_name: 'Our County Line', platform: 'TikTok'});">
+                <i class="fab fa-tiktok"></i>
+                <span class="btn-label-full">Follow on TikTok</span>
+                <span class="btn-label-short">TikTok</span>
+            </a>
+
+            <a href="https://www.facebook.com/OurCountyLine" class="link-btn btn-facebook daisy-social-petal" target="_blank" rel="noopener noreferrer"
+               onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - Facebook'}); gtag('event', 'social_click', {event_category: 'engagement', event_label: 'ourcountyline-facebook', artist_name: 'Our County Line', platform: 'Facebook'});">
+                <i class="fab fa-facebook"></i>
+                <span class="btn-label-full">Follow on Facebook</span>
+                <span class="btn-label-short">Facebook</span>
+            </a>
+
+            <a href="" class="link-btn btn-x daisy-social-petal" target="_blank" rel="noopener noreferrer"
+               onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - X'}); gtag('event', 'social_click', {event_category: 'engagement', event_label: 'ourcountyline-x', artist_name: 'Our County Line', platform: 'X'});">
+                <i class="fab fa-x-twitter"></i>
+                <span class="btn-label-full">Follow on X</span>
+                <span class="btn-label-short">X</span>
             </a>
         </div>
     </section>
@@ -176,14 +205,23 @@
   const VALID_THEMES = ['country-heritage', 'summer', 'ocean', 'patriot', 'military', 'dark-mode', 'winter', 'princess', 'oak'];
   const VALID_LAYOUTS = ['layout-classic', 'layout-daisy', 'layout-remote'];
 
-  function updateDaisyPetals() {
+  function updateLinkGeometry() {
     const funnel = document.getElementById('linkFunnel');
     if (!funnel) return;
-    const activeLinks = Array.from(funnel.querySelectorAll('.link-btn'));
-    funnel.style.setProperty('--petal-count', activeLinks.length);
-    activeLinks.forEach((btn, idx) => {
+
+    // All active links (primary + social petals) form the radial ring in Daisy mode
+    const allActiveLinks = Array.from(funnel.querySelectorAll('.link-btn'));
+    funnel.style.setProperty('--petal-count', allActiveLinks.length);
+    allActiveLinks.forEach((btn, idx) => {
       btn.style.setProperty('--petal-index', idx);
+      btn.classList.remove('is-remote-span');
     });
+
+    // Primary links only (for Remote 2-column grid span calculation)
+    const primaryLinks = allActiveLinks.filter(btn => !btn.classList.contains('daisy-social-petal'));
+    if (primaryLinks.length % 2 === 1 && primaryLinks.length > 0) {
+      primaryLinks[primaryLinks.length - 1].classList.add('is-remote-span');
+    }
   }
 
   function setHubTheme(theme) {
@@ -206,7 +244,7 @@
     if (layoutSelect && layoutSelect.value !== layout) {
       layoutSelect.value = layout;
     }
-    updateDaisyPetals();
+    updateLinkGeometry();
   }
 
   // 1. Auto-hide any unconfigured social icons or buttons
@@ -217,8 +255,8 @@
     }
   });
 
-  // 2. Calculate radial spacing indices for active petals in Daisy mode
-  updateDaisyPetals();
+  // 2. Calculate radial spacing for Daisy petals & 2-column span for Remote buttons
+  updateLinkGeometry();
 
   // 3. Apply optional ?theme= and ?layout= URL parameters on initial load
   (function () {
