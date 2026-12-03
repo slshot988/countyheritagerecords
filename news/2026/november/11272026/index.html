@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Do You Hear the Engine Running? | County Heritage Records</title>
-    <meta name="description" content="County Heritage Records is launches its new website promising to champion the future of Country AI Music.">
+    <meta name="description" content="County Heritage Records launches its new website promising to champion the future of Country AI Music.">
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.countyheritagerecords.com/news/2026/november/11272026/">
     <meta property="og:title" content="Do You Hear the Engine Running? | County Heritage Records">
-    <meta property="og:description" content="County Heritage Records is launches its new website promising to champion the future of Country AI Music.">
+    <meta property="og:description" content="County Heritage Records launches its new website promising to champion the future of Country AI Music.">
     <meta property="og:image" content="https://www.countyheritagerecords.com/images/chrpreviewcard.jpg">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Do You Hear the Engine Running? | County Heritage Records">
-    <meta name="twitter:description" content="County Heritage Records is launches its new website promising to champion the future of Country AI Music.">
+    <meta name="twitter:description" content="County Heritage Records launches its new website promising to champion the future of Country AI Music.">
     <meta name="twitter:image" content="https://www.countyheritagerecords.com/images/chrpreviewcard.jpg">
 
     <!-- Shared Interior Page Stylesheet & Font Awesome -->
@@ -52,7 +52,7 @@
 </head>
 <body>
 
-<!-- STICKY BLACK HEADER & SLIDE-OUT NAVIGATION -->
+<!-- STICKY BLACK HEADER & SLIDE-OUT NAVIGATION (Populated by /assets/site-shell.js) -->
 <header class="site-header">
     <div class="header-inner">
         <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Navigation" aria-expanded="false">
@@ -65,19 +65,8 @@
 </header>
 
 <nav class="nav-drawer" id="navDrawer" aria-label="Primary Navigation">
-    <ul class="nav-links">
-        <li><a href="/" class="drawer-link">Home</a></li>
-        <li><a href="/#music" class="drawer-link">Featured Music</a></li>
-        <li><a href="/#artists" class="drawer-link">Label Artists</a></li>
-        <li><a href="/#news" class="drawer-link active-page">News</a></li>
-        <li><a href="https://www.youtube.com/@OurCountyCountry" target="_blank" rel="noopener noreferrer" class="drawer-link">Radio</a></li>
-        <li><a href="/services/" class="drawer-link">Creator Services</a></li>
-        <li><a href="/about/" class="drawer-link">About Us</a></li>
-        <li><a href="#contact" class="drawer-link">Connect</a></li>
-    </ul>
-    <div class="nav-drawer-footer">
-        &copy; 2026 County Heritage Records
-    </div>
+    <ul class="nav-links"></ul>
+    <div class="nav-drawer-footer"></div>
 </nav>
 <div class="nav-overlay" id="navOverlay"></div>
 
@@ -143,59 +132,21 @@
         </div>
     </article>
 
-    <!-- BLACK FOOTER BAND -->
+    <!-- BLACK FOOTER BAND (Populated by /assets/site-shell.js) -->
     <footer class="site-footer" id="contact">
-        <div class="footer-brand">County Heritage Records</div>
-
-        <div class="footer-socials">
-            <a href="https://www.youtube.com/@OurCountyCountry" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                <i class="fab fa-youtube"></i>
-            </a>
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <i class="fab fa-instagram"></i>
-            </a>
-            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-                <i class="fab fa-tiktok"></i>
-            </a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                <i class="fab fa-facebook"></i>
-            </a>
-        </div>
-
-        <div class="footer-nav">
-            <a href="/">Home</a>
-            <a href="/#music">Music</a>
-            <a href="/#artists">Artists</a>
-            <a href="/#news">News</a>
-            <a href="https://www.youtube.com/@OurCountyCountry" target="_blank" rel="noopener noreferrer">Radio</a>
-            <a href="/services/">Creator Services</a>
-            <a href="/about/">About Us</a>
-        </div>
-
-        <p class="footer-copyright">&copy; 2026 County Heritage Records</p>
+        <div class="footer-brand"></div>
+        <div class="footer-socials"></div>
+        <div class="footer-nav"></div>
+        <p class="footer-copyright"></p>
     </footer>
 
 </div>
 
-<!-- HAMBURGER DRAWER & SOCIAL SHARE SCRIPT -->
+<!-- Shared Navigation, Footer Socials & Copyright Renderer -->
+<script src="/assets/site-shell.js"></script>
+
+<!-- ARTICLE SOCIAL SHARE SCRIPT -->
 <script>
-    const hamburgerBtn = document.getElementById('hamburgerBtn');
-    const navDrawer = document.getElementById('navDrawer');
-    const navOverlay = document.getElementById('navOverlay');
-    const drawerLinks = document.querySelectorAll('.drawer-link');
-
-    function toggleMenu(forceClose = false) {
-        const isOpen = forceClose ? false : !navDrawer.classList.contains('open');
-        navDrawer.classList.toggle('open', isOpen);
-        navOverlay.classList.toggle('open', isOpen);
-        hamburgerBtn.classList.toggle('active', isOpen);
-        hamburgerBtn.setAttribute('aria-expanded', isOpen);
-    }
-
-    hamburgerBtn.addEventListener('click', () => toggleMenu());
-    navOverlay.addEventListener('click', () => toggleMenu(true));
-    drawerLinks.forEach(link => link.addEventListener('click', () => toggleMenu(true)));
-
     const pageUrl = encodeURIComponent(window.location.href);
     const pageTitle = encodeURIComponent(document.title);
 

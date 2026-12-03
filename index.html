@@ -53,7 +53,7 @@
 <body>
 
 <!-- ==========================================================================
-     STICKY BLACK HEADER & SLIDE-OUT NAVIGATION
+     STICKY BLACK HEADER & SLIDE-OUT NAVIGATION (Populated by /assets/site-shell.js)
      ========================================================================== -->
 <header class="site-header">
     <div class="header-inner">
@@ -67,19 +67,8 @@
 </header>
 
 <nav class="nav-drawer" id="navDrawer" aria-label="Primary Navigation">
-    <ul class="nav-links">
-        <li><a href="#top" class="drawer-link">Home</a></li>
-        <li><a href="#music" class="drawer-link">Featured Music</a></li>
-        <li><a href="#artists" class="drawer-link">Label Artists</a></li>
-        <li><a href="#news" class="drawer-link">News</a></li>
-        <li><a href="https://www.youtube.com/@OurCountyCountryRadio" target="_blank" rel="noopener noreferrer" class="drawer-link">Radio</a></li>
-        <li><a href="/services/" class="drawer-link">Creator Services</a></li>
-        <li><a href="/about/" class="drawer-link">About Us</a></li>
-        <li><a href="#contact" class="drawer-link">Connect</a></li>
-    </ul>
-    <div class="nav-drawer-footer">
-        &copy; 2026 County Heritage Records
-    </div>
+    <ul class="nav-links"></ul>
+    <div class="nav-drawer-footer"></div>
 </nav>
 <div class="nav-overlay" id="navOverlay"></div>
 
@@ -137,7 +126,7 @@
         </div>
     </section>
 
-<!-- MODULAR SECTION 1: FEATURED MUSIC (White Background - Auto-Populated up to 3 Releases) -->
+    <!-- MODULAR SECTION 1: FEATURED MUSIC (White Background - Auto-Populated up to 3 Releases) -->
     <section class="module-section module-white" id="music">
         <div class="module-inner">
             <div class="module-header">
@@ -205,7 +194,7 @@
         </div>
     </section>
 
-<!-- MODULAR SECTION 3: NEWS (White Background - Auto-Populated up to 6 Posts) -->
+    <!-- MODULAR SECTION 3: NEWS (White Background - Auto-Populated up to 6 Posts) -->
     <section class="module-section module-white" id="news">
         <div class="module-inner">
             <div class="module-header">
@@ -221,62 +210,23 @@
         </div>
     </section>
 
-    <!-- BLACK FOOTER BAND -->
+    <!-- BLACK FOOTER BAND (Populated by /assets/site-shell.js) -->
     <footer class="site-footer" id="contact">
-        <div class="footer-brand">County Heritage Records</div>
-
-        <div class="footer-socials">
-            <a href="https://www.youtube.com/@OurCountyCountry" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                <i class="fab fa-youtube"></i>
-            </a>
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <i class="fab fa-instagram"></i>
-            </a>
-            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-                <i class="fab fa-tiktok"></i>
-            </a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                <i class="fab fa-facebook"></i>
-            </a>
-        </div>
-
-        <div class="footer-nav">
-            <a href="#top">Home</a>
-            <a href="#music">Music</a>
-            <a href="#artists">Artists</a>
-            <a href="#news">News</a>
-            <a href="https://www.youtube.com/@OurCountyCountryRadio" target="_blank" rel="noopener noreferrer">Radio</a>
-            <a href="/services/">Creator Services</a>
-            <a href="/about/">About Us</a>
-        </div>
-
-        <p class="footer-copyright">&copy; 2026 County Heritage Records</p>
+        <div class="footer-brand"></div>
+        <div class="footer-socials"></div>
+        <div class="footer-nav"></div>
+        <p class="footer-copyright"></p>
     </footer>
 
 </div>
 
+<!-- Shared Navigation, Footer Socials & Copyright Renderer -->
+<script src="/assets/site-shell.js"></script>
+
 <!-- ==========================================================================
-     INTERACTIVE SCRIPTS (Hamburger Drawer & 16:9 Carousel)
+     PAGE-SPECIFIC SCRIPTS (16:9 Carousel, Featured Music & News Feeds)
      ========================================================================== -->
 <script>
-    // --- Hamburger Drawer Toggle ---
-    const hamburgerBtn = document.getElementById('hamburgerBtn');
-    const navDrawer = document.getElementById('navDrawer');
-    const navOverlay = document.getElementById('navOverlay');
-    const drawerLinks = document.querySelectorAll('.drawer-link');
-
-    function toggleMenu(forceClose = false) {
-        const isOpen = forceClose ? false : !navDrawer.classList.contains('open');
-        navDrawer.classList.toggle('open', isOpen);
-        navOverlay.classList.toggle('open', isOpen);
-        hamburgerBtn.classList.toggle('active', isOpen);
-        hamburgerBtn.setAttribute('aria-expanded', isOpen);
-    }
-
-    hamburgerBtn.addEventListener('click', () => toggleMenu());
-    navOverlay.addEventListener('click', () => toggleMenu(true));
-    drawerLinks.forEach(link => link.addEventListener('click', () => toggleMenu(true)));
-
     // --- 7-Slide 16:9 Carousel Controller (8s Delay + Manual Pause) ---
     const slides = document.querySelectorAll('.carousel-slide');
     const dots = document.querySelectorAll('.carousel-dot');
@@ -366,7 +316,7 @@
 
     startAutoRotate();
 
-  // --- Dynamic Featured Music Loader (Up to 3 Most Recent Releases) ---
+    // --- Dynamic Featured Music Loader (Up to 3 Most Recent Releases) ---
     async function loadFeaturedMusic() {
         const musicGrid = document.getElementById('musicGrid');
         if (!musicGrid) return;
@@ -406,7 +356,7 @@
 
     loadFeaturedMusic();
 
-  // --- Dynamic News Feed Loader (Up to 6 Most Recent Posts) ---
+    // --- Dynamic News Feed Loader (Up to 6 Most Recent Posts) ---
     async function loadRecentNews() {
         const newsGrid = document.getElementById('newsGrid');
         if (!newsGrid) return;
