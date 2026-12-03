@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="country-heritage">
 <head>
     <meta charset="UTF-8">
     <title>Our County Line | Official Links</title>
@@ -58,12 +58,18 @@
 </head>
 <body>
 
-<div class="link-tree-container">
+<!-- Switch layout class between: layout-classic | layout-daisy | layout-remote -->
+<main id="linkHub" class="link-hub-container layout-classic">
     
     <!-- PROFILE HEADER & SOCIALS -->
-    <div class="link-tree-header">
-        <img src="/ourcountyline/images/artist_ourcountyline.jpg" alt="Our County Line" class="link-tree-logo">
-        <h1 class="link-tree-title">Our County Line</h1>
+    <header class="hub-header">
+        <div class="remote-status-row" aria-hidden="true">
+            <span class="remote-led"><span class="remote-led-dot"></span> CHR REMOTE</span>
+            <span>CH 01</span>
+        </div>
+
+        <img src="/ourcountyline/images/artist_ourcountyline.jpg" alt="Our County Line" class="artist-avatar">
+        <h1 class="artist-title">Our County Line</h1>
 
         <div class="social-icons">
             <a href="https://www.instagram.com/ourcountyline/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
@@ -83,52 +89,147 @@
                <i class="fab fa-x-twitter"></i>
             </a>
         </div>
-    </div>
+    </header>
 
-    <!-- PRIMARY LINK FUNNEL -->
-    <div class="link-funnel">
-        <a href="https://music.apple.com/us/artist/our-county-line/1878001942" class="link-btn btn-apple" target="_blank" rel="noopener noreferrer"
-           onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - Apple Music'}); gtag('event', 'link_click', {event_category: 'engagement', event_label: 'ourcountyline-apple', artist_name: 'Our County Line', platform: 'Apple Music'});">
-            <i class="fab fa-apple"></i> Listen on Apple Music
-        </a>
+    <!-- PRIMARY LINK STAGE (Adapts automatically to Classic Stack, Daisy Bloom, or Remote Deck) -->
+    <section class="daisy-stage" aria-label="Artist Links">
+        <div class="daisy-center-disc">
+            <img src="/ourcountyline/images/artist_ourcountyline.jpg" alt="Our County Line">
+        </div>
 
-        <a href="https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb?si=mRmfm776SIW904A2ABf7hg" class="link-btn btn-spotify" target="_blank" rel="noopener noreferrer"
-           onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - Spotify'}); gtag('event', 'link_click', {event_category: 'engagement', event_label: 'ourcountyline-spotify', artist_name: 'Our County Line', platform: 'Spotify'});">
-            <i class="fab fa-spotify"></i> Listen on Spotify
-        </a>
+        <div class="link-funnel" id="linkFunnel">
+            <a href="https://music.apple.com/us/artist/our-county-line/1878001942" class="link-btn btn-apple" target="_blank" rel="noopener noreferrer"
+               onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - Apple Music'}); gtag('event', 'link_click', {event_category: 'engagement', event_label: 'ourcountyline-apple', artist_name: 'Our County Line', platform: 'Apple Music'});">
+                <i class="fab fa-apple"></i>
+                <span class="btn-label-full">Listen on Apple Music</span>
+                <span class="btn-label-short">Apple Music</span>
+            </a>
 
-        <a href="https://www.youtube.com/@OurCountyLine" class="link-btn btn-youtube" target="_blank" rel="noopener noreferrer"
-           onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - YouTube'}); gtag('event', 'link_click', {event_category: 'engagement', event_label: 'ourcountyline-youtube', artist_name: 'Our County Line', platform: 'YouTube'});">
-            <i class="fab fa-youtube"></i> Watch on YouTube
-        </a>
+            <a href="https://open.spotify.com/artist/6mM8kwk7WAaZLb2tF3eEBb?si=mRmfm776SIW904A2ABf7hg" class="link-btn btn-spotify" target="_blank" rel="noopener noreferrer"
+               onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - Spotify'}); gtag('event', 'link_click', {event_category: 'engagement', event_label: 'ourcountyline-spotify', artist_name: 'Our County Line', platform: 'Spotify'});">
+                <i class="fab fa-spotify"></i>
+                <span class="btn-label-full">Listen on Spotify</span>
+                <span class="btn-label-short">Spotify</span>
+            </a>
 
-        <a href="https://www.ourcountyline.com" class="link-btn btn-website" target="_blank" rel="noopener noreferrer"
-           onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - Website'}); gtag('event', 'link_click', {event_category: 'engagement', event_label: 'ourcountyline-website', artist_name: 'Our County Line', platform: 'Website'});">
-            <i class="fas fa-globe"></i> Official Website
-        </a>
+            <a href="https://www.youtube.com/@OurCountyLine" class="link-btn btn-youtube" target="_blank" rel="noopener noreferrer"
+               onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - YouTube'}); gtag('event', 'link_click', {event_category: 'engagement', event_label: 'ourcountyline-youtube', artist_name: 'Our County Line', platform: 'YouTube'});">
+                <i class="fab fa-youtube"></i>
+                <span class="btn-label-full">Watch on YouTube</span>
+                <span class="btn-label-short">YouTube</span>
+            </a>
 
-        <a href="https://shop.ourcountyline.com/" class="link-btn btn-store" target="_blank" rel="noopener noreferrer"
-           onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - Store'}); gtag('event', 'link_click', {event_category: 'engagement', event_label: 'ourcountyline-store', artist_name: 'Our County Line', platform: 'Shop'});">
-            <i class="fas fa-shopping-cart"></i> Official Storefront
-        </a>
-    </div>
+            <a href="https://www.ourcountyline.com" class="link-btn btn-website" target="_blank" rel="noopener noreferrer"
+               onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - Website'}); gtag('event', 'link_click', {event_category: 'engagement', event_label: 'ourcountyline-website', artist_name: 'Our County Line', platform: 'Website'});">
+                <i class="fas fa-globe"></i>
+                <span class="btn-label-full">Official Website</span>
+                <span class="btn-label-short">Website</span>
+            </a>
 
-    <footer class="chr-footer">
+            <a href="https://shop.ourcountyline.com/" class="link-btn btn-store" target="_blank" rel="noopener noreferrer"
+               onclick="fbq('track', 'ViewContent', {content_name: 'Our County Line - Store'}); gtag('event', 'link_click', {event_category: 'engagement', event_label: 'ourcountyline-store', artist_name: 'Our County Line', platform: 'Shop'});">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="btn-label-full">Official Storefront</span>
+                <span class="btn-label-short">Store</span>
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="chr-footer">
+    <div class="chr-footer-credit">
         <a href="https://www.countyheritagerecords.com" target="_blank" rel="noopener">
             Powered by County Heritage Records &bull; Launch your smart link
         </a>
-    </footer>
+    </div>
 
-</div>
+    <!-- Testing Controls: Switch between the 3 Link Layouts & 9 Official EPK Themes -->
+    <div class="hub-tester-bar">
+        <div class="tester-control">
+            <label for="layoutSelect" class="tester-label">Layout Style (Test)</label>
+            <select id="layoutSelect" class="tester-select">
+                <option value="layout-classic" selected>1. Classic Stack</option>
+                <option value="layout-daisy">2. Daisy Petal Bloom</option>
+                <option value="layout-remote">3. Sleek Pro Remote</option>
+            </select>
+        </div>
 
-<!-- Auto-hide any unconfigured social icons or buttons -->
+        <div class="tester-control">
+            <label for="themeSelect" class="tester-label">Color Theme (Test)</label>
+            <select id="themeSelect" class="tester-select">
+                <option value="country-heritage" selected>Country Heritage</option>
+                <option value="summer">Summer</option>
+                <option value="ocean">Ocean</option>
+                <option value="patriot">Patriot</option>
+                <option value="military">Military</option>
+                <option value="dark-mode">Dark Mode</option>
+                <option value="winter">Winter</option>
+                <option value="princess">Princess</option>
+                <option value="oak">Oak</option>
+            </select>
+        </div>
+    </div>
+</footer>
+
 <script>
+  // 1. Auto-hide any unconfigured social icons or buttons
   document.querySelectorAll('.social-icons a, .link-funnel a').forEach(el => {
     const href = el.getAttribute('href');
     if (!href || href.trim() === '') {
       el.remove();
     }
   });
+
+  // 2. Calculate radial spacing indices for active petals in Daisy mode
+  function updateDaisyPetals() {
+    const funnel = document.getElementById('linkFunnel');
+    if (!funnel) return;
+    const activeLinks = Array.from(funnel.querySelectorAll('.link-btn'));
+    funnel.style.setProperty('--petal-count', activeLinks.length);
+    activeLinks.forEach((btn, idx) => {
+      btn.style.setProperty('--petal-index', idx);
+    });
+  }
+  updateDaisyPetals();
+
+  // 3. Theme & Layout Tester Dropdowns (with optional ?theme= and ?layout= URL support)
+  (function () {
+    const htmlEl = document.documentElement;
+    const hubEl = document.getElementById('linkHub');
+    const themeSelect = document.getElementById('themeSelect');
+    const layoutSelect = document.getElementById('layoutSelect');
+    const params = new URLSearchParams(window.location.search);
+
+    const validThemes = ['country-heritage', 'summer', 'ocean', 'patriot', 'military', 'dark-mode', 'winter', 'princess', 'oak'];
+    const validLayouts = ['layout-classic', 'layout-daisy', 'layout-remote'];
+
+    const initialTheme = params.get('theme');
+    if (initialTheme && validThemes.includes(initialTheme)) {
+      htmlEl.setAttribute('data-theme', initialTheme);
+      if (themeSelect) themeSelect.value = initialTheme;
+    }
+
+    const initialLayout = params.get('layout');
+    if (initialLayout && validLayouts.includes(initialLayout) && hubEl) {
+      hubEl.classList.remove(...validLayouts);
+      hubEl.classList.add(initialLayout);
+      if (layoutSelect) layoutSelect.value = initialLayout;
+    }
+
+    if (themeSelect) {
+      themeSelect.addEventListener('change', function () {
+        htmlEl.setAttribute('data-theme', this.value);
+      });
+    }
+
+    if (layoutSelect && hubEl) {
+      layoutSelect.addEventListener('change', function () {
+        hubEl.classList.remove(...validLayouts);
+        hubEl.classList.add(this.value);
+      });
+    }
+  })();
 </script>
 
 </body>

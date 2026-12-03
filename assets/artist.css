@@ -1,73 +1,255 @@
-/* /assets/artist.css - County Heritage Records Artist Link-in-Bio Hub */
+/* ==========================================================================
+   /assets/artist.css - County Heritage Records Multi-Layout Link Hub
+   Supports 3 Layouts (Classic Stack, Daisy Petal Hub, Sleek Pro Remote)
+   and all 9 Official County Heritage Records Color Themes.
+   ========================================================================== */
+
+:root,
+[data-theme="country-heritage"] {
+    --chr-black: #0d0c0a;
+    --chr-charcoal: #1a1815;
+    --chr-surface: #161411;
+    --chr-surface-elevated: #221f1a;
+    --chr-gold: #d4c3a1;
+    --chr-gold-bright: #ffcc99;
+    --chr-white: #ffffff;
+    --chr-text-primary: #f5efe6;
+    --chr-text-muted: #c2b296;
+    --chr-border: rgba(212, 195, 161, 0.28);
+    --chr-accent: #8a6d3b;
+    --chr-glow: rgba(255, 204, 153, 0.14);
+    --chr-chassis-top: #26231e;
+    --chr-chassis-bottom: #11100d;
+    --chr-btn-website: #3b2314;
+    --chr-btn-store: #24487a;
+}
+
+/* Sun-first Summer */
+[data-theme="summer"] {
+    --chr-black: #6e4708;
+    --chr-charcoal: #8c5c0d;
+    --chr-surface: #593905;
+    --chr-surface-elevated: #7d510a;
+    --chr-gold: #fde047;
+    --chr-gold-bright: #fef08a;
+    --chr-white: #fffef5;
+    --chr-text-primary: #fffef5;
+    --chr-text-muted: #fef08a;
+    --chr-border: rgba(254, 240, 138, 0.35);
+    --chr-accent: #0284c7;
+    --chr-glow: rgba(253, 224, 71, 0.2);
+    --chr-chassis-top: #9c6710;
+    --chr-chassis-bottom: #573704;
+    --chr-btn-website: #0369a1;
+    --chr-btn-store: #b45309;
+}
+
+/* Ocean */
+[data-theme="ocean"] {
+    --chr-black: #063847;
+    --chr-charcoal: #0c5266;
+    --chr-surface: #052c38;
+    --chr-surface-elevated: #0e6078;
+    --chr-gold: #edd9b4;
+    --chr-gold-bright: #99f6e4;
+    --chr-white: #f4fbf9;
+    --chr-text-primary: #f4fbf9;
+    --chr-text-muted: #bae6fd;
+    --chr-border: rgba(153, 246, 228, 0.3);
+    --chr-accent: #0f766e;
+    --chr-glow: rgba(153, 246, 228, 0.16);
+    --chr-chassis-top: #0f627a;
+    --chr-chassis-bottom: #042934;
+    --chr-btn-website: #0f766e;
+    --chr-btn-store: #1d4ed8;
+}
+
+/* Patriot */
+[data-theme="patriot"] {
+    --chr-black: #8b1526;
+    --chr-charcoal: #a81c30;
+    --chr-surface: #6e101e;
+    --chr-surface-elevated: #132247;
+    --chr-gold: #ffffff;
+    --chr-gold-bright: #ffe4e6;
+    --chr-white: #ffffff;
+    --chr-text-primary: #ffffff;
+    --chr-text-muted: #dce7f5;
+    --chr-border: rgba(255, 255, 255, 0.34);
+    --chr-accent: #1e3a8a;
+    --chr-glow: rgba(255, 255, 255, 0.16);
+    --chr-chassis-top: #1a2f63;
+    --chr-chassis-bottom: #0f1b3b;
+    --chr-btn-website: #1e3a8a;
+    --chr-btn-store: #b22234;
+}
+
+/* Military */
+[data-theme="military"] {
+    --chr-black: #181c14;
+    --chr-charcoal: #252b1f;
+    --chr-surface: #1d2218;
+    --chr-surface-elevated: #2e3627;
+    --chr-gold: #c2b898;
+    --chr-gold-bright: #dfd5b2;
+    --chr-white: #f5f4ee;
+    --chr-text-primary: #f5f4ee;
+    --chr-text-muted: #c2b898;
+    --chr-border: rgba(194, 184, 152, 0.3);
+    --chr-accent: #4b5d34;
+    --chr-glow: rgba(194, 184, 152, 0.14);
+    --chr-chassis-top: #343d2b;
+    --chr-chassis-bottom: #161a12;
+    --chr-btn-website: #4b5d34;
+    --chr-btn-store: #3f4a3c;
+}
+
+/* Dark Mode */
+[data-theme="dark-mode"] {
+    --chr-black: #070709;
+    --chr-charcoal: #1e1e26;
+    --chr-surface: #141418;
+    --chr-surface-elevated: #262630;
+    --chr-gold: #e4e4e7;
+    --chr-gold-bright: #ffffff;
+    --chr-white: #f4f4f6;
+    --chr-text-primary: #f4f4f6;
+    --chr-text-muted: #a1a1aa;
+    --chr-border: rgba(228, 228, 231, 0.22);
+    --chr-accent: #6366f1;
+    --chr-glow: rgba(99, 102, 241, 0.18);
+    --chr-chassis-top: #272732;
+    --chr-chassis-bottom: #101014;
+    --chr-btn-website: #312e81;
+    --chr-btn-store: #1e293b;
+}
+
+/* Winter */
+[data-theme="winter"] {
+    --chr-black: #1e3a5f;
+    --chr-charcoal: #2b4c7e;
+    --chr-surface: #172e4d;
+    --chr-surface-elevated: #325891;
+    --chr-gold: #e0f2fe;
+    --chr-gold-bright: #f0f9ff;
+    --chr-white: #f8fafc;
+    --chr-text-primary: #f8fafc;
+    --chr-text-muted: #bae6fd;
+    --chr-border: rgba(224, 242, 254, 0.32);
+    --chr-accent: #1d4ed8;
+    --chr-glow: rgba(224, 242, 254, 0.18);
+    --chr-chassis-top: #335c99;
+    --chr-chassis-bottom: #162b47;
+    --chr-btn-website: #1d4ed8;
+    --chr-btn-store: #0f766e;
+}
+
+/* Princess */
+[data-theme="princess"] {
+    --chr-black: #9d2966;
+    --chr-charcoal: #b8377b;
+    --chr-surface: #831f54;
+    --chr-surface-elevated: #c94289;
+    --chr-gold: #fff0f7;
+    --chr-gold-bright: #ffffff;
+    --chr-white: #fff7fb;
+    --chr-text-primary: #fff7fb;
+    --chr-text-muted: #fbcfe8;
+    --chr-border: rgba(255, 240, 247, 0.36);
+    --chr-accent: #db2777;
+    --chr-glow: rgba(255, 240, 247, 0.22);
+    --chr-chassis-top: #cc418a;
+    --chr-chassis-bottom: #7a1c4d;
+    --chr-btn-website: #be185d;
+    --chr-btn-store: #7e22ce;
+}
+
+/* Oak */
+[data-theme="oak"] {
+    --chr-black: #3a2314;
+    --chr-charcoal: #52331e;
+    --chr-surface: #2e1b0f;
+    --chr-surface-elevated: #633e25;
+    --chr-gold: #e6c79c;
+    --chr-gold-bright: #f7e3c2;
+    --chr-white: #fcf8f2;
+    --chr-text-primary: #fcf8f2;
+    --chr-text-muted: #e6c79c;
+    --chr-border: rgba(230, 199, 156, 0.32);
+    --chr-accent: #7c4a21;
+    --chr-glow: rgba(247, 227, 194, 0.16);
+    --chr-chassis-top: #5e3b23;
+    --chr-chassis-bottom: #29180d;
+    --chr-btn-website: #7c4a21;
+    --chr-btn-store: #3f6212;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--chr-black);
+    transition: background-color 0.3s ease;
+}
+
 body {
-    background-color: #0d0c0a;
-    background-image: radial-gradient(circle at top center, rgba(255, 204, 153, 0.06) 0%, rgba(13, 12, 10, 1) 70%);
-    color: #d4c3a1;
-    font-family: 'Georgia', serif;
+    background-color: var(--chr-black);
+    background-image:
+        radial-gradient(circle at top center, var(--chr-glow) 0%, transparent 65%),
+        linear-gradient(180deg, var(--chr-charcoal) 0%, var(--chr-black) 100%);
+    color: var(--chr-text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     margin: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: space-between;
     min-height: 100vh;
-    padding: 35px 20px 30px;
+    padding: 36px 20px 32px;
     text-align: center;
-    box-sizing: border-box;
     overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
-.link-tree-container {
+/* ==========================================================================
+   SHARED BASE ELEMENTS & PLATFORM ACCENTS
+   ========================================================================== */
+.link-hub-container {
     width: 100%;
-    max-width: 460px;
+    max-width: 480px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
-    box-sizing: border-box;
 }
 
-/* --- Profile Header --- */
-.link-tree-header {
-    margin-bottom: 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-}
-
-.link-tree-logo {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 16px;
-    border: 2px solid rgba(212, 195, 161, 0.4);
-    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.6);
-}
-
-.link-tree-title {
-    font-size: 1.8rem;
-    color: #d4c3a1;
+.artist-title {
+    font-family: 'Georgia', serif;
+    font-size: 1.85rem;
+    font-weight: normal;
+    color: var(--chr-gold);
     letter-spacing: 2px;
     margin: 0;
-    text-shadow: 0px 0px 15px rgba(255, 69, 0, 0.25);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
 }
 
-.link-tree-handle {
-    font-size: 0.9rem;
-    color: #ffcc99;
-    opacity: 0.75;
-    margin-top: 6px;
+.artist-handle {
+    font-size: 0.85rem;
+    color: var(--chr-text-muted);
     letter-spacing: 1px;
+    margin-top: 6px;
 }
 
-/* --- Social Icon Row (Instagram, TikTok, X, Facebook) --- */
 .social-icons {
     margin-top: 14px;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
 }
 
 .social-icons:empty {
@@ -75,140 +257,551 @@ body {
 }
 
 .social-icons a {
-    color: #ffcc99;
-    font-size: 1.55rem;
-    padding: 8px 12px;
+    color: var(--chr-gold-bright);
+    font-size: 1.45rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--chr-border);
     text-decoration: none;
-    transition: all 0.3s ease;
-    opacity: 0.85;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
 }
 
 .social-icons a:hover,
 .social-icons a:active {
-    opacity: 1;
-    color: #ffffff;
-    transform: scale(1.12);
-    text-shadow: 0px 0px 15px rgba(255, 69, 0, 0.7);
+    transform: translateY(-2px) scale(1.06);
+    background-color: var(--chr-gold);
+    color: var(--chr-black);
+    border-color: var(--chr-gold-bright);
 }
 
-/* --- Pill Action Buttons --- */
-.link-funnel {
+/* Unified Platform Color System */
+.link-btn {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 700;
+    transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    cursor: pointer;
+}
+
+.btn-apple {
+    background: linear-gradient(135deg, #ff4b53 0%, #e02831 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.btn-spotify {
+    background: linear-gradient(135deg, #22cf5e 0%, #169c46 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.btn-youtube {
+    background: linear-gradient(135deg, #18181b 0%, #050505 100%);
+    border: 1px solid rgba(255, 0, 0, 0.65);
+    box-shadow: 0 0 16px rgba(255, 0, 0, 0.28);
+}
+
+.btn-youtube i {
+    color: #ff1a1a;
+}
+
+.btn-website {
+    background: linear-gradient(135deg, var(--chr-btn-website) 0%, var(--chr-surface) 100%);
+    border: 1px solid var(--chr-border);
+}
+
+.btn-store {
+    background: linear-gradient(135deg, var(--chr-btn-store) 0%, var(--chr-surface) 100%);
+    border: 1px solid var(--chr-border);
+}
+
+.btn-custom {
+    background: linear-gradient(135deg, var(--chr-accent) 0%, var(--chr-surface-elevated) 100%);
+    border: 1px solid var(--chr-border);
+}
+
+/* ==========================================================================
+   VERSION 1: CLASSIC LINKTREE STACK (layout-classic)
+   ========================================================================== */
+.layout-classic .hub-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     width: 100%;
+    margin-bottom: 26px;
+}
+
+.layout-classic .artist-avatar {
+    width: 138px;
+    height: 138px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 16px;
+    border: 3px solid var(--chr-gold);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.layout-classic .link-funnel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.layout-classic .link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 56px;
+    padding: 15px 50px;
+    border-radius: 50px;
+    font-size: 1rem;
+    letter-spacing: 0.6px;
+    position: relative;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+}
+
+.layout-classic .link-btn i {
+    position: absolute;
+    left: 22px;
+    font-size: 1.3rem;
+}
+
+.layout-classic .link-btn .btn-label-short {
+    display: none;
+}
+
+.layout-classic .link-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.layout-classic .btn-youtube:hover {
+    border-color: #ff1a1a;
+    box-shadow: 0 0 24px rgba(255, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   VERSION 2: FLOWER & PETAL RADIAL BLOOM (layout-daisy)
+   Circular center avatar surrounded by evenly spaced radial petal links
+   ========================================================================== */
+.layout-daisy {
+    max-width: 520px;
+}
+
+.layout-daisy .hub-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+/* Move avatar into the center of the radial bloom in Daisy mode */
+.layout-daisy .hub-header .artist-avatar {
+    display: none;
+}
+
+.layout-daisy .daisy-stage {
+    --stage-size: clamp(320px, 86vw, 430px);
+    --center-size: clamp(124px, 33vw, 162px);
+    --petal-size: clamp(74px, 20vw, 92px);
+    --orbit-radius: calc((var(--stage-size) / 2) - (var(--petal-size) / 2) - 4px);
+    position: relative;
+    width: var(--stage-size);
+    height: var(--stage-size);
+    margin: 18px auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Subtle decorative botanical ring connecting the petals */
+.layout-daisy .daisy-stage::before {
+    content: "";
+    position: absolute;
+    width: calc(var(--orbit-radius) * 2);
+    height: calc(var(--orbit-radius) * 2);
+    border-radius: 50%;
+    border: 1px dashed var(--chr-border);
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.layout-daisy .daisy-center-disc {
+    position: relative;
+    z-index: 3;
+    width: var(--center-size);
+    height: var(--center-size);
+    border-radius: 50%;
+    padding: 5px;
+    background: radial-gradient(circle, var(--chr-gold-bright) 0%, var(--chr-gold) 100%);
+    box-shadow:
+        0 0 0 6px rgba(255, 255, 255, 0.06),
+        0 14px 34px rgba(0, 0, 0, 0.65);
+}
+
+.layout-daisy .daisy-center-disc img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.layout-daisy .link-funnel {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+}
+
+.layout-daisy .link-btn {
+    --angle: calc(-90deg + (360deg / var(--petal-count, 5)) * var(--petal-index, 0));
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--petal-size);
+    height: var(--petal-size);
+    margin-top: calc(var(--petal-size) / -2);
+    margin-left: calc(var(--petal-size) / -2);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+    transform:
+        rotate(var(--angle))
+        translate(var(--orbit-radius))
+        rotate(calc(var(--angle) * -1));
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease, box-shadow 0.22s ease;
+}
+
+.layout-daisy .link-btn:hover,
+.layout-daisy .link-btn:active {
+    z-index: 6;
+    filter: brightness(1.12);
+    box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.65),
+        0 0 0 3px var(--chr-gold);
+    transform:
+        rotate(var(--angle))
+        translate(calc(var(--orbit-radius) + 5px))
+        rotate(calc(var(--angle) * -1))
+        scale(1.08);
+}
+
+.layout-daisy .link-btn i {
+    font-size: clamp(1.25rem, 3.6vw, 1.55rem);
+    line-height: 1;
+}
+
+.layout-daisy .link-btn .btn-label-full {
+    display: none;
+}
+
+.layout-daisy .link-btn .btn-label-short {
+    display: block;
+    font-size: clamp(0.62rem, 1.9vw, 0.72rem);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    line-height: 1.1;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   VERSION 3: SLEEK PRO REMOTE (layout-remote)
+   Tactile hardware chassis with 1:1 square screen & 2-column control deck
+   ========================================================================== */
+.layout-remote {
+    max-width: 410px;
+    background: linear-gradient(180deg, var(--chr-chassis-top) 0%, var(--chr-chassis-bottom) 100%);
+    border: 1px solid var(--chr-border);
+    border-radius: 34px;
+    padding: 22px 20px 26px;
+    box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.72),
+        inset 0 1px 1px rgba(255, 255, 255, 0.16),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.55);
+    position: relative;
+}
+
+/* Top IR emitter / studio status bar */
+.layout-remote::before {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 4px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.16);
+    margin: 0 auto 16px;
+}
+
+/* Recessed Remote Display Bezel */
+.layout-remote .hub-header {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.34);
+    border: 1px solid var(--chr-border);
+    border-radius: 20px;
+    padding: 18px 16px 16px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.55);
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-.link-btn {
+.layout-remote .remote-status-row {
+    width: 100%;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--chr-text-muted);
+    margin-bottom: 12px;
+    padding: 0 4px;
+}
+
+.layout-remote .remote-led {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.layout-remote .remote-led-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+}
+
+/* 1:1 Square Profile Photo */
+.layout-remote .artist-avatar {
+    width: 168px;
+    height: 168px;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    object-fit: cover;
+    margin-bottom: 14px;
+    border: 2px solid var(--chr-gold);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+.layout-remote .artist-title {
+    font-size: 1.5rem;
+    letter-spacing: 1.5px;
+}
+
+.layout-remote .social-icons {
+    margin-top: 12px;
+    gap: 8px;
+}
+
+.layout-remote .social-icons a {
+    width: 38px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Two-Column Tactile Remote Button Grid */
+.layout-remote .link-funnel {
     width: 100%;
-    padding: 16px 48px;
-    margin-bottom: 15px;
-    border-radius: 50px;
-    border: none;
-    text-decoration: none;
-    font-family: 'Georgia', serif;
-    font-size: 1.05rem;
-    font-weight: bold;
-    letter-spacing: 1px;
-    transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
-    position: relative;
-    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
 }
 
-.link-btn i {
-    position: absolute;
-    left: 24px;
-    font-size: 1.3rem;
+.layout-remote .link-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 82px;
+    padding: 14px 10px;
+    border-radius: 16px;
+    font-size: 0.84rem;
+    letter-spacing: 0.4px;
+    line-height: 1.25;
+    box-shadow:
+        0 5px 0 rgba(0, 0, 0, 0.55),
+        0 8px 16px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
 }
 
-.link-btn:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.1);
+.layout-remote .link-btn i {
+    font-size: 1.45rem;
 }
 
-/* Unified Platform Colors (Matches Our County Line links.html) */
-.btn-spotify {
-    background-color: #1DB954;
-    color: #ffffff;
+.layout-remote .link-btn .btn-label-full {
+    display: none;
 }
 
-.btn-apple {
-    background-color: #FC3C44;
-    color: #ffffff;
+.layout-remote .link-btn .btn-label-short {
+    display: block;
+    font-weight: 700;
 }
 
-.btn-youtube {
-    background-color: #050505;
-    color: #ffffff;
-    border: 1px solid rgba(255, 0, 0, 0.5);
-    box-shadow: 0px 0px 15px rgba(255, 0, 0, 0.4);
+/* If there is an odd final button (e.g., 5th button), span both columns like a master deck key */
+.layout-remote .link-btn:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    min-height: 60px;
+    gap: 12px;
+    font-size: 0.94rem;
 }
 
-.btn-youtube i {
-    color: #FF0000;
+.layout-remote .link-btn:last-child:nth-child(odd) .btn-label-short {
+    display: none;
 }
 
-.btn-youtube:hover {
-    box-shadow: 0px 0px 25px rgba(255, 0, 0, 0.8);
-    border: 1px solid #FF0000;
+.layout-remote .link-btn:last-child:nth-child(odd) .btn-label-full {
+    display: inline;
 }
 
-.btn-store {
-    background-color: #24487a;
-    color: #ffffff;
+.layout-remote .link-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
 }
 
-.btn-website {
-    background-color: #3b2314;
-    color: #ffffff;
-    border: 1px solid rgba(212, 195, 161, 0.3);
+.layout-remote .link-btn:active {
+    transform: translateY(3px);
+    box-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.6),
+        inset 0 2px 5px rgba(0, 0, 0, 0.4);
 }
 
-/* --- Subtle Creator Footer --- */
+/* Hide Daisy-only center wrapper in Classic & Remote modes */
+.layout-classic .daisy-center-disc,
+.layout-remote .daisy-center-disc {
+    display: none;
+}
+
+/* Hide Remote-only status bar in Classic & Daisy modes */
+.layout-classic .remote-status-row,
+.layout-daisy .remote-status-row {
+    display: none;
+}
+
+/* ==========================================================================
+   FOOTER & TESTING CONTROLS (LAYOUT + THEME SWITCHERS)
+   ========================================================================== */
 .chr-footer {
     margin-top: 32px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 0.72rem;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.75rem;
     letter-spacing: 0.5px;
-    opacity: 0.55;
+}
+
+.chr-footer-credit {
+    opacity: 0.72;
     transition: opacity 0.25s ease;
 }
 
-.chr-footer:hover {
-    opacity: 0.95;
+.chr-footer-credit:hover {
+    opacity: 1;
 }
 
-.chr-footer a {
-    color: #d4c3a1;
+.chr-footer-credit a {
+    color: var(--chr-gold);
     text-decoration: none;
-    border-bottom: 1px solid rgba(212, 195, 161, 0.35);
+    border-bottom: 1px solid var(--chr-border);
     padding-bottom: 2px;
 }
 
-.chr-footer a:hover {
-    color: #ffffff;
-    border-bottom-color: #ffffff;
+.chr-footer-credit a:hover {
+    color: var(--chr-gold-bright);
+    border-bottom-color: var(--chr-gold-bright);
 }
 
-/* --- Mobile Adjustments --- */
+.hub-tester-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background-color: rgba(0, 0, 0, 0.28);
+    border: 1px solid var(--chr-border);
+}
+
+.tester-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.tester-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--chr-text-muted);
+}
+
+.tester-select {
+    background-color: var(--chr-surface);
+    color: var(--chr-gold-bright);
+    border: 1px solid var(--chr-border);
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+}
+
+.tester-select:focus {
+    border-color: var(--chr-gold-bright);
+}
+
+/* ==========================================================================
+   MOBILE ADJUSTMENTS
+   ========================================================================== */
 @media screen and (max-width: 480px) {
-    .link-tree-title {
-        font-size: 1.55rem;
+    body {
+        padding: 26px 14px 28px;
     }
 
-    .social-icons a {
-        font-size: 1.35rem;
-        padding: 6px 10px;
+    .artist-title {
+        font-size: 1.6rem;
     }
 
-    .link-btn {
-        font-size: 0.98rem;
-        padding: 15px 44px;
+    .layout-classic .link-btn {
+        font-size: 0.95rem;
+        padding: 14px 44px;
+    }
+
+    .layout-remote {
+        padding: 18px 14px 22px;
+        border-radius: 28px;
+    }
+
+    .layout-remote .artist-avatar {
+        width: 146px;
+        height: 146px;
     }
 }
