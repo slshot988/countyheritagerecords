@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | County Heritage Records</title>
+    <meta name="description" content="Founded in 2026 in Edison, Ohio by Shaun L. Shotwell, County Heritage Records is an independent country record label, media hub, and creator platform championing human-written lyrics and hybrid production.">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.countyheritagerecords.com/about/">
+    <meta property="og:title" content="About Us | County Heritage Records">
+    <meta property="og:description" content="Rooted in the Heartland, Built for Today. Learn about County Heritage Records, Our Creative Standard, Our County Country Radio, and Creator Services.">
+    <meta property="og:image" content="https://www.countyheritagerecords.com/about/images/aboutbanner.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Us | County Heritage Records">
+    <meta name="twitter:description" content="Rooted in the Heartland, Built for Today. Learn about County Heritage Records, Our Creative Standard, Our County Country Radio, and Creator Services.">
+    <meta name="twitter:image" content="https://www.countyheritagerecords.com/about/images/aboutbanner.jpg">
+
+    <!-- Interior Page Stylesheet & Font Awesome -->
+    <link rel="stylesheet" href="/assets/page.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5Q1W1F408P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-5Q1W1F408P');
+    </script>
+
+    <!-- Meta Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      
+      fbq('init', '1265745674887608');
+      fbq('track', 'PageView');
+    </script>
+    <noscript>
+      <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1265745674887608&ev=PageView&noscript=1"/>
+    </noscript>
+
+    <!-- Website Icon -->
+    <link rel="icon" type="image/png" href="/images/chrlogo.png">
+    <link rel="apple-touch-icon" href="/images/chrlogo.png">
+
+    <!-- Structured Data (Organization, WebSite & AboutPage) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": ["Organization", "RecordLabel"],
+          "@id": "https://www.countyheritagerecords.com/#organization",
+          "name": "County Heritage Records",
+          "url": "https://www.countyheritagerecords.com/",
+          "mainEntityOfPage": "https://www.countyheritagerecords.com/about/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.countyheritagerecords.com/images/chrlogo.png",
+            "width": 512,
+            "height": 512
+          },
+          "founder": {
+            "@type": "Person",
+            "name": "Shaun L. Shotwell"
+          },
+          "sameAs": [
+            "https://app.countyheritagerecords.com/",
+            "https://www.instagram.com/countyheritagerecords",
+            "https://www.tiktok.com/@occradio",
+            "https://www.youtube.com/@ourcountycountry"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.countyheritagerecords.com/#website",
+          "url": "https://www.countyheritagerecords.com/",
+          "name": "County Heritage Records",
+          "publisher": {
+            "@id": "https://www.countyheritagerecords.com/#organization"
+          }
+        },
+        {
+          "@type": "AboutPage",
+          "@id": "https://www.countyheritagerecords.com/about/#webpage",
+          "url": "https://www.countyheritagerecords.com/about/",
+          "name": "About County Heritage Records",
+          "description": "Learn about County Heritage Records, an independent country record label, publishing house, and creator platform founded in Edison, Ohio by Shaun L. Shotwell.",
+          "about": {
+            "@id": "https://www.countyheritagerecords.com/#organization"
+          },
+          "isPartOf": {
+            "@id": "https://www.countyheritagerecords.com/#website"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- About Page Layout Enhancements -->
+    <style>
+        .cards-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .leadership-card {
+            max-width: 860px;
+            margin: 0 auto;
+            background-color: var(--chr-light-grey);
+            border: 1px solid var(--chr-border-light);
+            border-radius: 6px;
+            padding: 38px 32px;
+            display: flex;
+            align-items: flex-start;
+            gap: 32px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .leadership-photo {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 6px;
+            border: 2px solid var(--chr-black);
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .leadership-bio h3 {
+            font-family: 'Georgia', serif;
+            font-size: 1.5rem;
+            font-weight: normal;
+            color: var(--chr-black);
+            margin-bottom: 6px;
+        }
+
+        .leadership-role {
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--chr-accent);
+            margin-bottom: 18px;
+        }
+
+        .leadership-bio p {
+            font-size: 1rem;
+            line-height: 1.75;
+            color: var(--chr-text-dark);
+        }
+
+        .leadership-bio p + p {
+            margin-top: 14px;
+        }
+
+        .rights-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 26px;
+        }
+
+        .rights-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background-color: var(--chr-white);
+            border: 1px solid var(--chr-border-light);
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--chr-black);
+        }
+
+        .rights-badge i {
+            color: var(--chr-accent);
+        }
+
+        @media screen and (max-width: 820px) {
+            .cards-grid-2 {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+                margin: 0 auto;
+            }
+        }
+
+        @media screen and (max-width: 680px) {
+            .leadership-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 30px 22px;
+                gap: 22px;
+            }
+
+            .leadership-photo {
+                width: 190px;
+                height: 190px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==========================================================================
+     STICKY BLACK HEADER & SLIDE-OUT NAVIGATION (Populated by /assets/site-shell.js)
+     ========================================================================== -->
+<header class="site-header">
+    <div class="header-inner">
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <a href="/" class="site-brand">County Heritage Records</a>
+    </div>
+</header>
+
+<nav class="nav-drawer" id="navDrawer" aria-label="Primary Navigation">
+    <ul class="nav-links"></ul>
+    <div class="nav-drawer-footer"></div>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- ==========================================================================
+     CENTERED PAGE SHELL (Full-bleed on phones; 1200px framed on PC/landscape)
+     ========================================================================== -->
+<div class="page-shell">
+
+    <!-- STATIC 16:9 HERO BANNER -->
+    <section class="page-hero" aria-label="About County Heritage Records Banner">
+        <img src="/about/images/aboutbanner.jpg" alt="County Heritage Records - Rooted in the Heartland, Built for Today">
+    </section>
+
+    <!-- SECTION 1: OUR STORY (White Background) -->
+    <section class="module-section module-white" id="story">
+        <div class="module-inner">
+            <div class="module-header">
+                <h2>Our Story</h2>
+                <div class="module-divider"></div>
+                <p class="module-subhead">Rooted in the Heartland, Built for Today</p>
+            </div>
+
+            <div class="prose-block">
+                <p>
+                    Founded in 2026 in Edison, Ohio, County Heritage Records is an independent country music label, media hub, and creator platform built on a simple conviction: great songs start with real stories, honest craft, and human emotion.
+                </p>
+                <p>
+                    In an era where automated noise floods digital streaming platforms, County Heritage Records stands firmly against low-effort filler. Every release on our roster begins with 100% human-written lyrics and intentional musical arrangement, pairing traditional country roots with modern hybrid production tools to bring vivid stories from the heartland to listeners everywhere.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: OUR CREATIVE STANDARD (Light Grey Background, 3-Column Pillars) -->
+    <section class="module-section module-grey" id="standard">
+        <div class="module-inner">
+            <div class="module-header">
+                <h2>Our Creative Standard</h2>
+                <div class="module-divider"></div>
+                <p class="module-subhead">
+                    We believe modern technology should elevate human songwriting, never replace it. Every song released under County Heritage Records or featured on our radio showcase is held to three core pillars:
+                </p>
+            </div>
+
+            <div class="cards-grid-3">
+                <article class="info-card">
+                    <div class="info-card-icon">
+                        <i class="fas fa-pen-nib" aria-hidden="true"></i>
+                    </div>
+                    <h3>100% Human-Written Lyrics</h3>
+                    <p>
+                        Every verse, chorus, and bridge on our label roster is written by hand, grounded in lived experience, honest emotion, and traditional country storytelling.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-card-icon">
+                        <i class="fas fa-sliders" aria-hidden="true"></i>
+                    </div>
+                    <h3>Transparent Hybrid Craft</h3>
+                    <p>
+                        We treat digital audio platforms and AI-assisted vocal or instrumental tools as modern studio instruments, blending them with live acoustic tracking, careful arrangement, and hands-on mixing and mastering.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-card-icon">
+                        <i class="fas fa-camera-retro" aria-hidden="true"></i>
+                    </div>
+                    <h3>Cohesive Visual Storytelling</h3>
+                    <p>
+                        Music hits harder when the world around it feels real. From 35mm-inspired photography to serialized story worlds, every release is backed by intentional art direction rather than generic templates.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: OUR COUNTY COUNTRY RADIO (White Background) -->
+    <section class="module-section module-white" id="radio">
+        <div class="module-inner">
+            <div class="module-header">
+                <h2>Our County Country Radio</h2>
+                <div class="module-divider"></div>
+                <p class="module-subhead">Weekly Independent &amp; Hybrid Country Showcase (@ourcountycountry)</p>
+            </div>
+
+            <div class="prose-block">
+                <p>
+                    Alongside our label catalog, we produce and host <strong>Our County Country</strong> (<code>@ourcountycountry</code>), a weekly curated showcase on YouTube and TikTok dedicated to spotlighting standout independent and AI-assisted country music.
+                </p>
+                <p>
+                    Created as a discovery bridge between passionate country fans and hardworking songwriters, Our County Country curates high-craft tracks from both our own roster and fellow independent creators. Every episode champions authentic songwriting, transparent creative process, and genuine community support over algorithmic spam.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: CREATOR SERVICES (Light Grey Background, 2x2 Tool Grid) -->
+    <section class="module-section module-grey" id="creator-services">
+        <div class="module-inner">
+            <div class="module-header">
+                <h2>Creator Services</h2>
+                <div class="module-divider"></div>
+                <p class="module-subhead">
+                    After spending a year building custom release infrastructure, promotional workflows, and branding systems for our own artists, we opened those exact tools to the broader independent music community through <strong>app.countyheritagerecords.com</strong>.
+                </p>
+            </div>
+
+            <div class="prose-block" style="margin-bottom: 36px;">
+                <p>
+                    Designed specifically for solo songwriters, emerging bands, and DIY labels, our web platform equips creators with clean, mobile-first marketing tools without bloated agency retainers:
+                </p>
+            </div>
+
+            <div class="cards-grid-2">
+                <article class="info-card">
+                    <div class="info-card-icon">
+                        <i class="fas fa-link" aria-hidden="true"></i>
+                    </div>
+                    <h3>Artist Link Hubs</h3>
+                    <p>
+                        Customizable, high-contrast link-in-bio pages featuring multiple layout options and color themes to turn social scrollers into loyal listeners.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-card-icon">
+                        <i class="fas fa-compact-disc" aria-hidden="true"></i>
+                    </div>
+                    <h3>Smart Release Pages</h3>
+                    <p>
+                        Dedicated single, EP, and album landing pages built to streamline multi-platform streaming links and boost pre-saves and track completion.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-card-icon">
+                        <i class="fas fa-folder-open" aria-hidden="true"></i>
+                    </div>
+                    <h3>Hosted Electronic Press Kits (EPKs)</h3>
+                    <p>
+                        Professional, shareable press kits housing artist bios, high-resolution press photos, streaming embeds, and contact details in one clean URL.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-card-icon">
+                        <i class="fas fa-broadcast-tower" aria-hidden="true"></i>
+                    </div>
+                    <h3>Digital Brand Packs &amp; Radio Airplay</h3>
+                    <p>
+                        Cohesive visual identity assets and direct submission pipelines for consideration on Our County Country Radio.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: THE CREATOR'S BILL OF RIGHTS (White Background, 2x2 Commitment Grid) -->
+    <section class="module-section module-white" id="bill-of-rights">
+        <div class="module-inner">
+            <div class="module-header">
+                <h2>The Creator&rsquo;s Bill of Rights</h2>
+                <div class="module-divider"></div>
+                <p class="module-subhead">
+                    County Heritage Records was built by an independent creator to serve and protect fellow independent creators. Whether you use our software tools or submit a track to Our County Country Radio, our commitment to your work is clear and transparent:
+                </p>
+            </div>
+
+            <div class="cards-grid-2">
+                <article class="info-card">
+                    <div class="info-card-icon">
+                        <i class="fas fa-copyright" aria-hidden="true"></i>
+                    </div>
+                    <h3>100% Creator Ownership</h3>
+                    <p>
+                        Any music, lyrics, artwork, or brand assets you upload to Creator Services or submit to Our County Country Radio remain 100% owned and controlled by you. We never claim master rights, publishing splits, or distribution exclusivity on your independent releases.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-card-icon">
+                        <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                    </div>
+                    <h3>No Audio Training or Data Selling</h3>
+                    <p>
+                        We never sell your personal information or website analytics data to third parties, collect your private fan email lists, or use your uploaded audio to train external AI models.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-card-icon">
+                        <i class="fas fa-bullhorn" aria-hidden="true"></i>
+                    </div>
+                    <h3>Full Credit &amp; Direct Attribution</h3>
+                    <p>
+                        When your track airs on Our County Country Radio, we spotlight your artist name, direct listeners to your official streaming profiles, and link straight to your own hub so fans connect directly with you.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-card-icon">
+                        <i class="fas fa-user-check" aria-hidden="true"></i>
+                    </div>
+                    <h3>Full Control Over Your Profile</h3>
+                    <p>
+                        No hidden fees, predatory lock-in contracts, or fine-print rights grabs. You have full freedom to edit, update, or delete your content and pages from our platform at any time.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: LEADERSHIP (Light Grey Background) -->
+    <section class="module-section module-grey" id="leadership">
+        <div class="module-inner">
+            <div class="module-header">
+                <h2>Leadership</h2>
+                <div class="module-divider"></div>
+            </div>
+
+            <div class="leadership-card" style="background-color: var(--chr-white);">
+                <img
+                    src="/about/images/shaun01.jpeg"
+                    alt="Shaun L. Shotwell - Creator, Founder, and Executive Director of County Heritage Records"
+                    class="leadership-photo"
+                >
+                <div class="leadership-bio">
+                    <h3>Shaun L. Shotwell</h3>
+                    <p class="leadership-role">Creator, Founder, and Executive Director</p>
+                    <p>
+                        As the Creator, Founder, and Executive Director of County Heritage Records, Shaun L. Shotwell is the creative and technical architect behind the label&rsquo;s catalog, radio showcase, and creator platform. Drawing from his deep musical foundation as a former K&ndash;12 band director, a Bachelor of Music Education from the University of Louisville, and his native Ohio roots, Shaun writes the raw, narrative-driven lyrics and composes the foundational melodies across the label&rsquo;s roster.
+                    </p>
+                    <p>
+                        Operating as both a meticulous audio engineer and a full-stack builder, he utilizes a modern hybrid production workflow, blending traditional acoustic instrumentation with advanced digital audio platforms to edit, mix, and master every release. Beyond the studio, Shaun leads curation for Our County Country Radio and develops the web applications powering County Heritage Records Creator Services, dedicated to giving independent songwriters practical, high-impact tools to build lasting careers.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: PUBLISHING & RIGHTS + EXPLORE CTA (White Background) -->
+    <section class="module-section module-white" id="publishing">
+        <div class="module-inner">
+            <div class="module-header">
+                <h2>Publishing &amp; Rights Administration</h2>
+                <div class="module-divider"></div>
+            </div>
+
+            <div class="prose-block">
+                <p>
+                    County Heritage Records operates as an active independent record label and music publishing house registered with ASCAP, The MLC, and SoundExchange, ensuring accurate copyright administration, mechanical and performance royalty tracking, and transparent licensing readiness across our catalog.
+                </p>
+
+                <div class="rights-badges" aria-label="Performing Rights and Royalty Affiliations">
+                    <span class="rights-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> ASCAP</span>
+                    <span class="rights-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> The MLC</span>
+                    <span class="rights-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> SoundExchange</span>
+                </div>
+
+                <div class="cta-button-row" style="margin-top: 40px;">
+                    <a href="https://www.youtube.com/@ourcountycountry" target="_blank" rel="noopener noreferrer" class="chr-btn">
+                        <i class="fab fa-youtube" aria-hidden="true" style="margin-right: 8px;"></i> Listen to Our County Country Radio
+                    </a>
+                    <a href="https://app.countyheritagerecords.com" target="_blank" rel="noopener noreferrer" class="chr-btn chr-btn-outline">
+                        <i class="fas fa-rocket" aria-hidden="true" style="margin-right: 8px;"></i> Explore Creator Services
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLACK FOOTER BAND (Populated by /assets/site-shell.js) -->
+    <footer class="site-footer" id="contact">
+        <div class="footer-brand"></div>
+        <div class="footer-socials"></div>
+        <div class="footer-nav"></div>
+        <p class="footer-copyright"></p>
+    </footer>
+
+</div>
+
+<!-- Shared Navigation, Footer Socials & Copyright Renderer -->
+<script src="/assets/site-shell.js"></script>
+
+</body>
+</html>
