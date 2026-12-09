@@ -207,6 +207,11 @@
             gap: 10px;
             margin-bottom: 10px;
         }
+        .news-card-badges {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
         .news-card-topic {
             font-size: 0.68rem;
             font-weight: 700;
@@ -214,6 +219,16 @@
             text-transform: uppercase;
             background-color: var(--chr-black);
             color: var(--chr-gold);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .news-card-pinned {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            background-color: #991b26;
+            color: #ffffff;
             padding: 3px 10px;
             border-radius: 999px;
         }
@@ -407,13 +422,19 @@
             const excerpt = escapeHtml(post.excerpt || '');
             const url = post.url || '/news/';
             const img = post.bannerImage || post.image || '/news/images/newsheader.jpg';
+            const pinnedBadge = post.pinned
+                ? `<span class="news-card-pinned">Featured</span>`
+                : '';
 
             return `
                 <a href="${url}" class="news-article-card">
                     <img src="${img}" alt="${title}" class="news-card-banner" loading="lazy">
                     <div class="news-card-content">
                         <div class="news-card-meta-row">
-                            <span class="news-card-topic">${topic}</span>
+                            <div class="news-card-badges">
+                                ${pinnedBadge}
+                                <span class="news-card-topic">${topic}</span>
+                            </div>
                             <span class="news-card-date">${date}</span>
                         </div>
                         <h3 class="news-card-title">${title}</h3>

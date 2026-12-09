@@ -1,8 +1,24 @@
 [
   {
-    "title": "Can You Hear the Engine Running?",
+    "slug": "do-you-hear-the-engine-running",
+    "title": "Do You Hear the Engine Running?",
+    "topic": "Label Announcements",
+    "postType": "announcement",
+    "pinned": false,
+    "author": "Shaun L. Shotwell",
     "date": "November 27, 2026",
+    "isoDate": "2026-11-27",
+    "excerpt": "County Heritage Records launches its new website, uniting Our County Line, upcoming roster artists, Our County Country Radio, and creator tools arriving in 2027.",
+    "keywords": [
+      "County Heritage Records",
+      "Our County Line",
+      "Shaw Creek",
+      "Dale T. Cunningham",
+      "Amity Lancaster"
+    ],
     "url": "/news/2026/november/11272026/",
-    "image": "/news/images/regarticlethumb.jpg"
+    "image": "/news/images/regarticlethumb.jpg",
+    "bannerImage": "/news/images/newsheader.jpg",
+    "bodyMarkdown": "## County Heritage Records Has Launched Its Brand-New Website\n\nIt's a brand-new day for County Heritage Records, home of Our County Line. Today we are officially laying the foundation for a bigger, brighter future over at www.countyheritagerecords.com.\n\nFor the past several months, everything behind the scenes has been building toward a single, centralized home base: a place where listeners can find new releases the moment they drop and connect directly with artists and creators across every streaming platform and social media channel. A site where anyone can follow the story as it unfolds.\n\n## One Home for the Music and the Roster\n\nIf you have been riding along with Our County Line since the beginning, you already know the heart behind what we are building: honest songs, memorable hooks, and stories worth keeping on repeat.\n\nOur County Line was just the start. County Heritage Records is expanding, and you will soon be getting a first look at the voices joining the County Heritage Records family, including Shaw Creek, Dale T. Cunningham, and Amity Lancaster.\n\n> Good songs are nothing without a stage. Because if no one can hear them, they aren't good songs. - Shaun L. Shotwell, Director, County Heritage Records\n\n## What's Coming Down the Road\n\nLaunching the website is only the first mile marker. Over the coming months, this space will be your hub for release announcements, behind-the-scenes updates, and new episodes from Our County Country Radio on YouTube.\n\nWe will also be launching new tools for independent creators arriving in 2027 to help build an ecosystem for marketing releases across the AI music space. County Heritage Records wants to champion and empower high-quality musicians, writers, and producers to help make all our dreams a reality.\n\nTake a look around, bookmark the site, and stay tuned. The engine is warming up, and we're just getting ready to put it in first gear..."
   }
 ]
