@@ -11,13 +11,13 @@
     <meta property="og:url" content="https://www.countyheritagerecords.com/about/">
     <meta property="og:title" content="About Us | County Heritage Records">
     <meta property="og:description" content="Rooted in the Heartland, Built for Today. Learn about County Heritage Records, Our Creative Standard, Our County Country Radio, and Creator Services.">
-    <meta property="og:image" content="https://www.countyheritagerecords.com/about/images/aboutbanner.jpg">
+    <meta property="og:image" content="https://www.countyheritagerecords.com/images/aboutbanner.jpg">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="About Us | County Heritage Records">
     <meta name="twitter:description" content="Rooted in the Heartland, Built for Today. Learn about County Heritage Records, Our Creative Standard, Our County Country Radio, and Creator Services.">
-    <meta name="twitter:image" content="https://www.countyheritagerecords.com/about/images/aboutbanner.jpg">
+    <meta name="twitter:image" content="https://www.countyheritagerecords.com/images/aboutbanner.jpg">
 
     <!-- Interior Page Stylesheet & Font Awesome -->
     <link rel="stylesheet" href="/assets/page.css">
@@ -115,6 +115,29 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 28px;
+        }
+
+        .inline-brand-link {
+            color: var(--chr-black);
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-color: var(--chr-accent);
+            text-underline-offset: 3px;
+            transition: color 0.2s ease;
+        }
+
+        .inline-brand-link:hover {
+            color: var(--chr-accent);
+        }
+
+        a.info-card {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        a.info-card:hover {
+            border-color: var(--chr-black);
         }
 
         .leadership-card {
@@ -248,7 +271,7 @@
 
     <!-- STATIC 16:9 HERO BANNER -->
     <section class="page-hero" aria-label="About County Heritage Records Banner">
-        <img src="/about/images/aboutbanner.jpg" alt="County Heritage Records - Rooted in the Heartland, Built for Today">
+        <img src="/images/aboutbanner.jpg" alt="County Heritage Records - Rooted in the Heartland, Built for Today">
     </section>
 
     <!-- SECTION 1: OUR STORY (White Background) -->
@@ -322,12 +345,15 @@
             <div class="module-header">
                 <h2>Our County Country Radio</h2>
                 <div class="module-divider"></div>
-                <p class="module-subhead">Weekly Independent &amp; Hybrid Country Showcase (@ourcountycountry)</p>
+                <p class="module-subhead">
+                    Weekly Independent &amp; Hybrid Country Showcase (
+                    <a href="https://www.youtube.com/@ourcountycountry" target="_blank" rel="noopener noreferrer" class="inline-brand-link">@ourcountycountry</a>)
+                </p>
             </div>
 
             <div class="prose-block">
                 <p>
-                    Alongside our label catalog, we produce and host <strong>Our County Country</strong> (<code>@ourcountycountry</code>), a weekly curated showcase on YouTube and TikTok dedicated to spotlighting standout independent and AI-assisted country music.
+                    Alongside our label catalog, we produce and host <a href="https://www.youtube.com/@ourcountycountry" target="_blank" rel="noopener noreferrer" class="inline-brand-link">Our County Country (@ourcountycountry)</a>, a weekly curated showcase on YouTube and TikTok dedicated to spotlighting standout independent and AI-assisted country music.
                 </p>
                 <p>
                     Created as a discovery bridge between passionate country fans and hardworking songwriters, Our County Country curates high-craft tracks from both our own roster and fellow independent creators. Every episode champions authentic songwriting, transparent creative process, and genuine community support over algorithmic spam.
@@ -336,14 +362,14 @@
         </div>
     </section>
 
-    <!-- SECTION 4: CREATOR SERVICES (Light Grey Background, 2x2 Tool Grid) -->
+    <!-- SECTION 4: CREATOR SERVICES (Light Grey Background, Clickable 2x2 Tool Grid -> Login) -->
     <section class="module-section module-grey" id="creator-services">
         <div class="module-inner">
             <div class="module-header">
                 <h2>Creator Services</h2>
                 <div class="module-divider"></div>
                 <p class="module-subhead">
-                    After spending a year building custom release infrastructure, promotional workflows, and branding systems for our own artists, we opened those exact tools to the broader independent music community through <strong>app.countyheritagerecords.com</strong>.
+                    After spending a year building custom release infrastructure, promotional workflows, and branding systems for our own artists, we opened those exact tools to the broader independent music community through <a href="https://app.countyheritagerecords.com/login" target="_blank" rel="noopener noreferrer" class="inline-brand-link">County Heritage Records - Creator Services</a>.
                 </p>
             </div>
 
@@ -354,7 +380,7 @@
             </div>
 
             <div class="cards-grid-2">
-                <article class="info-card">
+                <a href="https://app.countyheritagerecords.com/login" target="_blank" rel="noopener noreferrer" class="info-card">
                     <div class="info-card-icon">
                         <i class="fas fa-link" aria-hidden="true"></i>
                     </div>
@@ -362,9 +388,9 @@
                     <p>
                         Customizable, high-contrast link-in-bio pages featuring multiple layout options and color themes to turn social scrollers into loyal listeners.
                     </p>
-                </article>
+                </a>
 
-                <article class="info-card">
+                <a href="https://app.countyheritagerecords.com/login" target="_blank" rel="noopener noreferrer" class="info-card">
                     <div class="info-card-icon">
                         <i class="fas fa-compact-disc" aria-hidden="true"></i>
                     </div>
@@ -372,9 +398,9 @@
                     <p>
                         Dedicated single, EP, and album landing pages built to streamline multi-platform streaming links and boost pre-saves and track completion.
                     </p>
-                </article>
+                </a>
 
-                <article class="info-card">
+                <a href="https://app.countyheritagerecords.com/login" target="_blank" rel="noopener noreferrer" class="info-card">
                     <div class="info-card-icon">
                         <i class="fas fa-folder-open" aria-hidden="true"></i>
                     </div>
@@ -382,9 +408,9 @@
                     <p>
                         Professional, shareable press kits housing artist bios, high-resolution press photos, streaming embeds, and contact details in one clean URL.
                     </p>
-                </article>
+                </a>
 
-                <article class="info-card">
+                <a href="https://app.countyheritagerecords.com/login" target="_blank" rel="noopener noreferrer" class="info-card">
                     <div class="info-card-icon">
                         <i class="fas fa-broadcast-tower" aria-hidden="true"></i>
                     </div>
@@ -392,7 +418,7 @@
                     <p>
                         Cohesive visual identity assets and direct submission pipelines for consideration on Our County Country Radio.
                     </p>
-                </article>
+                </a>
             </div>
         </div>
     </section>
@@ -462,7 +488,7 @@
 
             <div class="leadership-card" style="background-color: var(--chr-white);">
                 <img
-                    src="/about/images/shaun01.jpeg"
+                    src="/images/shaun01.jpeg"
                     alt="Shaun L. Shotwell - Creator, Founder, and Executive Director of County Heritage Records"
                     class="leadership-photo"
                 >
@@ -490,20 +516,19 @@
 
             <div class="prose-block">
                 <p>
-                    County Heritage Records operates as an active independent record label and music publishing house registered with ASCAP, The MLC, and SoundExchange, ensuring accurate copyright administration, mechanical and performance royalty tracking, and transparent licensing readiness across our catalog.
+                    County Heritage Records operates as an active independent record label and music publishing house registered with ASCAP and The MLC, ensuring accurate copyright administration, mechanical and performance royalty tracking, and transparent licensing readiness across our catalog.
                 </p>
 
                 <div class="rights-badges" aria-label="Performing Rights and Royalty Affiliations">
                     <span class="rights-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> ASCAP</span>
                     <span class="rights-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> The MLC</span>
-                    <span class="rights-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> SoundExchange</span>
                 </div>
 
                 <div class="cta-button-row" style="margin-top: 40px;">
                     <a href="https://www.youtube.com/@ourcountycountry" target="_blank" rel="noopener noreferrer" class="chr-btn">
                         <i class="fab fa-youtube" aria-hidden="true" style="margin-right: 8px;"></i> Listen to Our County Country Radio
                     </a>
-                    <a href="https://app.countyheritagerecords.com" target="_blank" rel="noopener noreferrer" class="chr-btn chr-btn-outline">
+                    <a href="https://app.countyheritagerecords.com/login" target="_blank" rel="noopener noreferrer" class="chr-btn chr-btn-outline">
                         <i class="fas fa-rocket" aria-hidden="true" style="margin-right: 8px;"></i> Explore Creator Services
                     </a>
                 </div>
