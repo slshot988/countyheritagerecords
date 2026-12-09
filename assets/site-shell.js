@@ -61,8 +61,7 @@
             {
                 drawerLabel: 'News',
                 footerLabel: 'News',
-                href: '/#news',
-                homeHref: '#news',
+                href: '/news/',
                 showInDrawer: true,
                 showInFooter: true
             },
