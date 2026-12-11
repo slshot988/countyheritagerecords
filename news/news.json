@@ -1,5 +1,28 @@
 [
   {
+    "slug": "linkpreviewrefresh",
+    "title": "Why Is Facebook Showing an Old Link Preview? (And How to Fix It)",
+    "topic": "Music Marketing",
+    "postType": "editorial",
+    "pinned": false,
+    "author": "Shaun L. Shotwell",
+    "date": "December 11, 2026",
+    "isoDate": "2026-12-11",
+    "excerpt": "Updated your release cover art or link description on Facebook?  How to refresh Meta's cache in seconds to show your new preview.",
+    "keywords": [
+      "Music Marketing",
+      "Smart Links",
+      "Facebook Sharing Debugger",
+      "Open Graph Tags",
+      "Independent Musicians"
+    ],
+    "url": "/news/linkpreviewrefresh/",
+    "image": "/news/images/linkpreviewrefresh-banner-96223.jpg",
+    "bannerImage": "/news/images/linkpreviewrefresh-banner-96223.jpg",
+    "bodyMarkdown": "> You did the work, updated your images, and are excited to share a link online.... but when you do... the preview in Facebook still has not updated.  What's going on?\n\nFew things stall release-day momentum faster than sharing a brand-new single link on social media, only to watch Facebook pull up last week's placeholder artwork or an outdated description. You updated all your metadata... but why doesn't Facebook know it yet?\n\nThat delay happens because Facebook caches a snapshot of every webpage the first time someone pastes or tests the URL. Thankfully, independent artists and managers do not have to wait days or even weeks for the feed to catch up.  There is a free tool Meta provides that can fix your preview for everyone in seconds.\n\n## Facebook Sharing Debugger\n\nWhenever a URL is pasted into a Facebook post, comment, or Messenger thread, Meta's crawler scans the page's Open Graph metadata.  It looks for an image, page title, and page description, and then it stores that preview card on its servers so future shares load faster.\n\nSince that snapshot is saved on Meta's servers, changing your page's data does not automatically notify Facebook. Meta's crawler needs to be told to re-scan the link so that every new share will serve the updated preview card.\n\nThe free tool created by Meta to request this update is called the Facebook Sharing Debugger.\n\n> You should run every release link through Facebook's Sharing Debugger right after you publish or update your artwork—before fans begin sharing it—so the first snapshot Meta saves is the right one.\n\n## How to Force Facebook to Scrape Your Updated Link\n\n1. Copy the exact public URL of your song smartlink or release landing page.\n\n2. Open the official [Meta Sharing Debugger](https://developers.facebook.com/tools/debug/) in a desktop browser while logged into your Facebook account.\n\n3. Paste your full release URL into the input bar and click **Debug**.\n\n4. Inspect the **Link Preview** box on the results screen. If it still displays your old graphic or outdated copy, click the **Scrape Again** button near the top of the report.\n\n5. Wait a few seconds for the page to reload. If the previous image still appears after one pass, click **Scrape Again** a second time—Meta's image cache frequently requires two consecutive scrapes to replace an already-cached `1200×630` banner.\n\n## Three Quick Checks If the Preview Still Will Not Update\n\nIf clicking **Scrape Again** twice still leaves your old card stuck, run through these common snags before reposting:\n\n**Confirm the page is live and public:** \n\nSocial crawlers cannot read private draft URLs, unpublished pages, or dashboard editor links. Always test the public-facing fan URL.\n\n**Verify your image dimensions:** \n\nFacebook's large landscape link card expects a `1200×630` (`1.91:1` aspect ratio) graphic under 3 MB. Images that are too small or non-standard ratios may be ignored or cropped awkwardly.\n\n**Check for trailing URL differences:** \n\nLinks with and without a trailing slash or tracking parameters (`?utm_source=...`) can be cached separately by Meta, so scrape the exact URL format you plan to paste into your post.\n\n> Once the Link Preview inside the Sharing Debugger displays your updated artwork, title, and description, every new post and share across Facebook will automatically pull the refreshed card.\n\n## Preview Your Social Share Cards Before You Publish\n\nIf you want to verify how your release link will look before sharing it publicly, [County Heritage Records Creator Services](https://www.countyheritagerecords.com/services/) includes built-in `1200×630` social banner cropping, customizable share descriptions, and a live Open Graph card preview right inside every song smartlink builder so you can catch formatting issues before your first post goes live.",
+    "inlinePhotos": []
+  },
+  {
     "slug": "2026countychristmasannouncement",
     "title": "Our County Country Radio Announces Monday, December 14th Christmas Special Lineup",
     "topic": "Our County Country Radio",
