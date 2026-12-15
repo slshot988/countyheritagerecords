@@ -190,6 +190,12 @@
                     <p class="card-subtitle">Our County Line</p>
                 </a>
             </div>
+
+            <div class="spinner-cta-wrap">
+                <a href="https://app.countyheritagerecords.com/spin/song" class="spinner-btn">
+                    <i class="fas fa-random" aria-hidden="true"></i> Song Spinner
+                </a>
+            </div>
         </div>
     </section>
 
@@ -241,8 +247,30 @@
         </div>
     </section>
 
-    <!-- MODULAR SECTION 3: NEWS (White Background - Auto-Populated up to 6 Posts) -->
-    <section class="module-section module-white" id="news">
+    <!-- MODULAR SECTION 3: FEATURED ARTISTS (White Background - Up to 3 Featured Artists) -->
+    <section class="module-section module-white" id="featured-artists">
+        <div class="module-inner">
+            <div class="module-header">
+                <h2>Featured Artists</h2>
+                <div class="module-divider"></div>
+            </div>
+
+            <div class="modular-grid single-item" id="featuredArtistsGrid">
+                <div class="news-coming-soon">
+                    <p>Coming Soon</p>
+                </div>
+            </div>
+
+            <div class="spinner-cta-wrap">
+                <a href="https://app.countyheritagerecords.com/spin/artist" class="spinner-btn">
+                    <i class="fas fa-random" aria-hidden="true"></i> Artist Spinner
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULAR SECTION 4: NEWS (Light Grey Background - Auto-Populated up to 6 Posts) -->
+    <section class="module-section module-grey" id="news">
         <div class="module-inner">
             <div class="module-header">
                 <h2>News</h2>
@@ -363,45 +391,79 @@
 
     startAutoRotate();
 
-    // --- Dynamic Featured Music Loader (Up to 3 Most Recent Releases) ---
-    async function loadFeaturedMusic() {
+    // --- Dynamic Featured Music & Artists Loader (Live API + Static JSON Fallback) ---
+    function escapeHtml(str) {
+        return String(str || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderFeaturedMusic(tracks) {
         const musicGrid = document.getElementById('musicGrid');
-        if (!musicGrid) return;
+        if (!musicGrid || !Array.isArray(tracks) || tracks.length === 0) return;
+
+        const recentTracks = tracks.slice(0, 3);
+        musicGrid.classList.toggle('single-item', recentTracks.length === 1);
+        musicGrid.innerHTML = recentTracks.map(track => `
+            <a href="${track.url || '/#music'}" class="square-card">
+                <div class="square-art-wrap">
+                    <img src="${track.image || '/images/chrlogo.png'}" alt="${escapeHtml(track.title)} - ${escapeHtml(track.artist)}">
+                </div>
+                <h3 class="card-title">${escapeHtml(track.title)}</h3>
+                <p class="card-subtitle">${escapeHtml(track.artist)}</p>
+            </a>
+        `).join('');
+    }
+
+    function renderFeaturedArtists(artists) {
+        const grid = document.getElementById('featuredArtistsGrid');
+        if (!grid) return;
+        if (!Array.isArray(artists) || artists.length === 0) {
+            grid.classList.add('single-item');
+            grid.innerHTML = '<div class="news-coming-soon"><p>Coming Soon</p></div>';
+            return;
+        }
+
+        const recentArtists = artists.slice(0, 3);
+        grid.classList.toggle('single-item', recentArtists.length === 1);
+        grid.innerHTML = recentArtists.map(artist => `
+            <a href="${artist.url || '/#artists'}" class="square-card">
+                <div class="square-art-wrap">
+                    <img src="${artist.image || '/images/chrlogo.png'}" alt="${escapeHtml(artist.name)}">
+                </div>
+                <h3 class="card-title">${escapeHtml(artist.name)}</h3>
+                <span class="card-subtitle">${escapeHtml(artist.subtitle || 'Explore Links →')}</span>
+            </a>
+        `).join('');
+    }
+
+    async function loadFeaturedShowcase() {
+        try {
+            const liveRes = await fetch('https://app.countyheritagerecords.com/api/public/featured', { cache: 'no-store' });
+            if (liveRes.ok) {
+                const data = await liveRes.json();
+                renderFeaturedMusic(data.songs);
+                renderFeaturedArtists(data.artists);
+                return;
+            }
+        } catch (err) {
+            console.warn('Live featured API unavailable, falling back to static JSON:', err);
+        }
 
         try {
-            const response = await fetch('/music/music.json', { cache: 'no-cache' });
-            if (!response.ok) return;
-
-            const tracks = await response.json();
-            if (!Array.isArray(tracks) || tracks.length === 0) return;
-
-            const recentTracks = tracks.slice(0, 3);
-
-            // Keep single release centered; expand to 3-wide grid for 2–3 releases
-            musicGrid.classList.toggle('single-item', recentTracks.length === 1);
-
-            musicGrid.innerHTML = recentTracks.map(track => {
-                const safeTitle = track.title.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-                const safeArtist = track.artist.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-                const safeUrl = track.url || '/#music';
-                const safeImg = track.image || '/images/chrlogo.png';
-
-                return `
-                    <a href="${safeUrl}" class="square-card">
-                        <div class="square-art-wrap">
-                            <img src="${safeImg}" alt="${safeTitle} - ${safeArtist}">
-                        </div>
-                        <h3 class="card-title">${safeTitle}</h3>
-                        <p class="card-subtitle">${safeArtist}</p>
-                    </a>
-                `;
-            }).join('');
+            const musicRes = await fetch('/music/music.json', { cache: 'no-cache' });
+            if (musicRes.ok) renderFeaturedMusic(await musicRes.json());
         } catch (err) {
-            console.error('Featured music feed error:', err);
+            console.error('Featured music fallback error:', err);
+        }
+
+        try {
+            const artistsRes = await fetch('/artists/featured-artists.json', { cache: 'no-cache' });
+            if (artistsRes.ok) renderFeaturedArtists(await artistsRes.json());
+        } catch (err) {
+            console.error('Featured artists fallback error:', err);
         }
     }
 
-    loadFeaturedMusic();
+    loadFeaturedShowcase();
 
     // --- Dynamic News Feed Loader (Up to 6 Most Recent Posts) ---
     async function loadRecentNews() {
