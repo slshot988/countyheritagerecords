@@ -11,24 +11,24 @@
         // Social Links (Rendered in Footer)
         socialLinks: [
             {
-                name: 'YouTube',
-                href: 'https://www.youtube.com/@OurCountyCountryRadio',
-                iconClass: 'fab fa-youtube'
+                name: 'Facebook',
+                href: 'https://www.facebook.com/OurCountyCountryRadio',
+                iconClass: 'fab fa-facebook'
             },
             {
-                name: 'Instagram',
+                name: 'County Heritage Records Instagram',
                 href: 'https://www.instagram.com/countyheritagerecords',
                 iconClass: 'fab fa-instagram'
             },
             {
-                name: 'TikTok',
-                href: 'https://www.tiktok.com/@occradio',
-                iconClass: 'fab fa-tiktok'
+                name: 'Our County Country Radio Instagram',
+                href: 'https://www.instagram.com/ourcountycountryradio/',
+                iconClass: 'fab fa-instagram'
             },
             {
-                name: 'Facebook',
-                href: 'https://www.facebook.com/profile.php?id=61591709141582',
-                iconClass: 'fab fa-facebook'
+                name: 'YouTube',
+                href: 'https://www.youtube.com/@ourcountycountry',
+                iconClass: 'fab fa-youtube'
             }
         ],
 
@@ -43,25 +43,31 @@
                 showInFooter: true
             },
             {
-                drawerLabel: 'Featured Music',
-                footerLabel: 'Music',
-                href: '/#music',
-                homeHref: '#music',
-                showInDrawer: true,
-                showInFooter: true
-            },
-            {
                 drawerLabel: 'Label Artists',
-                footerLabel: 'Artists',
+                footerLabel: 'Label Artists',
                 href: '/#artists',
                 homeHref: '#artists',
                 showInDrawer: true,
+                showInFooter: false
+            },
+            {
+                drawerLabel: 'All Artists',
+                footerLabel: 'All Artists',
+                href: '/chr-artists/',
+                showInDrawer: true,
                 showInFooter: true
             },
             {
-                drawerLabel: 'News',
-                footerLabel: 'News',
-                href: '/news/',
+                drawerLabel: 'Albums/EPs',
+                footerLabel: 'Albums/EPs',
+                href: '/chr-albums/',
+                showInDrawer: true,
+                showInFooter: true
+            },
+            {
+                drawerLabel: 'Music',
+                footerLabel: 'Music',
+                href: '/chr-music/',
                 showInDrawer: true,
                 showInFooter: true
             },
@@ -73,11 +79,11 @@
                 showInFooter: true
             },
             {
-                drawerLabel: 'Airplay Submission',
-                footerLabel: 'Airplay Submission',
+                drawerLabel: 'Airplay',
+                footerLabel: 'Airplay',
                 href: '/radiospin/',
                 showInDrawer: true,
-                showInFooter: true
+                showInFooter: false
             },
             {
                 drawerLabel: 'Creator Services',
@@ -96,7 +102,8 @@
             {
                 drawerLabel: 'Connect',
                 footerLabel: 'Connect',
-                href: '#contact',
+                href: '/#contact',
+                homeHref: '#contact',
                 showInDrawer: true,
                 showInFooter: false
             }
