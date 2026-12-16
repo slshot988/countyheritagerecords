@@ -277,7 +277,7 @@
                 <div class="module-divider"></div>
             </div>
 
-            <div class="modular-grid" id="newsGrid">
+            <div class="home-news-grid" id="newsGrid">
                 <div class="news-coming-soon">
                     <p>Coming Soon</p>
                 </div>
@@ -483,18 +483,31 @@
             newsGrid.classList.toggle('single-item', recentPosts.length === 1);
 
             newsGrid.innerHTML = recentPosts.map(post => {
-                const safeTitle = post.title.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-                const safeDate = post.date.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-                const safeUrl = post.url || '/#news';
-                const safeImg = post.image || '/images/chrlogo.png';
+                const safeTitle = escapeHtml(post.title);
+                const safeDate = escapeHtml(post.date);
+                const safeTopic = escapeHtml(post.topic || 'News');
+                const safeExcerpt = escapeHtml(post.excerpt || '');
+                const safeUrl = post.url || '/news/';
+                const safeImg = post.bannerImage || post.image || '/news/images/newsheader.jpg';
+                const pinnedBadge = post.pinned
+                    ? '<span class="news-card-pinned">Featured</span>'
+                    : '';
 
                 return `
-                    <a href="${safeUrl}" class="square-card">
-                        <div class="square-art-wrap">
-                            <img src="${safeImg}" alt="${safeTitle}">
+                    <a href="${safeUrl}" class="news-article-card">
+                        <img src="${safeImg}" alt="${safeTitle}" class="news-card-banner" loading="lazy">
+                        <div class="news-card-content">
+                            <div class="news-card-meta-row">
+                                <div class="news-card-badges">
+                                    ${pinnedBadge}
+                                    <span class="news-card-topic">${safeTopic}</span>
+                                </div>
+                                <span class="news-card-date">${safeDate}</span>
+                            </div>
+                            <h3 class="news-card-title">${safeTitle}</h3>
+                            <p class="news-card-excerpt">${safeExcerpt}</p>
+                            <span class="news-card-read">Read Article &rarr;</span>
                         </div>
-                        <h3 class="card-title">${safeTitle}</h3>
-                        <p class="card-subtitle">${safeDate}</p>
                     </a>
                 `;
             }).join('');
