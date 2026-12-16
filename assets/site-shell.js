@@ -12,22 +12,22 @@
         socialLinks: [
             {
                 name: 'Facebook',
-                href: 'https://www.facebook.com/OurCountyCountryRadio',
+                href: 'https://www.facebook.com/OurCountyCountryRadio/',
                 iconClass: 'fab fa-facebook'
             },
             {
-                name: 'County Heritage Records Instagram',
-                href: 'https://www.instagram.com/countyheritagerecords',
-                iconClass: 'fab fa-instagram'
-            },
-            {
-                name: 'Our County Country Radio Instagram',
+                name: 'Instagram',
                 href: 'https://www.instagram.com/ourcountycountryradio/',
                 iconClass: 'fab fa-instagram'
             },
             {
+                name: 'TikTok',
+                href: 'https://www.tiktok.com/@occradio',
+                iconClass: 'fab fa-tiktok'
+            },
+            {
                 name: 'YouTube',
-                href: 'https://www.youtube.com/@ourcountycountry',
+                href: 'https://www.youtube.com/@OurCountyCountryRadio',
                 iconClass: 'fab fa-youtube'
             }
         ],
@@ -72,6 +72,13 @@
                 showInFooter: true
             },
             {
+                drawerLabel: 'News',
+                footerLabel: 'News',
+                href: '/news/',
+                showInDrawer: true,
+                showInFooter: true
+            },
+            {
                 drawerLabel: 'Radio',
                 footerLabel: 'Radio',
                 href: '/radio/',
@@ -84,13 +91,6 @@
                 href: '/radiospin/',
                 showInDrawer: true,
                 showInFooter: false
-            },
-            {
-                drawerLabel: 'Creator Services',
-                footerLabel: 'Creator Services',
-                href: '/services/',
-                showInDrawer: true,
-                showInFooter: true
             },
             {
                 drawerLabel: 'About Us',
@@ -106,6 +106,14 @@
                 homeHref: '#contact',
                 showInDrawer: true,
                 showInFooter: false
+            },
+            {
+                drawerLabel: 'Creator Services',
+                footerLabel: 'Creator Services',
+                href: '/services/',
+                drawerClass: 'nav-link-creator-services',
+                showInDrawer: true,
+                showInFooter: true
             }
         ]
     };
@@ -165,8 +173,9 @@
                 .map((item) => {
                     const resolvedHref = resolveHref(item);
                     const activeClass = isActiveLink(item.href) ? ' active-page' : '';
+                    const extraClass = item.drawerClass ? ` ${item.drawerClass}` : '';
                     const externalAttrs = buildLinkAttributes(resolvedHref);
-                    return `<li><a href="${resolvedHref}" class="drawer-link${activeClass}"${externalAttrs}>${item.drawerLabel}</a></li>`;
+                    return `<li><a href="${resolvedHref}" class="drawer-link${extraClass}${activeClass}"${externalAttrs}>${item.drawerLabel}</a></li>`;
                 })
                 .join('');
         }

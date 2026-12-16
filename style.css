@@ -185,6 +185,17 @@ body {
     padding-left: 8px;
 }
 
+.nav-links a.nav-link-creator-services {
+    color: #4ade80;
+    text-shadow: 0 0 10px rgba(74, 222, 128, 0.35);
+    border-bottom-color: rgba(74, 222, 128, 0.2);
+}
+
+.nav-links a.nav-link-creator-services:hover {
+    color: #86efac;
+    text-shadow: 0 0 14px rgba(74, 222, 128, 0.55);
+}
+
 .nav-drawer-footer {
     font-size: 0.75rem;
     color: rgba(212, 195, 161, 0.5);
