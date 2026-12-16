@@ -440,6 +440,10 @@ body {
     display: block;
 }
 
+.artist-card-banner {
+    object-position: center 20%;
+}
+
 .news-card-content {
     padding: 24px;
     display: flex;
@@ -515,6 +519,10 @@ body {
     letter-spacing: 1.4px;
     text-transform: uppercase;
     color: var(--chr-accent);
+}
+
+.news-card-read-muted {
+    color: var(--chr-text-muted);
 }
 
 .square-card {

@@ -182,13 +182,9 @@
             </div>
 
             <div class="modular-grid single-item" id="musicGrid">
-                <a href="/ourcountyline/rearview/" class="square-card">
-                    <div class="square-art-wrap">
-                        <img src="/ourcountyline/images/song_rearview.jpg" alt="Rearview - Our County Line">
-                    </div>
-                    <h3 class="card-title">Rearview</h3>
-                    <p class="card-subtitle">Our County Line</p>
-                </a>
+                <div class="news-coming-soon">
+                    <p>Loading Featured Music...</p>
+                </div>
             </div>
 
             <div class="spinner-cta-wrap">
@@ -199,7 +195,7 @@
         </div>
     </section>
 
-    <!-- MODULAR SECTION 2: LABEL ARTISTS (Light Grey Background, 3-Wide Desktop / 1-Wide Mobile, 1:1 Boxes) -->
+    <!-- MODULAR SECTION 2: LABEL ARTISTS (Light Grey Background, 2-Wide Desktop / 1-Wide Mobile, 16:9 Tiles) -->
     <section class="module-section module-grey" id="artists">
         <div class="module-inner">
             <div class="module-header">
@@ -207,47 +203,47 @@
                 <div class="module-divider"></div>
             </div>
 
-            <div class="modular-grid">
+            <div class="home-news-grid">
                 <!-- Our County Line -->
-                <a href="/ourcountyline/" class="square-card">
-                    <div class="square-art-wrap">
-                        <img src="/ourcountyline/images/artist_ourcountyline.jpg" alt="Our County Line">
+                <a href="/our-county-line/epk/" class="news-article-card">
+                    <img src="/ourcountyline/images/artist_ourcountyline.jpg" alt="Our County Line" class="news-card-banner artist-card-banner">
+                    <div class="news-card-content">
+                        <h3 class="news-card-title">Our County Line</h3>
+                        <span class="news-card-read">Explore Links &rarr;</span>
                     </div>
-                    <h3 class="card-title">Our County Line</h3>
-                    <span class="card-subtitle">Explore Links &rarr;</span>
                 </a>
 
                 <!-- Shaw Creek -->
-                <a href="#artists" class="square-card">
-                    <div class="square-art-wrap">
-                        <img src="/shawcreek/images/artist_shawcreek.jpg" alt="Shaw Creek">
+                <a href="#artists" class="news-article-card">
+                    <img src="/shawcreek/images/artist_shawcreek.jpg" alt="Shaw Creek" class="news-card-banner artist-card-banner">
+                    <div class="news-card-content">
+                        <h3 class="news-card-title">Shaw Creek</h3>
+                        <span class="news-card-read news-card-read-muted">Coming Soon</span>
                     </div>
-                    <h3 class="card-title">Shaw Creek</h3>
-                    <span class="card-subtitle">Coming Soon</span>
                 </a>
 
                 <!-- Dale T. Cunningham -->
-                <a href="#artists" class="square-card">
-                    <div class="square-art-wrap">
-                        <img src="/daletcunningham/images/artist_daletcunningham.jpg" alt="Dale T. Cunningham">
+                <a href="#artists" class="news-article-card">
+                    <img src="/daletcunningham/images/artist_daletcunningham.jpg" alt="Dale T. Cunningham" class="news-card-banner artist-card-banner">
+                    <div class="news-card-content">
+                        <h3 class="news-card-title">Dale T. Cunningham</h3>
+                        <span class="news-card-read news-card-read-muted">Coming Soon</span>
                     </div>
-                    <h3 class="card-title">Dale T. Cunningham</h3>
-                    <span class="card-subtitle">Coming Soon</span>
                 </a>
 
                 <!-- Amity Lancaster -->
-                <a href="#artists" class="square-card">
-                    <div class="square-art-wrap">
-                        <img src="/amitylancaster/images/artist_amitylancaster.jpg" alt="Amity Lancaster">
+                <a href="#artists" class="news-article-card">
+                    <img src="/amitylancaster/images/artist_amitylancaster.jpg" alt="Amity Lancaster" class="news-card-banner artist-card-banner">
+                    <div class="news-card-content">
+                        <h3 class="news-card-title">Amity Lancaster</h3>
+                        <span class="news-card-read news-card-read-muted">Coming Soon</span>
                     </div>
-                    <h3 class="card-title">Amity Lancaster</h3>
-                    <span class="card-subtitle">Coming Soon</span>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- MODULAR SECTION 3: FEATURED ARTISTS (White Background - Up to 3 Featured Artists) -->
+    <!-- MODULAR SECTION 3: FEATURED ARTISTS (White Background - 2-Wide Desktop / 1-Wide Mobile, 16:9 Tiles) -->
     <section class="module-section module-white" id="featured-artists">
         <div class="module-inner">
             <div class="module-header">
@@ -255,7 +251,7 @@
                 <div class="module-divider"></div>
             </div>
 
-            <div class="modular-grid single-item" id="featuredArtistsGrid">
+            <div class="home-news-grid single-item" id="featuredArtistsGrid">
                 <div class="news-coming-soon">
                     <p>Coming Soon</p>
                 </div>
@@ -422,15 +418,15 @@
             return;
         }
 
-        const recentArtists = artists.slice(0, 3);
+        const recentArtists = artists.slice(0, 4);
         grid.classList.toggle('single-item', recentArtists.length === 1);
         grid.innerHTML = recentArtists.map(artist => `
-            <a href="${artist.url || '/#artists'}" class="square-card">
-                <div class="square-art-wrap">
-                    <img src="${artist.image || '/images/chrlogo.png'}" alt="${escapeHtml(artist.name)}">
+            <a href="${artist.url || '/#featured-artists'}" class="news-article-card">
+                <img src="${artist.image || '/images/chrlogo.png'}" alt="${escapeHtml(artist.name)}" class="news-card-banner artist-card-banner" loading="lazy">
+                <div class="news-card-content">
+                    <h3 class="news-card-title">${escapeHtml(artist.name)}</h3>
+                    <span class="news-card-read">${escapeHtml(artist.subtitle || 'Explore Links →')}</span>
                 </div>
-                <h3 class="card-title">${escapeHtml(artist.name)}</h3>
-                <span class="card-subtitle">${escapeHtml(artist.subtitle || 'Explore Links →')}</span>
             </a>
         `).join('');
     }
