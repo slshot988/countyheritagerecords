@@ -456,8 +456,10 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 10px;
+    flex-wrap: wrap;
+    column-gap: 12px;
+    row-gap: 8px;
+    margin-bottom: 12px;
 }
 
 .news-card-badges {
@@ -473,8 +475,10 @@ body {
     text-transform: uppercase;
     background-color: var(--chr-black);
     color: var(--chr-gold);
-    padding: 3px 10px;
+    padding: 4px 11px;
     border-radius: 999px;
+    white-space: nowrap;
+    line-height: 1.25;
 }
 
 .news-card-pinned {
@@ -484,8 +488,10 @@ body {
     text-transform: uppercase;
     background-color: #991b26;
     color: #ffffff;
-    padding: 3px 10px;
+    padding: 4px 11px;
     border-radius: 999px;
+    white-space: nowrap;
+    line-height: 1.25;
 }
 
 .news-card-date {
@@ -493,6 +499,7 @@ body {
     color: var(--chr-text-muted);
     text-transform: uppercase;
     letter-spacing: 1px;
+    white-space: nowrap;
 }
 
 .news-card-title {
