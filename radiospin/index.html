@@ -594,6 +594,54 @@
                         </div>
                     </details>
 
+                    <!-- SECTION 3B: ARTIST SOCIAL PROFILE FOR CONTACT & VERIFICATION (AT LEAST ONE REQUIRED) -->
+                    <div class="intake-card" id="socialVerificationCard">
+                        <div class="intake-card-header">
+                            <h3>Artist Social Profile (Contact &amp; Verification) <span class="req">*</span></h3>
+                            <span class="intake-card-hint">At Least 1 Required (TikTok, IG, or Facebook)</span>
+                        </div>
+
+                        <div class="intake-stack">
+                            <p style="font-size: 0.85rem; color: var(--chr-text-muted); margin: 0;">
+                                Provide at least one official artist social profile so our team can message and verify you represent this artist before airplay.
+                            </p>
+                            <div class="intake-grid-3">
+                                <div class="intake-field">
+                                    <label class="intake-label" for="tiktokUrl">TikTok Profile URL</label>
+                                    <input
+                                        type="url"
+                                        id="tiktokUrl"
+                                        name="tiktokUrl"
+                                        placeholder="https://www.tiktok.com/@..."
+                                        class="intake-input"
+                                    >
+                                </div>
+
+                                <div class="intake-field">
+                                    <label class="intake-label" for="instagramUrl">Instagram Profile URL</label>
+                                    <input
+                                        type="url"
+                                        id="instagramUrl"
+                                        name="instagramUrl"
+                                        placeholder="https://www.instagram.com/..."
+                                        class="intake-input"
+                                    >
+                                </div>
+
+                                <div class="intake-field">
+                                    <label class="intake-label" for="facebookUrl">Facebook Page URL</label>
+                                    <input
+                                        type="url"
+                                        id="facebookUrl"
+                                        name="facebookUrl"
+                                        placeholder="https://www.facebook.com/..."
+                                        class="intake-input"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- SECTION 4: COLLAPSED OPTIONAL CURATION TAGS, PITCH & LYRICS -->
                     <details class="intake-details">
                         <summary>
@@ -1406,6 +1454,49 @@
         if (normApple) dspLinks.apple_music = normApple;
         if (normYoutube) dspLinks.youtube_music = normYoutube;
 
+        // At least one Social Profile required (TikTok, Instagram, or Facebook)
+        const normTiktok = normalizeOptionalUrl(document.getElementById('tiktokUrl').value);
+        const normInstagram = normalizeOptionalUrl(document.getElementById('instagramUrl').value);
+        const normFacebook = normalizeOptionalUrl(document.getElementById('facebookUrl').value);
+
+        if (!normTiktok && !normInstagram && !normFacebook) {
+            showError('Please provide at least one social profile (TikTok, Instagram, or Facebook) so we can contact and verify you.');
+            document.getElementById('tiktokUrl').focus();
+            return;
+        }
+
+        const tiktokErr = validateDspUrl(normTiktok, 'tiktok.com', 'TikTok');
+        if (tiktokErr) {
+            showError(tiktokErr);
+            document.getElementById('tiktokUrl').focus();
+            return;
+        }
+        const igErr = validateDspUrl(normInstagram, 'instagram.com', 'Instagram');
+        if (igErr) {
+            showError(igErr);
+            document.getElementById('instagramUrl').focus();
+            return;
+        }
+        if (normFacebook) {
+            const fbErr = validateDspUrl(normFacebook, 'facebook.com', 'Facebook');
+            const fbShortErr = validateDspUrl(normFacebook, 'fb.com', 'Facebook');
+            if (fbErr && fbShortErr) {
+                showError('Facebook URL must be from facebook.com or fb.com.');
+                document.getElementById('facebookUrl').focus();
+                return;
+            }
+        }
+
+        if (normTiktok) dspLinks.tiktok = normTiktok;
+        if (normInstagram) dspLinks.instagram = normInstagram;
+        if (normFacebook) dspLinks.facebook = normFacebook;
+
+        const socialSummaryParts = [];
+        if (normTiktok) socialSummaryParts.push(`TikTok: ${normTiktok}`);
+        if (normInstagram) socialSummaryParts.push(`Instagram: ${normInstagram}`);
+        if (normFacebook) socialSummaryParts.push(`Facebook: ${normFacebook}`);
+        const socialSummaryLine = `[Verification Socials: ${socialSummaryParts.join(' | ')}]`;
+
         // Required Attestations
         const originalLyricsAttested = document.getElementById('originalLyricsAttested').checked;
         const noArtistImitationAttested = document.getElementById('noArtistImitationAttested').checked;
@@ -1426,7 +1517,10 @@
 
         const vocalType = document.getElementById('vocalType').value || null;
         const tempo = document.getElementById('tempo').value || null;
-        const pitchNote = pitchNoteInput.value.trim() || null;
+        const rawPitchNote = pitchNoteInput.value.trim();
+        const pitchNote = rawPitchNote
+            ? `${socialSummaryLine}\n\n${rawPitchNote}`
+            : socialSummaryLine;
         const lyrics = document.getElementById('lyrics').value
             .replace(/\r\n/g, '\n')
             .replace(/\n{3,}/g, '\n\n')
