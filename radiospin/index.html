@@ -872,6 +872,55 @@
 <!-- Shared Navigation, Footer Socials & Copyright Renderer -->
 <script src="/assets/site-shell.js"></script>
 
+<!-- Preview & Confirm Song Import Modal -->
+<div id="importPreviewModal" class="import-cert-backdrop" role="dialog" aria-modal="true" aria-labelledby="importPreviewTitle">
+    <div class="import-cert-modal" style="border-top-color: #1f4378;">
+        <div>
+            <p id="importPreviewKicker" class="import-cert-kicker">Verify Track Match</p>
+            <h4 id="importPreviewTitle" class="import-cert-title">Confirm Song Information</h4>
+        </div>
+        <div style="background: #faf8f5; border: 1px solid #d6cab0; padding: 0.85rem; display: flex; align-items: center; gap: 0.75rem;">
+            <img id="importPreviewThumb" class="song-import-thumb" style="width: 60px; height: 60px; display: none;" alt="Track cover preview">
+            <div id="importPreviewMeta" style="min-width: 0; flex: 1;"></div>
+        </div>
+        <div style="background: #fffbeb; border: 1px solid #fcd34d; padding: 0.7rem 0.85rem; font-size: 0.76rem; color: #78350f; line-height: 1.45;">
+            <strong>Note:</strong> Artwork cannot be imported from a DSP. You will still need to provide your own artwork link on the form below for it to appear on your Smart Link pages.
+        </div>
+        <p id="importPreviewOverwriteNote" style="display: none; font-size: 0.76rem; color: #3f3f46; margin: 0;">
+            Some fields on the form already contain text. Choose whether to fill only empty fields or overwrite them with this match.
+        </p>
+        <div class="import-cert-actions">
+            <button type="button" id="importCancelOverwriteBtn" class="song-import-clear">Cancel</button>
+            <button type="button" id="importFillEmptyBtn" class="song-import-trigger" style="display: none;">Fill Empty Only</button>
+            <button type="button" id="importOverwriteAllBtn" class="song-import-fetch" style="display: none;">Overwrite &amp; Import</button>
+            <button type="button" id="importConfirmSingleBtn" class="song-import-fetch">Yes, Import Song Info</button>
+        </div>
+    </div>
+</div>
+
+<!-- Import Representation Certification Modal -->
+<div id="importCertModal" class="import-cert-backdrop" role="dialog" aria-modal="true" aria-labelledby="importCertTitle">
+    <div class="import-cert-modal">
+        <div>
+            <p class="import-cert-kicker">Authorization Required</p>
+            <h4 id="importCertTitle" class="import-cert-title">Artist &amp; Song Representation Certification</h4>
+        </div>
+        <p style="font-size: 0.82rem; color: #3f3f46; margin: 0; line-height: 1.5;">
+            Before importing song details from Spotify or Apple Music, please confirm that you are authorized to represent this artist and track.
+        </p>
+        <label class="import-cert-check" for="importCertCheckbox">
+            <input type="checkbox" id="importCertCheckbox">
+            <span>
+                I certify that I am the recording artist or am legally authorized to represent this artist and/or song, and that this import and submission do not impersonate any third party or infringe upon any third-party rights.
+            </span>
+        </label>
+        <div class="import-cert-actions">
+            <button type="button" id="importCertCancelBtn" class="song-import-clear">Cancel</button>
+            <button type="button" id="importCertConfirmBtn" class="song-import-fetch" disabled>Certify &amp; Fetch Info</button>
+        </div>
+    </div>
+</div>
+
 <!-- ==========================================================================
      RADIOSPIN INTAKE LOGIC
      ========================================================================== -->
@@ -1167,7 +1216,7 @@
         if (host === 'open.spotify.com') {
             const m = pathname.match(/^(?:\/intl-[a-z-]+)?\/track\/([A-Za-z0-9]+)$/i);
             if (!m) return { ok: false, error: INVALID_SONG_IMPORT_MSG };
-            return { ok: true, cleanUrl: `https://open.spotify.com/track/${m[1]}` };
+            return { ok: true, platform: 'spotify', trackId: m[1], cleanUrl: `https://open.spotify.com/track/${m[1]}` };
         }
 
         if (host === 'music.apple.com') {
@@ -1175,14 +1224,14 @@
             if (segs.some((s) => s.toLowerCase() === 'song')) {
                 const trailing = segs[segs.length - 1];
                 if (trailing && /^\d+$/.test(trailing)) {
-                    return { ok: true, cleanUrl: `https://music.apple.com${pathname}` };
+                    return { ok: true, platform: 'apple_music', trackId: trailing, cleanUrl: `https://music.apple.com${pathname}` };
                 }
                 return { ok: false, error: INVALID_SONG_IMPORT_MSG };
             }
             const hasAlbum = segs.some((s) => s.toLowerCase() === 'album');
             const trackParam = parsed.searchParams.get('i');
             if (hasAlbum && trackParam && /^\d+$/.test(trackParam)) {
-                return { ok: true, cleanUrl: `https://music.apple.com${pathname}?i=${trackParam}` };
+                return { ok: true, platform: 'apple_music', trackId: trackParam, cleanUrl: `https://music.apple.com${pathname}?i=${trackParam}` };
             }
             return { ok: false, error: INVALID_SONG_IMPORT_MSG };
         }
@@ -1353,8 +1402,48 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ url: parsed.cleanUrl })
             });
-            const data = await res.json().catch(() => null);
-            if (!res.ok || !data || !data.ok || !data.title) {
+            let data = await res.json().catch(() => null);
+
+            if ((!res.ok || !data || !data.ok) && parsed.platform === 'apple_music') {
+                try {
+                    const itunesRes = await fetch(`https://itunes.apple.com/lookup?id=${encodeURIComponent(parsed.trackId)}`);
+                    if (itunesRes.ok) {
+                        const itunesJson = await itunesRes.json();
+                        const results = Array.isArray(itunesJson.results) ? itunesJson.results : [];
+                        const track = results.find((item) => item.wrapperType === 'track' || item.kind === 'song') || results[0];
+                        if (track && track.trackName) {
+                            const rawGenre = (track.primaryGenreName || '').toLowerCase();
+                            let mappedGenre = null;
+                            if (rawGenre.includes('outlaw') || rawGenre.includes('red dirt')) mappedGenre = 'Red Dirt / Outlaw';
+                            else if (rawGenre.includes('americana')) mappedGenre = 'Americana';
+                            else if (rawGenre.includes('celtic')) mappedGenre = 'Celtic';
+                            else if (rawGenre.includes('singer')) mappedGenre = 'Singer-Songwriter';
+                            else if (rawGenre.includes('bluegrass')) mappedGenre = 'Bluegrass';
+                            else if (rawGenre.includes('folk')) mappedGenre = 'Folk';
+                            else if (rawGenre.includes('country')) mappedGenre = 'Country';
+                            else if (rawGenre.includes('rock')) mappedGenre = 'Rock';
+                            else if (rawGenre.includes('pop')) mappedGenre = 'Pop';
+
+                            data = {
+                                ok: true,
+                                platform: 'apple_music',
+                                title: track.trackName,
+                                artistName: track.artistName || null,
+                                featuredArtist: null,
+                                durationMs: typeof track.trackTimeMillis === 'number' ? track.trackTimeMillis : null,
+                                explicit: track.trackExplicitness === 'explicit',
+                                genre: mappedGenre,
+                                trackUrl: track.trackViewUrl || parsed.cleanUrl,
+                                imageUrl: track.artworkUrl100 ? track.artworkUrl100.replace('100x100bb', '600x600bb') : null
+                            };
+                        }
+                    }
+                } catch {
+                    // Fall through to error display
+                }
+            }
+
+            if (!data || !data.ok || !data.title) {
                 showImportError((data && data.error) || 'Unable to import song info right now. You can continue filling out the form manually.');
                 return;
             }
@@ -1728,55 +1817,6 @@
         form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 </script>
-
-<!-- Preview & Confirm Song Import Modal -->
-<div id="importPreviewModal" class="import-cert-backdrop" role="dialog" aria-modal="true" aria-labelledby="importPreviewTitle">
-    <div class="import-cert-modal" style="border-top-color: #1f4378;">
-        <div>
-            <p id="importPreviewKicker" class="import-cert-kicker">Verify Track Match</p>
-            <h4 id="importPreviewTitle" class="import-cert-title">Confirm Song Information</h4>
-        </div>
-        <div style="background: #faf8f5; border: 1px solid #d6cab0; padding: 0.85rem; display: flex; align-items: center; gap: 0.75rem;">
-            <img id="importPreviewThumb" class="song-import-thumb" style="width: 60px; height: 60px; display: none;" alt="Track cover preview">
-            <div id="importPreviewMeta" style="min-width: 0; flex: 1;"></div>
-        </div>
-        <div style="background: #fffbeb; border: 1px solid #fcd34d; padding: 0.7rem 0.85rem; font-size: 0.76rem; color: #78350f; line-height: 1.45;">
-            <strong>Note:</strong> Artwork cannot be imported from a DSP. You will still need to provide your own artwork link on the form below for it to appear on your Smart Link pages.
-        </div>
-        <p id="importPreviewOverwriteNote" style="display: none; font-size: 0.76rem; color: #3f3f46; margin: 0;">
-            Some fields on the form already contain text. Choose whether to fill only empty fields or overwrite them with this match.
-        </p>
-        <div class="import-cert-actions">
-            <button type="button" id="importCancelOverwriteBtn" class="song-import-clear">Cancel</button>
-            <button type="button" id="importFillEmptyBtn" class="song-import-trigger" style="display: none;">Fill Empty Only</button>
-            <button type="button" id="importOverwriteAllBtn" class="song-import-fetch" style="display: none;">Overwrite &amp; Import</button>
-            <button type="button" id="importConfirmSingleBtn" class="song-import-fetch">Yes, Import Song Info</button>
-        </div>
-    </div>
-</div>
-
-<!-- Import Representation Certification Modal -->
-<div id="importCertModal" class="import-cert-backdrop" role="dialog" aria-modal="true" aria-labelledby="importCertTitle">
-    <div class="import-cert-modal">
-        <div>
-            <p class="import-cert-kicker">Authorization Required</p>
-            <h4 id="importCertTitle" class="import-cert-title">Artist &amp; Song Representation Certification</h4>
-        </div>
-        <p style="font-size: 0.82rem; color: #3f3f46; margin: 0; line-height: 1.5;">
-            Before importing song details from Spotify or Apple Music, please confirm that you are authorized to represent this artist and track.
-        </p>
-        <label class="import-cert-check" for="importCertCheckbox">
-            <input type="checkbox" id="importCertCheckbox">
-            <span>
-                I certify that I am the recording artist or am legally authorized to represent this artist and/or song, and that this import and submission do not impersonate any third party or infringe upon any third-party rights.
-            </span>
-        </label>
-        <div class="import-cert-actions">
-            <button type="button" id="importCertCancelBtn" class="song-import-clear">Cancel</button>
-            <button type="button" id="importCertConfirmBtn" class="song-import-fetch" disabled>Certify &amp; Fetch Info</button>
-        </div>
-    </div>
-</div>
 
 </body>
 </html>
