@@ -245,6 +245,72 @@
             border: 1px solid rgba(4, 120, 87, 0.35);
             flex-shrink: 0;
         }
+        .import-cert-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.62);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .import-cert-backdrop.open { display: flex; }
+        .import-cert-modal {
+            width: 100%;
+            max-width: 440px;
+            background: #ffffff;
+            border: 1px solid #e0dbd1;
+            border-top: 4px solid #991b26;
+            padding: 1.4rem;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+        .import-cert-kicker {
+            font-family: Georgia, serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #991b26;
+            margin: 0;
+        }
+        .import-cert-title {
+            font-family: Georgia, serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #1f4378;
+            margin: 0.2rem 0 0;
+        }
+        .import-cert-check {
+            background: #faf8f5;
+            border: 1px solid #d6cab0;
+            padding: 0.85rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: #27272a;
+            cursor: pointer;
+        }
+        .import-cert-check input {
+            margin-top: 0.15rem;
+            width: 16px;
+            height: 16px;
+            accent-color: #991b26;
+            flex-shrink: 0;
+        }
+        .import-cert-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 0.5rem;
+        }
     </style>
 
 </head>
@@ -1084,6 +1150,12 @@
     const dspSection = document.getElementById('dspSection');
 
     let pendingSongImport = null;
+    let importCertified = false;
+
+    const importCertModal = document.getElementById('importCertModal');
+    const importCertCheckbox = document.getElementById('importCertCheckbox');
+    const importCertCancelBtn = document.getElementById('importCertCancelBtn');
+    const importCertConfirmBtn = document.getElementById('importCertConfirmBtn');
 
     function parseClientSongImportUrl(rawUrl) {
         const trimmed = (rawUrl || '').trim();
@@ -1145,6 +1217,10 @@
     function resetSongImportUi() {
         songImportUrlInput.value = '';
         pendingSongImport = null;
+        importCertified = false;
+        importCertCheckbox.checked = false;
+        importCertConfirmBtn.disabled = true;
+        importCertModal.classList.remove('open');
         clearImportError();
         songImportOverwrite.classList.remove('visible');
         songImportSuccess.classList.remove('visible');
@@ -1228,7 +1304,7 @@
         updateImportButtons();
     }
 
-    async function handleFetchSongImport() {
+    async function handleFetchSongImport(skipCertCheck = false) {
         clearImportError();
         songImportOverwrite.classList.remove('visible');
         pendingSongImport = null;
@@ -1237,6 +1313,13 @@
         if (!parsed.ok) {
             showImportError(parsed.error);
             updateImportButtons();
+            return;
+        }
+
+        if (!skipCertCheck && !importCertified) {
+            importCertCheckbox.checked = false;
+            importCertConfirmBtn.disabled = true;
+            importCertModal.classList.add('open');
             return;
         }
 
@@ -1313,6 +1396,23 @@
     importCancelOverwriteBtn.addEventListener('click', () => {
         pendingSongImport = null;
         songImportOverwrite.classList.remove('visible');
+    });
+
+    importCertCheckbox.addEventListener('change', () => {
+        importCertConfirmBtn.disabled = !importCertCheckbox.checked;
+    });
+
+    importCertCancelBtn.addEventListener('click', () => {
+        importCertModal.classList.remove('open');
+        importCertCheckbox.checked = false;
+        importCertConfirmBtn.disabled = true;
+    });
+
+    importCertConfirmBtn.addEventListener('click', () => {
+        if (!importCertCheckbox.checked) return;
+        importCertified = true;
+        importCertModal.classList.remove('open');
+        void handleFetchSongImport(true);
     });
 
     function normalizeOptionalUrl(raw) {
@@ -1609,6 +1709,29 @@
         form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 </script>
+
+<!-- Import Representation Certification Modal -->
+<div id="importCertModal" class="import-cert-backdrop" role="dialog" aria-modal="true" aria-labelledby="importCertTitle">
+    <div class="import-cert-modal">
+        <div>
+            <p class="import-cert-kicker">Authorization Required</p>
+            <h4 id="importCertTitle" class="import-cert-title">Artist &amp; Song Representation Certification</h4>
+        </div>
+        <p style="font-size: 0.82rem; color: #3f3f46; margin: 0; line-height: 1.5;">
+            Before importing song details from Spotify or Apple Music, please confirm that you are authorized to represent this artist and track.
+        </p>
+        <label class="import-cert-check" for="importCertCheckbox">
+            <input type="checkbox" id="importCertCheckbox">
+            <span>
+                I certify that I am the recording artist or am legally authorized to represent this artist and/or song, and that this import and submission do not impersonate any third party or infringe upon any third-party rights.
+            </span>
+        </label>
+        <div class="import-cert-actions">
+            <button type="button" id="importCertCancelBtn" class="song-import-clear">Cancel</button>
+            <button type="button" id="importCertConfirmBtn" class="song-import-fetch" disabled>Certify &amp; Fetch Info</button>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>
