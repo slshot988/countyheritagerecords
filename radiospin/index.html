@@ -423,18 +423,9 @@
                                 Examples: <code>open.spotify.com/track/...</code> or <code>music.apple.com/us/album/...?i=...</code>
                             </p>
                             <div id="songImportError" class="song-import-error" role="alert"></div>
-                            <div id="songImportOverwrite" class="song-import-overwrite">
-                                <div id="songImportOverwriteText"></div>
-                                <div class="song-import-overwrite-btns">
-                                    <button type="button" id="importFillEmptyBtn" class="song-import-trigger" style="padding: 0.45rem 0.75rem; font-size: 0.65rem;">Fill Empty Fields Only</button>
-                                    <button type="button" id="importOverwriteAllBtn" class="song-import-fetch" style="padding: 0.45rem 0.75rem; font-size: 0.65rem;">Overwrite Existing Fields</button>
-                                    <button type="button" id="importCancelOverwriteBtn" class="song-import-clear" style="padding: 0.45rem 0.75rem; font-size: 0.65rem;">Cancel</button>
-                                </div>
-                            </div>
                         </div>
 
                         <div id="songImportSuccess" class="song-import-success">
-                            <img id="songImportThumb" class="song-import-thumb" alt="Track cover preview" style="display: none;">
                             <div id="songImportSuccessText"></div>
                         </div>
                     </div>
@@ -1139,13 +1130,16 @@
     const fetchSongImportBtn = document.getElementById('fetchSongImportBtn');
     const clearSongImportBtn = document.getElementById('clearSongImportBtn');
     const songImportError = document.getElementById('songImportError');
-    const songImportOverwrite = document.getElementById('songImportOverwrite');
-    const songImportOverwriteText = document.getElementById('songImportOverwriteText');
+    const importPreviewModal = document.getElementById('importPreviewModal');
+    const importPreviewKicker = document.getElementById('importPreviewKicker');
+    const importPreviewThumb = document.getElementById('importPreviewThumb');
+    const importPreviewMeta = document.getElementById('importPreviewMeta');
+    const importPreviewOverwriteNote = document.getElementById('importPreviewOverwriteNote');
     const importFillEmptyBtn = document.getElementById('importFillEmptyBtn');
     const importOverwriteAllBtn = document.getElementById('importOverwriteAllBtn');
+    const importConfirmSingleBtn = document.getElementById('importConfirmSingleBtn');
     const importCancelOverwriteBtn = document.getElementById('importCancelOverwriteBtn');
     const songImportSuccess = document.getElementById('songImportSuccess');
-    const songImportThumb = document.getElementById('songImportThumb');
     const songImportSuccessText = document.getElementById('songImportSuccessText');
     const dspSection = document.getElementById('dspSection');
 
@@ -1221,11 +1215,9 @@
         importCertCheckbox.checked = false;
         importCertConfirmBtn.disabled = true;
         importCertModal.classList.remove('open');
+        importPreviewModal.classList.remove('open');
         clearImportError();
-        songImportOverwrite.classList.remove('visible');
         songImportSuccess.classList.remove('visible');
-        songImportThumb.style.display = 'none';
-        songImportThumb.removeAttribute('src');
         songImportSuccessText.innerHTML = '';
         updateImportButtons();
     }
@@ -1286,27 +1278,56 @@
         }
 
         pendingSongImport = null;
-        songImportOverwrite.classList.remove('visible');
+        importPreviewModal.classList.remove('open');
         clearImportError();
 
         const platformLabel = data.platform === 'spotify' ? 'Spotify' : 'Apple Music';
-        if (data.imageUrl) {
-            songImportThumb.src = data.imageUrl;
-            songImportThumb.style.display = 'block';
-        } else {
-            songImportThumb.style.display = 'none';
-        }
         songImportSuccessText.innerHTML = `
             <div style="font-weight: 700;">&#10003; Imported from ${platformLabel}: ${escapeHtml(data.title)}</div>
-            <div style="font-size: 0.74rem; margin-top: 2px;">${filled.length > 0 ? `Filled: ${escapeHtml(filled.join(', '))}` : 'All matching fields already had values.'}</div>
+            <div style="font-size: 0.74rem; margin-top: 2px;">${filled.length > 0 ? `Filled: ${escapeHtml(filled.join(', '))}` : 'All matching fields already had values.'} &middot; Add your own cover artwork link below if needed.</div>
         `;
         songImportSuccess.classList.add('visible');
         updateImportButtons();
     }
 
+    function openImportPreviewModal(data, hasExisting) {
+        pendingSongImport = data;
+        const platformLabel = data.platform === 'spotify' ? 'Spotify' : 'Apple Music';
+        importPreviewKicker.textContent = `Verify Track Match · ${platformLabel}`;
+        if (data.imageUrl) {
+            importPreviewThumb.src = data.imageUrl;
+            importPreviewThumb.style.display = 'block';
+        } else {
+            importPreviewThumb.style.display = 'none';
+            importPreviewThumb.removeAttribute('src');
+        }
+
+        const durationLabel =
+            typeof data.durationMs === 'number' && data.durationMs > 0
+                ? `${Math.floor(Math.round(data.durationMs / 1000) / 60)}:${String(Math.round(data.durationMs / 1000) % 60).padStart(2, '0')}`
+                : null;
+
+        const details = [
+            data.artistName ? `Artist: ${escapeHtml(data.artistName)}${data.featuredArtist ? ` (feat. ${escapeHtml(data.featuredArtist)})` : ''}` : null,
+            durationLabel ? `Length: ${durationLabel}` : null,
+            data.explicit ? 'Explicit' : null
+        ].filter(Boolean).join(' · ');
+
+        importPreviewMeta.innerHTML = `
+            <div style="font-weight: 700; font-size: 0.92rem; color: #141414;">${escapeHtml(data.title)}</div>
+            <div style="font-size: 0.76rem; color: #52525b; margin-top: 3px;">${details || 'Track metadata ready'}</div>
+        `;
+
+        importPreviewOverwriteNote.style.display = hasExisting ? 'block' : 'none';
+        importFillEmptyBtn.style.display = hasExisting ? 'inline-block' : 'none';
+        importOverwriteAllBtn.style.display = hasExisting ? 'inline-block' : 'none';
+        importConfirmSingleBtn.style.display = hasExisting ? 'none' : 'inline-block';
+        importPreviewModal.classList.add('open');
+    }
+
     async function handleFetchSongImport(skipCertCheck = false) {
         clearImportError();
-        songImportOverwrite.classList.remove('visible');
+        importPreviewModal.classList.remove('open');
         pendingSongImport = null;
 
         const parsed = parseClientSongImportUrl(songImportUrlInput.value);
@@ -1346,13 +1367,7 @@
                     ? Boolean(document.getElementById('spotifyUrl').value.trim())
                     : Boolean(document.getElementById('appleMusicUrl').value.trim()));
 
-            if (hasExisting) {
-                pendingSongImport = data;
-                songImportOverwriteText.innerHTML = `Found <strong>${escapeHtml(data.title)}</strong>. Some fields already contain text — how would you like to apply this import?`;
-                songImportOverwrite.classList.add('visible');
-            } else {
-                applyRadiospinSongImport(data, true);
-            }
+            openImportPreviewModal(data, hasExisting);
         } catch {
             showImportError('Network error while looking up song. You can continue filling out the form manually.');
         } finally {
@@ -1395,7 +1410,11 @@
     });
     importCancelOverwriteBtn.addEventListener('click', () => {
         pendingSongImport = null;
-        songImportOverwrite.classList.remove('visible');
+        importPreviewModal.classList.remove('open');
+    });
+
+    importConfirmSingleBtn.addEventListener('click', () => {
+        if (pendingSongImport) applyRadiospinSongImport(pendingSongImport, true);
     });
 
     importCertCheckbox.addEventListener('change', () => {
@@ -1709,6 +1728,32 @@
         form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 </script>
+
+<!-- Preview & Confirm Song Import Modal -->
+<div id="importPreviewModal" class="import-cert-backdrop" role="dialog" aria-modal="true" aria-labelledby="importPreviewTitle">
+    <div class="import-cert-modal" style="border-top-color: #1f4378;">
+        <div>
+            <p id="importPreviewKicker" class="import-cert-kicker">Verify Track Match</p>
+            <h4 id="importPreviewTitle" class="import-cert-title">Confirm Song Information</h4>
+        </div>
+        <div style="background: #faf8f5; border: 1px solid #d6cab0; padding: 0.85rem; display: flex; align-items: center; gap: 0.75rem;">
+            <img id="importPreviewThumb" class="song-import-thumb" style="width: 60px; height: 60px; display: none;" alt="Track cover preview">
+            <div id="importPreviewMeta" style="min-width: 0; flex: 1;"></div>
+        </div>
+        <div style="background: #fffbeb; border: 1px solid #fcd34d; padding: 0.7rem 0.85rem; font-size: 0.76rem; color: #78350f; line-height: 1.45;">
+            <strong>Note:</strong> Artwork cannot be imported from a DSP. You will still need to provide your own artwork link on the form below for it to appear on your Smart Link pages.
+        </div>
+        <p id="importPreviewOverwriteNote" style="display: none; font-size: 0.76rem; color: #3f3f46; margin: 0;">
+            Some fields on the form already contain text. Choose whether to fill only empty fields or overwrite them with this match.
+        </p>
+        <div class="import-cert-actions">
+            <button type="button" id="importCancelOverwriteBtn" class="song-import-clear">Cancel</button>
+            <button type="button" id="importFillEmptyBtn" class="song-import-trigger" style="display: none;">Fill Empty Only</button>
+            <button type="button" id="importOverwriteAllBtn" class="song-import-fetch" style="display: none;">Overwrite &amp; Import</button>
+            <button type="button" id="importConfirmSingleBtn" class="song-import-fetch">Yes, Import Song Info</button>
+        </div>
+    </div>
+</div>
 
 <!-- Import Representation Certification Modal -->
 <div id="importCertModal" class="import-cert-backdrop" role="dialog" aria-modal="true" aria-labelledby="importCertTitle">
