@@ -100,6 +100,153 @@
     }
     </script>
 
+    <style>
+        .song-import-card {
+            background: #faf8f5;
+            border: 1px solid #d6cab0;
+            padding: 1.15rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .song-import-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        .song-import-kicker {
+            font-family: Georgia, serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #1f4378;
+            margin: 0;
+        }
+        .song-import-sub {
+            font-size: 0.8rem;
+            color: #52525b;
+            margin: 0.2rem 0 0;
+        }
+        .song-import-trigger {
+            background: #1f4378;
+            color: #ffffff;
+            border: none;
+            padding: 0.65rem 1rem;
+            font-family: Georgia, serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .song-import-trigger:hover { background: #16325b; }
+        .song-import-close {
+            background: transparent;
+            border: none;
+            color: #52525b;
+            font-family: Georgia, serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .song-import-panel {
+            border-top: 1px solid #e0dbd1;
+            padding-top: 0.75rem;
+            display: none;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+        .song-import-panel.open { display: flex; }
+        .song-import-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .song-import-row .intake-input {
+            flex: 1 1 220px;
+            min-width: 0;
+            background: #ffffff;
+        }
+        .song-import-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+        .song-import-fetch {
+            background: #991b26;
+            color: #ffffff;
+            border: none;
+            padding: 0.65rem 1rem;
+            font-family: Georgia, serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .song-import-fetch:disabled { opacity: 0.5; cursor: not-allowed; }
+        .song-import-clear {
+            background: #ffffff;
+            color: #3f3f46;
+            border: 1px solid #d6cab0;
+            padding: 0.65rem 0.85rem;
+            font-family: Georgia, serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .song-import-error {
+            display: none;
+            padding: 0.65rem 0.8rem;
+            background: #fef2f2;
+            border: 1px solid #991b26;
+            color: #991b26;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .song-import-error.visible { display: block; }
+        .song-import-overwrite {
+            display: none;
+            padding: 0.75rem;
+            background: #ffffff;
+            border: 1px solid #1f4378;
+            font-size: 0.8rem;
+            color: #27272a;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .song-import-overwrite.visible { display: flex; }
+        .song-import-overwrite-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+        .song-import-success {
+            display: none;
+            padding: 0.7rem 0.85rem;
+            background: #ecfdf5;
+            border: 1px solid #047857;
+            color: #065f46;
+            font-size: 0.8rem;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .song-import-success.visible { display: flex; }
+        .song-import-thumb {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border: 1px solid rgba(4, 120, 87, 0.35);
+            flex-shrink: 0;
+        }
+    </style>
+
 </head>
 <body>
 
@@ -176,6 +323,55 @@
                     </div>
 
                     <div id="formErrorBanner" class="form-alert-error" role="alert"></div>
+
+                    <!-- FAST ONBOARDING: IMPORT FROM SPOTIFY OR APPLE MUSIC -->
+                    <div class="song-import-card">
+                        <div class="song-import-top">
+                            <div>
+                                <p class="song-import-kicker">Fast Submission &middot; Auto-Fill</p>
+                                <p class="song-import-sub">Pull artist name, song title, track length, explicit flag, and streaming URL from a Spotify or Apple Music song link.</p>
+                            </div>
+                            <button type="button" id="toggleImportBtn" class="song-import-trigger">
+                                Import from Spotify or Apple Music
+                            </button>
+                        </div>
+
+                        <div id="songImportPanel" class="song-import-panel">
+                            <div class="song-import-row">
+                                <input
+                                    type="url"
+                                    id="songImportUrl"
+                                    placeholder="Paste Spotify or Apple Music song share link..."
+                                    class="intake-input"
+                                >
+                                <div class="song-import-actions">
+                                    <button type="button" id="fetchSongImportBtn" class="song-import-fetch" disabled>
+                                        Fetch Song Info
+                                    </button>
+                                    <button type="button" id="clearSongImportBtn" class="song-import-clear" style="display: none;">
+                                        Clear
+                                    </button>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.72rem; color: #71717a; margin: 0;">
+                                Examples: <code>open.spotify.com/track/...</code> or <code>music.apple.com/us/album/...?i=...</code>
+                            </p>
+                            <div id="songImportError" class="song-import-error" role="alert"></div>
+                            <div id="songImportOverwrite" class="song-import-overwrite">
+                                <div id="songImportOverwriteText"></div>
+                                <div class="song-import-overwrite-btns">
+                                    <button type="button" id="importFillEmptyBtn" class="song-import-trigger" style="padding: 0.45rem 0.75rem; font-size: 0.65rem;">Fill Empty Fields Only</button>
+                                    <button type="button" id="importOverwriteAllBtn" class="song-import-fetch" style="padding: 0.45rem 0.75rem; font-size: 0.65rem;">Overwrite Existing Fields</button>
+                                    <button type="button" id="importCancelOverwriteBtn" class="song-import-clear" style="padding: 0.45rem 0.75rem; font-size: 0.65rem;">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="songImportSuccess" class="song-import-success">
+                            <img id="songImportThumb" class="song-import-thumb" alt="Track cover preview" style="display: none;">
+                            <div id="songImportSuccessText"></div>
+                        </div>
+                    </div>
 
                     <!-- SECTION 1: REQUIRED TRACK & ARTIST DETAILS -->
                     <div class="intake-card">
@@ -297,32 +493,31 @@
                         </div>
                     </div>
 
-                    <!-- SECTION 2: CLOUD MEDIA LINKS (MP3 REQUIRED, ARTWORK OPTIONAL) -->
+                    <!-- SECTION 2: CLOUD MEDIA LINKS (OPTIONAL) -->
                     <div class="intake-card intake-card--crimson">
                         <div class="intake-card-header">
                             <h3>2. Cloud Audio &amp; Cover Art Links</h3>
-                            <span class="intake-card-hint">Dropbox, Google Drive, or OneDrive Only</span>
+                            <span class="intake-card-hint">Optional &middot; Dropbox, Google Drive, or OneDrive</span>
                         </div>
 
                         <div class="intake-stack">
                             <div class="intake-helper-note">
-                                <strong>Sharing Permission Reminder:</strong> Please set your MP3 file and optional cover artwork (1:1 square JPG, PNG, or WebP recommended) to <strong>&ldquo;Anyone with the link can view&rdquo;</strong> (with no sign-in or access-request approval required) so our team can access them without delay.
+                                <strong>Optional Cloud Files:</strong> If you are sharing a direct MP3 or cover artwork (1:1 square JPG, PNG, or WebP recommended), please set the link to <strong>&ldquo;Anyone with the link can view&rdquo;</strong> (no sign-in required).
                             </div>
 
                             <div class="intake-field">
                                 <label class="intake-label" for="mp3Url">
-                                    Dropbox / Google Drive / OneDrive &mdash; Link to Song MP3 <span class="req">*</span>
+                                    Dropbox / Google Drive / OneDrive &mdash; Link to Song MP3 (Optional)
                                 </label>
                                 <input
                                     type="url"
                                     id="mp3Url"
                                     name="mp3Url"
-                                    required
                                     placeholder="https://www.dropbox.com/... or https://drive.google.com/... or https://1drv.ms/..."
                                     class="intake-input"
                                 >
                                 <p id="mp3UrlError" class="intake-field-error">
-                                    Please enter a valid https:// link from Dropbox, Google Drive, or OneDrive.
+                                    Please enter a valid https:// link from Dropbox, Google Drive, or OneDrive (or leave blank).
                                 </p>
                             </div>
 
@@ -344,12 +539,12 @@
                         </div>
                     </div>
 
-                    <!-- SECTION 3: COLLAPSED OPTIONAL STREAMING LINKS -->
-                    <details class="intake-details">
+                    <!-- SECTION 3: STREAMING LINKS (AT LEAST ONE REQUIRED) -->
+                    <details class="intake-details" id="dspSection" open>
                         <summary>
                             <div class="summary-title-group">
-                                <span class="summary-title">3. Streaming &amp; Smart-Link Destinations</span>
-                                <span class="optional-pill">Optional</span>
+                                <span class="summary-title">3. Streaming &amp; Smart-Link Destinations <span class="req">*</span></span>
+                                <span class="optional-pill" style="background: #991b26; color: #ffffff; border-color: #991b26;">At Least 1 Required</span>
                             </div>
                             <span class="summary-toggle-icon">
                                 <span class="closed-text">+ Expand</span>
@@ -359,7 +554,7 @@
                         <div class="intake-details-body">
                             <div class="intake-stack">
                                 <p style="font-size: 0.85rem; color: var(--chr-text-muted);">
-                                    If your track is already live on streaming platforms, share any of the links below (all optional).
+                                    <strong>At least one streaming link</strong> (Spotify, Apple Music, or YouTube / YouTube Music) is required to submit.
                                 </p>
                                 <div class="intake-grid-3">
                                     <div class="intake-field">
@@ -813,12 +1008,264 @@
             mp3UrlError.classList.remove('visible');
             return;
         }
-        validateCloudField(mp3UrlInput, mp3UrlError, true);
+        validateCloudField(mp3UrlInput, mp3UrlError, false);
     });
-    mp3UrlInput.addEventListener('blur', () => validateCloudField(mp3UrlInput, mp3UrlError, true));
+    mp3UrlInput.addEventListener('blur', () => validateCloudField(mp3UrlInput, mp3UrlError, false));
 
     artworkUrlInput.addEventListener('input', () => validateCloudField(artworkUrlInput, artworkUrlError, false));
     artworkUrlInput.addEventListener('blur', () => validateCloudField(artworkUrlInput, artworkUrlError, false));
+
+    // Spotify / Apple Music Song Auto-Import
+    const SONG_IMPORT_ENDPOINT = 'https://app.countyheritagerecords.com/api/song-import';
+    const INVALID_SONG_IMPORT_MSG = 'Please paste a valid Spotify or Apple Music song link (not an artist, album, or playlist link).';
+
+    const toggleImportBtn = document.getElementById('toggleImportBtn');
+    const songImportPanel = document.getElementById('songImportPanel');
+    const songImportUrlInput = document.getElementById('songImportUrl');
+    const fetchSongImportBtn = document.getElementById('fetchSongImportBtn');
+    const clearSongImportBtn = document.getElementById('clearSongImportBtn');
+    const songImportError = document.getElementById('songImportError');
+    const songImportOverwrite = document.getElementById('songImportOverwrite');
+    const songImportOverwriteText = document.getElementById('songImportOverwriteText');
+    const importFillEmptyBtn = document.getElementById('importFillEmptyBtn');
+    const importOverwriteAllBtn = document.getElementById('importOverwriteAllBtn');
+    const importCancelOverwriteBtn = document.getElementById('importCancelOverwriteBtn');
+    const songImportSuccess = document.getElementById('songImportSuccess');
+    const songImportThumb = document.getElementById('songImportThumb');
+    const songImportSuccessText = document.getElementById('songImportSuccessText');
+    const dspSection = document.getElementById('dspSection');
+
+    let pendingSongImport = null;
+
+    function parseClientSongImportUrl(rawUrl) {
+        const trimmed = (rawUrl || '').trim();
+        if (!trimmed) return { ok: false, error: INVALID_SONG_IMPORT_MSG };
+        const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+        let parsed;
+        try {
+            parsed = new URL(withProto);
+        } catch {
+            return { ok: false, error: INVALID_SONG_IMPORT_MSG };
+        }
+        const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+        const pathname = parsed.pathname.replace(/\/+$/, '');
+
+        if (host === 'open.spotify.com') {
+            const m = pathname.match(/^(?:\/intl-[a-z-]+)?\/track\/([A-Za-z0-9]+)$/i);
+            if (!m) return { ok: false, error: INVALID_SONG_IMPORT_MSG };
+            return { ok: true, cleanUrl: `https://open.spotify.com/track/${m[1]}` };
+        }
+
+        if (host === 'music.apple.com') {
+            const segs = pathname.split('/').filter(Boolean);
+            if (segs.some((s) => s.toLowerCase() === 'song')) {
+                const trailing = segs[segs.length - 1];
+                if (trailing && /^\d+$/.test(trailing)) {
+                    return { ok: true, cleanUrl: `https://music.apple.com${pathname}` };
+                }
+                return { ok: false, error: INVALID_SONG_IMPORT_MSG };
+            }
+            const hasAlbum = segs.some((s) => s.toLowerCase() === 'album');
+            const trackParam = parsed.searchParams.get('i');
+            if (hasAlbum && trackParam && /^\d+$/.test(trackParam)) {
+                return { ok: true, cleanUrl: `https://music.apple.com${pathname}?i=${trackParam}` };
+            }
+            return { ok: false, error: INVALID_SONG_IMPORT_MSG };
+        }
+
+        return { ok: false, error: INVALID_SONG_IMPORT_MSG };
+    }
+
+    function updateImportButtons() {
+        const hasVal = Boolean(songImportUrlInput.value.trim());
+        fetchSongImportBtn.disabled = !hasVal;
+        clearSongImportBtn.style.display = (hasVal || songImportError.classList.contains('visible') || songImportSuccess.classList.contains('visible'))
+            ? 'inline-block'
+            : 'none';
+    }
+
+    function showImportError(msg) {
+        songImportError.textContent = msg;
+        songImportError.classList.add('visible');
+    }
+
+    function clearImportError() {
+        songImportError.textContent = '';
+        songImportError.classList.remove('visible');
+    }
+
+    function resetSongImportUi() {
+        songImportUrlInput.value = '';
+        pendingSongImport = null;
+        clearImportError();
+        songImportOverwrite.classList.remove('visible');
+        songImportSuccess.classList.remove('visible');
+        songImportThumb.style.display = 'none';
+        songImportThumb.removeAttribute('src');
+        songImportSuccessText.innerHTML = '';
+        updateImportButtons();
+    }
+
+    function applyRadiospinSongImport(data, overwriteExisting) {
+        const artistEl = document.getElementById('artistName');
+        const featEl = document.getElementById('featuredArtist');
+        const titleEl = document.getElementById('songTitle');
+        const explicitEl = document.getElementById('explicitContent');
+        const spotifyEl = document.getElementById('spotifyUrl');
+        const appleEl = document.getElementById('appleMusicUrl');
+
+        const filled = [];
+
+        if (data.artistName && (overwriteExisting || !artistEl.value.trim())) {
+            artistEl.value = data.artistName;
+            filled.push('Artist Name');
+        }
+        if (data.featuredArtist && (overwriteExisting || !featEl.value.trim())) {
+            featEl.value = data.featuredArtist;
+            filled.push('Featured Artist');
+        }
+        if (data.title && (overwriteExisting || !titleEl.value.trim())) {
+            titleEl.value = data.title;
+            filled.push('Song Title');
+        }
+
+        if (typeof data.durationMs === 'number' && data.durationMs > 0) {
+            const currentSecs = getTotalDurationSeconds();
+            if (overwriteExisting || currentSecs <= 0) {
+                const totalSecs = Math.min(419, Math.max(1, Math.round(data.durationMs / 1000)));
+                const mins = Math.min(6, Math.floor(totalSecs / 60));
+                const secs = totalSecs % 60;
+                minutesSelect.value = String(mins);
+                secondsSelect.value = String(secs);
+                updateDurationDisplay(false);
+                filled.push('Track Length');
+            }
+        }
+
+        if (data.explicit && (overwriteExisting || !explicitEl.checked)) {
+            explicitEl.checked = true;
+            filled.push('Explicit Flag');
+        }
+
+        if (data.genre && GENRE_OPTIONS.includes(data.genre) && (overwriteExisting || selectedGenres.length === 0)) {
+            selectedGenres.splice(0, selectedGenres.length, data.genre);
+            renderChipGroup('genreChips', GENRE_OPTIONS, selectedGenres, 'active-navy', 3);
+            filled.push('Genre');
+        }
+
+        if (data.platform === 'spotify' && data.trackUrl && (overwriteExisting || !spotifyEl.value.trim())) {
+            spotifyEl.value = data.trackUrl;
+            filled.push('Spotify URL');
+        } else if (data.platform === 'apple_music' && data.trackUrl && (overwriteExisting || !appleEl.value.trim())) {
+            appleEl.value = data.trackUrl;
+            filled.push('Apple Music URL');
+        }
+
+        pendingSongImport = null;
+        songImportOverwrite.classList.remove('visible');
+        clearImportError();
+
+        const platformLabel = data.platform === 'spotify' ? 'Spotify' : 'Apple Music';
+        if (data.imageUrl) {
+            songImportThumb.src = data.imageUrl;
+            songImportThumb.style.display = 'block';
+        } else {
+            songImportThumb.style.display = 'none';
+        }
+        songImportSuccessText.innerHTML = `
+            <div style="font-weight: 700;">&#10003; Imported from ${platformLabel}: ${escapeHtml(data.title)}</div>
+            <div style="font-size: 0.74rem; margin-top: 2px;">${filled.length > 0 ? `Filled: ${escapeHtml(filled.join(', '))}` : 'All matching fields already had values.'}</div>
+        `;
+        songImportSuccess.classList.add('visible');
+        updateImportButtons();
+    }
+
+    async function handleFetchSongImport() {
+        clearImportError();
+        songImportOverwrite.classList.remove('visible');
+        pendingSongImport = null;
+
+        const parsed = parseClientSongImportUrl(songImportUrlInput.value);
+        if (!parsed.ok) {
+            showImportError(parsed.error);
+            updateImportButtons();
+            return;
+        }
+
+        fetchSongImportBtn.disabled = true;
+        fetchSongImportBtn.textContent = 'Fetching...';
+
+        try {
+            const res = await fetch(SONG_IMPORT_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url: parsed.cleanUrl })
+            });
+            const data = await res.json().catch(() => null);
+            if (!res.ok || !data || !data.ok || !data.title) {
+                showImportError((data && data.error) || 'Unable to import song info right now. You can continue filling out the form manually.');
+                return;
+            }
+
+            const hasExisting =
+                Boolean(document.getElementById('artistName').value.trim()) ||
+                Boolean(document.getElementById('featuredArtist').value.trim()) ||
+                Boolean(document.getElementById('songTitle').value.trim()) ||
+                (data.platform === 'spotify'
+                    ? Boolean(document.getElementById('spotifyUrl').value.trim())
+                    : Boolean(document.getElementById('appleMusicUrl').value.trim()));
+
+            if (hasExisting) {
+                pendingSongImport = data;
+                songImportOverwriteText.innerHTML = `Found <strong>${escapeHtml(data.title)}</strong>. Some fields already contain text — how would you like to apply this import?`;
+                songImportOverwrite.classList.add('visible');
+            } else {
+                applyRadiospinSongImport(data, true);
+            }
+        } catch {
+            showImportError('Network error while looking up song. You can continue filling out the form manually.');
+        } finally {
+            fetchSongImportBtn.textContent = 'Fetch Song Info';
+            updateImportButtons();
+        }
+    }
+
+    toggleImportBtn.addEventListener('click', () => {
+        const isOpen = songImportPanel.classList.toggle('open');
+        toggleImportBtn.textContent = isOpen ? 'Close' : 'Import from Spotify or Apple Music';
+        toggleImportBtn.classList.toggle('song-import-close', isOpen);
+        toggleImportBtn.classList.toggle('song-import-trigger', !isOpen);
+        if (isOpen) {
+            songImportUrlInput.focus();
+        }
+    });
+
+    songImportUrlInput.addEventListener('input', () => {
+        if (songImportError.classList.contains('visible')) clearImportError();
+        updateImportButtons();
+    });
+
+    songImportUrlInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            if (songImportUrlInput.value.trim()) {
+                void handleFetchSongImport();
+            }
+        }
+    });
+
+    fetchSongImportBtn.addEventListener('click', () => void handleFetchSongImport());
+    clearSongImportBtn.addEventListener('click', resetSongImportUi);
+    importFillEmptyBtn.addEventListener('click', () => {
+        if (pendingSongImport) applyRadiospinSongImport(pendingSongImport, false);
+    });
+    importOverwriteAllBtn.addEventListener('click', () => {
+        if (pendingSongImport) applyRadiospinSongImport(pendingSongImport, true);
+    });
+    importCancelOverwriteBtn.addEventListener('click', () => {
+        pendingSongImport = null;
+        songImportOverwrite.classList.remove('visible');
+    });
 
     function normalizeOptionalUrl(raw) {
         const trimmed = raw.trim();
@@ -884,7 +1331,7 @@
         const durationSeconds = getTotalDurationSeconds();
         const songType = songTypeInput.value;
         const explicitContent = document.getElementById('explicitContent').checked;
-        const mp3Url = mp3UrlInput.value.trim();
+        const mp3Url = mp3UrlInput.value.trim() || null;
         const artworkUrl = artworkUrlInput.value.trim() || null;
 
         if (!artistName) {
@@ -912,9 +1359,9 @@
             return;
         }
 
-        const mp3Valid = validateCloudField(mp3UrlInput, mp3UrlError, true);
+        const mp3Valid = validateCloudField(mp3UrlInput, mp3UrlError, false);
         if (!mp3Valid) {
-            showError('Please provide a valid https:// Dropbox, Google Drive, or OneDrive link to your song MP3.');
+            showError('Song MP3 link must be a valid https:// Dropbox, Google Drive, or OneDrive URL (or leave it blank).');
             mp3UrlInput.focus();
             return;
         }
@@ -926,10 +1373,17 @@
             return;
         }
 
-        // Optional DSP links
+        // At least one DSP link required
         const normSpotify = normalizeOptionalUrl(document.getElementById('spotifyUrl').value);
         const normApple = normalizeOptionalUrl(document.getElementById('appleMusicUrl').value);
         const normYoutube = normalizeOptionalUrl(document.getElementById('youtubeMusicUrl').value);
+
+        if (!normSpotify && !normApple && !normYoutube) {
+            if (dspSection) dspSection.open = true;
+            showError('Please provide at least one streaming link (Spotify, Apple Music, or YouTube / YouTube Music).');
+            document.getElementById('spotifyUrl').focus();
+            return;
+        }
 
         const spotifyErr = validateDspUrl(normSpotify, 'open.spotify.com', 'Spotify');
         if (spotifyErr) {
@@ -1053,6 +1507,8 @@
         mp3UrlError.classList.remove('visible');
         artworkUrlInput.classList.remove('is-invalid');
         artworkUrlError.classList.remove('visible');
+        resetSongImportUi();
+        if (dspSection) dspSection.open = true;
         clearError();
         receiptBox.classList.remove('visible');
         form.style.display = 'flex';
