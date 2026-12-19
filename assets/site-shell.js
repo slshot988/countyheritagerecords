@@ -205,8 +205,12 @@
         }
 
         // 5. Render Copyright Statements (Drawer Footer + Main Footer)
-        document.querySelectorAll('.nav-drawer-footer, .footer-copyright').forEach((el) => {
+        document.querySelectorAll('.nav-drawer-footer').forEach((el) => {
             el.textContent = SITE_CONFIG.copyrightText;
+        });
+
+        document.querySelectorAll('.footer-copyright').forEach((el) => {
+            el.innerHTML = `${SITE_CONFIG.copyrightText}<br><span style="display:inline-block;margin-top:6px;font-size:0.75rem;opacity:0.75;"><a href="/terms/" style="color:inherit;text-decoration:underline;">Terms</a> &bull; <a href="/privacy/" style="color:inherit;text-decoration:underline;">Privacy</a> &bull; <a href="/report/" style="color:inherit;text-decoration:underline;">Report / DMCA</a></span>`;
         });
 
         // 6. Wire Hamburger Menu Drawer Behavior
