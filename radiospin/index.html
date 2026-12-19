@@ -569,51 +569,59 @@
                         </div>
                     </div>
 
-                    <!-- SECTION 2: CLOUD MEDIA LINKS (OPTIONAL) -->
-                    <div class="intake-card intake-card--crimson">
-                        <div class="intake-card-header">
-                            <h3>2. Cloud Audio &amp; Cover Art Links</h3>
-                            <span class="intake-card-hint">Optional &middot; Dropbox, Google Drive, or OneDrive</span>
+                    <!-- SECTION 2: CLOUD MEDIA LINKS (OPTIONAL, COLLAPSED BY DEFAULT) -->
+                    <details class="intake-details" id="cloudLinksSection">
+                        <summary>
+                            <div class="summary-title-group">
+                                <span class="summary-title">2. Cloud Audio &amp; Cover Art Links</span>
+                                <span class="optional-pill">Optional</span>
+                            </div>
+                            <span class="summary-toggle-icon">
+                                <span class="closed-text">+ Expand</span>
+                                <span class="open-text">&minus; Collapse</span>
+                            </span>
+                        </summary>
+
+                        <div class="intake-details-body">
+                            <div class="intake-stack">
+                                <div class="intake-helper-note">
+                                    <strong>Optional Cloud Files:</strong> Dropbox, Google Drive, or OneDrive. If you are sharing a direct MP3 or cover artwork (1:1 square JPG, PNG, or WebP recommended), please set the link to <strong>&ldquo;Anyone with the link can view&rdquo;</strong> (no sign-in required).
+                                </div>
+
+                                <div class="intake-field">
+                                    <label class="intake-label" for="mp3Url">
+                                        Dropbox / Google Drive / OneDrive &mdash; Link to Song MP3 (Optional)
+                                    </label>
+                                    <input
+                                        type="url"
+                                        id="mp3Url"
+                                        name="mp3Url"
+                                        placeholder="https://www.dropbox.com/... or https://drive.google.com/... or https://1drv.ms/..."
+                                        class="intake-input"
+                                    >
+                                    <p id="mp3UrlError" class="intake-field-error">
+                                        Please enter a valid https:// link from Dropbox, Google Drive, or OneDrive (or leave blank).
+                                    </p>
+                                </div>
+
+                                <div class="intake-field">
+                                    <label class="intake-label" for="artworkUrl">
+                                        Dropbox / Google Drive / OneDrive &mdash; Link to Album Art (Optional)
+                                    </label>
+                                    <input
+                                        type="url"
+                                        id="artworkUrl"
+                                        name="artworkUrl"
+                                        placeholder="https://www.dropbox.com/... or https://drive.google.com/... or https://1drv.ms/..."
+                                        class="intake-input"
+                                    >
+                                    <p id="artworkUrlError" class="intake-field-error">
+                                        Please enter a valid https:// link from Dropbox, Google Drive, or OneDrive (or leave blank).
+                                    </p>
+                                </div>
+                            </div>
                         </div>
-
-                        <div class="intake-stack">
-                            <div class="intake-helper-note">
-                                <strong>Optional Cloud Files:</strong> If you are sharing a direct MP3 or cover artwork (1:1 square JPG, PNG, or WebP recommended), please set the link to <strong>&ldquo;Anyone with the link can view&rdquo;</strong> (no sign-in required).
-                            </div>
-
-                            <div class="intake-field">
-                                <label class="intake-label" for="mp3Url">
-                                    Dropbox / Google Drive / OneDrive &mdash; Link to Song MP3 (Optional)
-                                </label>
-                                <input
-                                    type="url"
-                                    id="mp3Url"
-                                    name="mp3Url"
-                                    placeholder="https://www.dropbox.com/... or https://drive.google.com/... or https://1drv.ms/..."
-                                    class="intake-input"
-                                >
-                                <p id="mp3UrlError" class="intake-field-error">
-                                    Please enter a valid https:// link from Dropbox, Google Drive, or OneDrive (or leave blank).
-                                </p>
-                            </div>
-
-                            <div class="intake-field">
-                                <label class="intake-label" for="artworkUrl">
-                                    Dropbox / Google Drive / OneDrive &mdash; Link to Album Art (Optional)
-                                </label>
-                                <input
-                                    type="url"
-                                    id="artworkUrl"
-                                    name="artworkUrl"
-                                    placeholder="https://www.dropbox.com/... or https://drive.google.com/... or https://1drv.ms/..."
-                                    class="intake-input"
-                                >
-                                <p id="artworkUrlError" class="intake-field-error">
-                                    Please enter a valid https:// link from Dropbox, Google Drive, or OneDrive (or leave blank).
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                    </details>
 
                     <!-- SECTION 3: STREAMING LINKS (AT LEAST ONE REQUIRED) -->
                     <details class="intake-details" id="dspSection" open>
@@ -1641,8 +1649,10 @@
             return;
         }
 
+        const cloudLinksSection = document.getElementById('cloudLinksSection');
         const mp3Valid = validateCloudField(mp3UrlInput, mp3UrlError, false);
         if (!mp3Valid) {
+            if (cloudLinksSection) cloudLinksSection.open = true;
             showError('Song MP3 link must be a valid https:// Dropbox, Google Drive, or OneDrive URL (or leave it blank).');
             mp3UrlInput.focus();
             return;
@@ -1650,6 +1660,7 @@
 
         const artValid = validateCloudField(artworkUrlInput, artworkUrlError, false);
         if (!artValid) {
+            if (cloudLinksSection) cloudLinksSection.open = true;
             showError('Album Art link must be a valid https:// Dropbox, Google Drive, or OneDrive URL (or leave it blank).');
             artworkUrlInput.focus();
             return;
@@ -1863,6 +1874,8 @@
         artworkUrlInput.classList.remove('is-invalid');
         artworkUrlError.classList.remove('visible');
         resetSongImportUi();
+        const cloudLinksSectionEl = document.getElementById('cloudLinksSection');
+        if (cloudLinksSectionEl) cloudLinksSectionEl.open = false;
         if (dspSection) dspSection.open = true;
         clearError();
         receiptBox.classList.remove('visible');
