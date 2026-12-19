@@ -311,6 +311,9 @@
             justify-content: flex-end;
             gap: 0.5rem;
         }
+        .req {
+            color: #991b26 !important;
+        }
     </style>
 
 </head>
@@ -846,36 +849,43 @@
                     <!-- SECTION 6: REQUIRED OUR COUNTY COUNTRY RADIO AIRPLAY SUBMISSION -->
                     <div class="intake-card intake-card--radio">
                         <div class="intake-card-header">
-                            <h3>6. Our County Country Radio Airplay Submission <span style="color: #991b26;">*</span></h3>
-                            <span class="intake-card-hint">All 3 Required</span>
+                            <h3>6. Our County Country Radio Airplay Submission <span class="req" style="color: #991b26;">* (required)</span></h3>
+                            <span class="intake-card-hint">All 4 Required &middot; 1 Optional</span>
                         </div>
 
                         <div class="checkbox-list">
                             <label class="checkbox-item" for="copyrightAttested">
                                 <input type="checkbox" id="copyrightAttested" required>
                                 <span>
-                                    <strong>Copyright Ownership Attestation *:</strong> I confirm that I own or control 100% of the master recording and underlying composition rights (or hold full commercial distribution rights) for this track.
+                                    <strong>Copyright Ownership Attestation <span style="color: #991b26;">*</span>:</strong> I confirm that I own or control 100% of the master recording and underlying composition rights (or hold full commercial distribution rights) for this track.
                                 </span>
                             </label>
 
                             <label class="checkbox-item" for="broadcastReleaseAttested">
                                 <input type="checkbox" id="broadcastReleaseAttested" required>
                                 <span>
-                                    <strong>Non-Exclusive Broadcast Release *:</strong> I grant County Heritage Records a non-exclusive, royalty-free promotional license to air and archive this track on the Our County Country show and promotional clips.
+                                    <strong>Non-Exclusive Broadcast Release <span style="color: #991b26;">*</span>:</strong> I grant County Heritage Records a non-exclusive, royalty-free promotional license to air and archive this track on the Our County Country show and promotional clips.
                                 </span>
                             </label>
 
                             <label class="checkbox-item" for="noAirplayGuaranteeAttested">
                                 <input type="checkbox" id="noAirplayGuaranteeAttested" required>
                                 <span>
-                                    <strong>No Airplay Guarantee *:</strong> I understand that submitting a track enters it into editorial curation and does not guarantee broadcast airplay or inclusion on any episode of Our County Country.
+                                    <strong>No Airplay Guarantee <span style="color: #991b26;">*</span>:</strong> I understand that submitting a track enters it into editorial curation and does not guarantee broadcast airplay or inclusion on any episode of Our County Country.
+                                </span>
+                            </label>
+
+                            <label class="checkbox-item" for="marketingOptIn">
+                                <input type="checkbox" id="marketingOptIn">
+                                <span>
+                                    <strong>Email Updates (Optional):</strong> I'd like to receive occasional emails from County Heritage Records about show updates, artist opportunities, and releases. I can unsubscribe at any time.
                                 </span>
                             </label>
 
                             <label class="checkbox-item" for="termsPrivacyAttested">
                                 <input type="checkbox" id="termsPrivacyAttested" required>
                                 <span>
-                                    <strong>Age &amp; Terms Agreement *:</strong> I confirm that I am at least 18 years old and agree to the County Heritage Records <a href="https://www.countyheritagerecords.com/terms/" target="_blank" rel="noopener noreferrer" style="color: #1f4378; text-decoration: underline; font-weight: 600;">Terms of Service</a> and <a href="https://www.countyheritagerecords.com/privacy/" target="_blank" rel="noopener noreferrer" style="color: #1f4378; text-decoration: underline; font-weight: 600;">Privacy Policy</a>.
+                                    <strong>Age &amp; Terms Agreement <span style="color: #991b26;">*</span>:</strong> I confirm that I am at least 18 years old and agree to the County Heritage Records <a href="https://www.countyheritagerecords.com/terms/" target="_blank" rel="noopener noreferrer" style="color: #1f4378; text-decoration: underline; font-weight: 600;">Terms of Service</a> and <a href="https://www.countyheritagerecords.com/privacy/" target="_blank" rel="noopener noreferrer" style="color: #1f4378; text-decoration: underline; font-weight: 600;">Privacy Policy</a>.
                                 </span>
                             </label>
                         </div>
@@ -1765,6 +1775,7 @@
             showError('Please confirm that you are at least 18 years old and agree to the Terms of Service and Privacy Policy.');
             return;
         }
+        const marketingOptIn = Boolean(document.getElementById('marketingOptIn')?.checked);
 
         const vocalType = document.getElementById('vocalType').value || null;
         const tempo = document.getElementById('tempo').value || null;
@@ -1804,7 +1815,8 @@
                 p_enforcement_policy_attested: enforcementPolicyAttested,
                 p_copyright_attested: copyrightAttested,
                 p_broadcast_release_attested: broadcastReleaseAttested,
-                p_no_airplay_guarantee_attested: noAirplayGuaranteeAttested
+                p_no_airplay_guarantee_attested: noAirplayGuaranteeAttested,
+                p_marketing_opt_in: marketingOptIn
             });
 
             if (error) {
@@ -1833,6 +1845,7 @@
                     name: artistName,
                 });
                 if (refId) regParams.set('ref', refId);
+                if (marketingOptIn) regParams.set('optin', '1');
                 registerLink.href = `https://app.countyheritagerecords.com/login?${regParams.toString()}`;
             }
             if (signInLink) {
