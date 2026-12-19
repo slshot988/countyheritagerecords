@@ -369,6 +369,25 @@
                         Your track has been logged in our editorial curation queue for review.
                     </p>
                     <div id="receiptSummary" class="receipt-summary"></div>
+                    <div id="receiptConvertCard" style="margin: 1.5rem 0; padding: 1.25rem; background: #faf8f5; border: 2px solid #1f4378; text-align: left;">
+                        <div style="font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #991b26; margin-bottom: 0.35rem;">
+                            Optional Free Creator Account
+                        </div>
+                        <h4 style="margin: 0 0 0.5rem; font-size: 1.1rem; color: #141414;">
+                            Want to track this song &amp; build your free artist page?
+                        </h4>
+                        <p style="margin: 0 0 1rem; font-size: 0.9rem; color: #444; line-height: 1.5;">
+                            Your song is already submitted to our radio queue even if you stop here. Create a free Creator Services account with your details pre-filled to automatically claim this submission, manage your catalog, and check submission status.
+                        </p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+                            <a id="receiptRegisterLink" href="https://app.countyheritagerecords.com/login?mode=register" class="chr-btn chr-btn-crimson" style="text-decoration: none;">
+                                Create Free Account (Pre-Filled)
+                            </a>
+                            <a id="receiptSignInLink" href="https://app.countyheritagerecords.com/login?mode=signin" style="font-size: 0.85rem; color: #1f4378; font-weight: 600; text-decoration: underline;">
+                                Already have a Creator account? Sign in to attach this song
+                            </a>
+                        </div>
+                    </div>
                     <div class="cta-button-row">
                         <button type="button" id="submitAnotherBtn" class="chr-btn">
                             Submit Another Track
@@ -842,6 +861,13 @@
                                 <input type="checkbox" id="noAirplayGuaranteeAttested" required>
                                 <span>
                                     <strong>No Airplay Guarantee *:</strong> I understand that submitting a track enters it into editorial curation and does not guarantee broadcast airplay or inclusion on any episode of Our County Country.
+                                </span>
+                            </label>
+
+                            <label class="checkbox-item" for="termsPrivacyAttested">
+                                <input type="checkbox" id="termsPrivacyAttested" required>
+                                <span>
+                                    <strong>Age &amp; Terms Agreement *:</strong> I confirm that I am at least 18 years old and agree to the County Heritage Records <a href="https://www.countyheritagerecords.com/terms/" target="_blank" rel="noopener noreferrer" style="color: #1f4378; text-decoration: underline; font-weight: 600;">Terms of Service</a> and <a href="https://www.countyheritagerecords.com/privacy/" target="_blank" rel="noopener noreferrer" style="color: #1f4378; text-decoration: underline; font-weight: 600;">Privacy Policy</a>.
                                 </span>
                             </label>
                         </div>
@@ -1723,6 +1749,12 @@
             return;
         }
 
+        const termsPrivacyAttested = document.getElementById('termsPrivacyAttested').checked;
+        if (!termsPrivacyAttested) {
+            showError('Please confirm that you are at least 18 years old and agree to the Terms of Service and Privacy Policy.');
+            return;
+        }
+
         const vocalType = document.getElementById('vocalType').value || null;
         const tempo = document.getElementById('tempo').value || null;
         const rawPitchNote = pitchNoteInput.value.trim();
@@ -1779,6 +1811,27 @@
                 <div><strong>Contact E-Mail:</strong> ${escapeHtml(contactEmail)}</div>
                 <div><strong>Reference ID:</strong> <code>${escapeHtml(data || 'Confirmed')}</code></div>
             `;
+
+            const registerLink = document.getElementById('receiptRegisterLink');
+            const signInLink = document.getElementById('receiptSignInLink');
+            const refId = typeof data === 'string' && data.trim() ? data.trim() : '';
+            if (registerLink) {
+                const regParams = new URLSearchParams({
+                    mode: 'register',
+                    email: contactEmail,
+                    name: artistName,
+                });
+                if (refId) regParams.set('ref', refId);
+                registerLink.href = `https://app.countyheritagerecords.com/login?${regParams.toString()}`;
+            }
+            if (signInLink) {
+                const signParams = new URLSearchParams({
+                    mode: 'signin',
+                    email: contactEmail,
+                });
+                if (refId) signParams.set('ref', refId);
+                signInLink.href = `https://app.countyheritagerecords.com/login?${signParams.toString()}`;
+            }
 
             form.style.display = 'none';
             receiptBox.classList.add('visible');
