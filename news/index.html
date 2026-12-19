@@ -432,6 +432,9 @@
             const pinnedBadge = post.pinned
                 ? `<span class="news-card-pinned">Featured</span>`
                 : '';
+            const newsletterBadge = post.postType === 'newsletter'
+                ? `<span class="news-card-pinned" style="background:#991b26;color:#ffffff;">HERITAGE Issue</span>`
+                : '';
 
             return `
                 <a href="${url}" class="news-article-card">
@@ -439,6 +442,7 @@
                     <div class="news-card-content">
                         <div class="news-card-meta-row">
                             <div class="news-card-badges">
+                                ${newsletterBadge}
                                 ${pinnedBadge}
                                 <span class="news-card-topic">${topic}</span>
                             </div>
