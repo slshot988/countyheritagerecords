@@ -1,20 +1,26 @@
 [
   {
-    "title": "Fight (Like We Mean It)",
-    "artist": "Our County Line",
-    "url": "https://app.countyheritagerecords.com/our-county-line/songs/fight-like-we-mean-it",
-    "image": "https://jkvbmwazxlqhehvvcqfa.supabase.co/storage/v1/object/public/media-assets/a47ad6b2-c450-4d05-b7a6-546e530f9462/songs/84dbdb92-788f-4f1e-bfb2-a17c5ed67505/172be463-3762-4e4b-b2ca-50a31e650817/1797300993570-fightcoverjpg-cropped.jpg"
+    "title": "Raised on Country Music",
+    "artist": "Davis Hill Audio",
+    "url": "https://www.countyheritagerecords.com/davis-hill-audio/songs/raised-on-country-music",
+    "image": "https://jkvbmwazxlqhehvvcqfa.supabase.co/storage/v1/object/public/media-assets/958fb922-e4cc-4134-bd7d-678315d8166f/songs/018f2d0d-1f87-43ca-962a-08a9443b058f/935b021d-74b4-44db-a2e4-9121dba4dc53/1797891849902-gemini-generated-image-5e1eae7280ec21f7-cropped.jpg"
   },
   {
     "title": "Will You Call Me When You're Cold",
     "artist": "Our County Line",
-    "url": "https://app.countyheritagerecords.com/our-county-line/songs/will-you-call",
+    "url": "https://www.countyheritagerecords.com/our-county-line/songs/will-you-call",
     "image": "https://jkvbmwazxlqhehvvcqfa.supabase.co/storage/v1/object/public/media-assets/a47ad6b2-c450-4d05-b7a6-546e530f9462/songs/84dbdb92-788f-4f1e-bfb2-a17c5ed67505/598393d2-2e8b-4a76-b925-821725a08a5a/1797271235796-willyoucall-personacover-cropped.jpg"
   },
   {
     "title": "I Heart Snow Angels",
     "artist": "Amity Lancaster",
-    "url": "https://app.countyheritagerecords.com/amity-lancaster/songs/i-heart-snow-angels",
+    "url": "https://www.countyheritagerecords.com/amity-lancaster/songs/i-heart-snow-angels",
     "image": "https://jkvbmwazxlqhehvvcqfa.supabase.co/storage/v1/object/public/media-assets/59e9f9f2-a87f-4126-9e84-992c939c2b3c/songs/730e1229-19cb-4596-81b7-93c6b6c4073b/e6c906aa-46e2-4127-85fb-0ac833fb2c68/1796696304742-i-heart-snow-angels-cover-art-cropped.jpg"
+  },
+  {
+    "title": "Fight (Like We Mean It)",
+    "artist": "Our County Line",
+    "url": "https://www.countyheritagerecords.com/our-county-line/songs/fight-like-we-mean-it",
+    "image": "https://jkvbmwazxlqhehvvcqfa.supabase.co/storage/v1/object/public/media-assets/a47ad6b2-c450-4d05-b7a6-546e530f9462/songs/84dbdb92-788f-4f1e-bfb2-a17c5ed67505/172be463-3762-4e4b-b2ca-50a31e650817/1797300993570-fightcoverjpg-cropped.jpg"
   }
 ]
