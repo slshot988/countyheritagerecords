@@ -175,7 +175,7 @@
         </div>
     </section>
 
-    <!-- MODULAR SECTION 1: FEATURED MUSIC (White Background - Auto-Populated up to 3 Releases) -->
+    <!-- MODULAR SECTION 1: FEATURED MUSIC (White Background - 3-Wide Desktop / 1-Wide Mobile Carousel, up to 9 Releases) -->
     <section class="module-section module-white" id="music">
         <div class="module-inner">
             <div class="module-header">
@@ -183,10 +183,19 @@
                 <div class="module-divider"></div>
             </div>
 
-            <div class="modular-grid single-item" id="musicGrid">
-                <div class="news-coming-soon">
-                    <p>Loading Featured Music...</p>
+            <div class="chr-shelf-carousel" data-carousel-id="music" data-per-view-desktop="3">
+                <button class="chr-shelf-arrow chr-shelf-prev is-hidden" type="button" aria-label="Previous featured songs">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="chr-shelf-track" id="musicGrid">
+                    <div class="news-coming-soon">
+                        <p>Loading Featured Music...</p>
+                    </div>
                 </div>
+                <button class="chr-shelf-arrow chr-shelf-next is-hidden" type="button" aria-label="Next featured songs">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="chr-shelf-dots is-hidden" aria-label="Featured music pages"></div>
             </div>
 
             <div class="spinner-cta-wrap">
@@ -197,7 +206,7 @@
         </div>
     </section>
 
-    <!-- MODULAR SECTION 2: LABEL ARTISTS (Light Grey Background, 2-Wide Desktop / 1-Wide Mobile, 16:9 Tiles) -->
+    <!-- MODULAR SECTION 2: LABEL ARTISTS (Light Grey Background, 2-Wide Desktop / 1-Wide Mobile Carousel) -->
     <section class="module-section module-grey" id="artists">
         <div class="module-inner">
             <div class="module-header">
@@ -205,47 +214,56 @@
                 <div class="module-divider"></div>
             </div>
 
-            <div class="home-news-grid">
-                <!-- Our County Line -->
-                <a href="/our-county-line/epk/" class="news-article-card">
-                    <img src="/ourcountyline/images/artist_ourcountyline.jpg" alt="Our County Line" class="news-card-banner artist-card-banner">
-                    <div class="news-card-content">
-                        <h3 class="news-card-title">Our County Line</h3>
-                        <span class="news-card-read">Explore Links &rarr;</span>
-                    </div>
-                </a>
+            <div class="chr-shelf-carousel" data-carousel-id="label-artists" data-per-view-desktop="2">
+                <button class="chr-shelf-arrow chr-shelf-prev is-hidden" type="button" aria-label="Previous label artists">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="chr-shelf-track" id="labelArtistsGrid">
+                    <!-- Our County Line -->
+                    <a href="/our-county-line/epk/" class="news-article-card">
+                        <img src="/ourcountyline/images/artist_ourcountyline.jpg" alt="Our County Line" class="news-card-banner artist-card-banner">
+                        <div class="news-card-content">
+                            <h3 class="news-card-title">Our County Line</h3>
+                            <span class="news-card-read">Explore Links &rarr;</span>
+                        </div>
+                    </a>
 
-                <!-- Shaw Creek -->
-                <a href="#artists" class="news-article-card">
-                    <img src="/shawcreek/images/artist_shawcreek.jpg" alt="Shaw Creek" class="news-card-banner artist-card-banner">
-                    <div class="news-card-content">
-                        <h3 class="news-card-title">Shaw Creek</h3>
-                        <span class="news-card-read news-card-read-muted">Coming Soon</span>
-                    </div>
-                </a>
+                    <!-- Shaw Creek -->
+                    <a href="#artists" class="news-article-card">
+                        <img src="/shawcreek/images/artist_shawcreek.jpg" alt="Shaw Creek" class="news-card-banner artist-card-banner">
+                        <div class="news-card-content">
+                            <h3 class="news-card-title">Shaw Creek</h3>
+                            <span class="news-card-read news-card-read-muted">Coming Soon</span>
+                        </div>
+                    </a>
 
-                <!-- Dale T. Cunningham -->
-                <a href="#artists" class="news-article-card">
-                    <img src="/daletcunningham/images/artist_daletcunningham.jpg" alt="Dale T. Cunningham" class="news-card-banner artist-card-banner">
-                    <div class="news-card-content">
-                        <h3 class="news-card-title">Dale T. Cunningham</h3>
-                        <span class="news-card-read news-card-read-muted">Coming Soon</span>
-                    </div>
-                </a>
+                    <!-- Dale T. Cunningham -->
+                    <a href="#artists" class="news-article-card">
+                        <img src="/daletcunningham/images/artist_daletcunningham.jpg" alt="Dale T. Cunningham" class="news-card-banner artist-card-banner">
+                        <div class="news-card-content">
+                            <h3 class="news-card-title">Dale T. Cunningham</h3>
+                            <span class="news-card-read news-card-read-muted">Coming Soon</span>
+                        </div>
+                    </a>
 
-                <!-- Amity Lancaster -->
-                <a href="#artists" class="news-article-card">
-                    <img src="/amitylancaster/images/artist_amitylancaster.jpg" alt="Amity Lancaster" class="news-card-banner artist-card-banner">
-                    <div class="news-card-content">
-                        <h3 class="news-card-title">Amity Lancaster</h3>
-                        <span class="news-card-read news-card-read-muted">Coming Soon</span>
-                    </div>
-                </a>
+                    <!-- Amity Lancaster -->
+                    <a href="#artists" class="news-article-card">
+                        <img src="/amitylancaster/images/artist_amitylancaster.jpg" alt="Amity Lancaster" class="news-card-banner artist-card-banner">
+                        <div class="news-card-content">
+                            <h3 class="news-card-title">Amity Lancaster</h3>
+                            <span class="news-card-read news-card-read-muted">Coming Soon</span>
+                        </div>
+                    </a>
+                </div>
+                <button class="chr-shelf-arrow chr-shelf-next is-hidden" type="button" aria-label="Next label artists">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="chr-shelf-dots is-hidden" aria-label="Label artists pages"></div>
             </div>
         </div>
     </section>
 
-    <!-- MODULAR SECTION 3: FEATURED ARTISTS (White Background - 2-Wide Desktop / 1-Wide Mobile, 16:9 Tiles) -->
+    <!-- MODULAR SECTION 3: FEATURED ARTISTS (White Background - 2-Wide Desktop / 1-Wide Mobile Carousel, up to 6 Artists) -->
     <section class="module-section module-white" id="featured-artists">
         <div class="module-inner">
             <div class="module-header">
@@ -253,10 +271,19 @@
                 <div class="module-divider"></div>
             </div>
 
-            <div class="home-news-grid single-item" id="featuredArtistsGrid">
-                <div class="news-coming-soon">
-                    <p>Coming Soon</p>
+            <div class="chr-shelf-carousel" data-carousel-id="featured-artists" data-per-view-desktop="2">
+                <button class="chr-shelf-arrow chr-shelf-prev is-hidden" type="button" aria-label="Previous featured artists">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="chr-shelf-track" id="featuredArtistsGrid">
+                    <div class="news-coming-soon">
+                        <p>Coming Soon</p>
+                    </div>
                 </div>
+                <button class="chr-shelf-arrow chr-shelf-next is-hidden" type="button" aria-label="Next featured artists">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="chr-shelf-dots is-hidden" aria-label="Featured artists pages"></div>
             </div>
 
             <div class="spinner-cta-wrap">
@@ -267,7 +294,7 @@
         </div>
     </section>
 
-    <!-- MODULAR SECTION 4: NEWS (Light Grey Background - Auto-Populated up to 6 Posts) -->
+    <!-- MODULAR SECTION 4: NEWS (Light Grey Background - 2-Wide Desktop / 1-Wide Mobile Carousel, up to 6 Posts) -->
     <section class="module-section module-grey" id="news">
         <div class="module-inner">
             <div class="module-header">
@@ -275,10 +302,19 @@
                 <div class="module-divider"></div>
             </div>
 
-            <div class="home-news-grid" id="newsGrid">
-                <div class="news-coming-soon">
-                    <p>Coming Soon</p>
+            <div class="chr-shelf-carousel" data-carousel-id="news" data-per-view-desktop="2">
+                <button class="chr-shelf-arrow chr-shelf-prev is-hidden" type="button" aria-label="Previous news articles">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="chr-shelf-track" id="newsGrid">
+                    <div class="news-coming-soon">
+                        <p>Coming Soon</p>
+                    </div>
                 </div>
+                <button class="chr-shelf-arrow chr-shelf-next is-hidden" type="button" aria-label="Next news articles">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="chr-shelf-dots is-hidden" aria-label="News pages"></div>
             </div>
         </div>
     </section>
@@ -394,34 +430,136 @@
         return String(str || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    // --- Reusable Responsive Shelf Carousel Controller ---
+    function refreshShelfCarousel(carouselEl) {
+        if (!carouselEl) return;
+        const track = carouselEl.querySelector('.chr-shelf-track');
+        const prevBtn = carouselEl.querySelector('.chr-shelf-prev');
+        const nextBtn = carouselEl.querySelector('.chr-shelf-next');
+        const dotsEl = carouselEl.querySelector('.chr-shelf-dots');
+        if (!track || !prevBtn || !nextBtn || !dotsEl) return;
+
+        const cards = Array.from(track.children).filter(
+            el => !el.classList.contains('news-coming-soon')
+        );
+        const perViewDesktop = Number(carouselEl.getAttribute('data-per-view-desktop') || 2);
+        const perView = window.innerWidth <= 768 ? 1 : perViewDesktop;
+        const totalPages = Math.max(1, Math.ceil(cards.length / perView));
+
+        track.classList.toggle('is-centered', cards.length > 0 && cards.length < perView);
+        const showControls = cards.length > perView;
+        prevBtn.classList.toggle('is-hidden', !showControls);
+        nextBtn.classList.toggle('is-hidden', !showControls);
+        dotsEl.classList.toggle('is-hidden', !showControls);
+
+        if (!showControls) {
+            dotsEl.innerHTML = '';
+            return;
+        }
+
+        dotsEl.innerHTML = Array.from({ length: totalPages }, (_, idx) =>
+            `<button type="button" class="chr-shelf-dot${idx === 0 ? ' active' : ''}" data-page="${idx}" aria-label="Go to page ${idx + 1}"></button>`
+        ).join('');
+
+        function getCurrentPage() {
+            const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+            const ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
+            return Math.round(ratio * (totalPages - 1));
+        }
+
+        function scrollToPage(pageIdx) {
+            const wrapped = ((pageIdx % totalPages) + totalPages) % totalPages;
+            const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+            const targetLeft = totalPages <= 1 ? 0 : (wrapped / (totalPages - 1)) * maxScroll;
+            track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        }
+
+        function updateDots() {
+            const activePage = getCurrentPage();
+            dotsEl.querySelectorAll('.chr-shelf-dot').forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === activePage);
+            });
+        }
+
+        if (!carouselEl.dataset.bound) {
+            carouselEl.dataset.bound = '1';
+            prevBtn.addEventListener('click', () => {
+                const pagesNow = dotsEl.querySelectorAll('.chr-shelf-dot').length || 1;
+                const cur = Math.round(
+                    (track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth)) * (pagesNow - 1)
+                );
+                const target = ((cur - 1) + pagesNow) % pagesNow;
+                track.scrollTo({
+                    left: pagesNow <= 1 ? 0 : (target / (pagesNow - 1)) * Math.max(0, track.scrollWidth - track.clientWidth),
+                    behavior: 'smooth',
+                });
+            });
+            nextBtn.addEventListener('click', () => {
+                const pagesNow = dotsEl.querySelectorAll('.chr-shelf-dot').length || 1;
+                const cur = Math.round(
+                    (track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth)) * (pagesNow - 1)
+                );
+                const target = (cur + 1) % pagesNow;
+                track.scrollTo({
+                    left: pagesNow <= 1 ? 0 : (target / (pagesNow - 1)) * Math.max(0, track.scrollWidth - track.clientWidth),
+                    behavior: 'smooth',
+                });
+            });
+            dotsEl.addEventListener('click', (e) => {
+                const btn = e.target.closest('.chr-shelf-dot');
+                if (!btn) return;
+                const pagesNow = dotsEl.querySelectorAll('.chr-shelf-dot').length || 1;
+                const target = Number(btn.getAttribute('data-page') || 0);
+                track.scrollTo({
+                    left: pagesNow <= 1 ? 0 : (target / (pagesNow - 1)) * Math.max(0, track.scrollWidth - track.clientWidth),
+                    behavior: 'smooth',
+                });
+            });
+            track.addEventListener('scroll', () => {
+                window.requestAnimationFrame(updateDots);
+            }, { passive: true });
+        }
+
+        updateDots();
+    }
+
+    function refreshAllShelfCarousels() {
+        document.querySelectorAll('.chr-shelf-carousel').forEach(refreshShelfCarousel);
+    }
+
+    window.addEventListener('resize', () => {
+        clearTimeout(window.__chrShelfResizeTimer);
+        window.__chrShelfResizeTimer = setTimeout(refreshAllShelfCarousels, 150);
+    });
+    refreshAllShelfCarousels();
+
     function renderFeaturedMusic(tracks) {
         const musicGrid = document.getElementById('musicGrid');
         if (!musicGrid || !Array.isArray(tracks) || tracks.length === 0) return;
 
-        const recentTracks = tracks.slice(0, 3);
-        musicGrid.classList.toggle('single-item', recentTracks.length === 1);
+        const recentTracks = tracks.slice(0, 9);
         musicGrid.innerHTML = recentTracks.map(track => `
             <a href="${track.url || '/#music'}" class="square-card">
                 <div class="square-art-wrap">
-                    <img src="${track.image || '/images/chrlogo.png'}" alt="${escapeHtml(track.title)} - ${escapeHtml(track.artist)}">
+                    <img src="${track.image || '/images/chrlogo.png'}" alt="${escapeHtml(track.title)} - ${escapeHtml(track.artist)}" loading="lazy">
                 </div>
                 <h3 class="card-title">${escapeHtml(track.title)}</h3>
                 <p class="card-subtitle">${escapeHtml(track.artist)}</p>
             </a>
         `).join('');
+        refreshShelfCarousel(musicGrid.closest('.chr-shelf-carousel'));
     }
 
     function renderFeaturedArtists(artists) {
         const grid = document.getElementById('featuredArtistsGrid');
         if (!grid) return;
         if (!Array.isArray(artists) || artists.length === 0) {
-            grid.classList.add('single-item');
             grid.innerHTML = '<div class="news-coming-soon"><p>Coming Soon</p></div>';
+            refreshShelfCarousel(grid.closest('.chr-shelf-carousel'));
             return;
         }
 
-        const recentArtists = artists.slice(0, 4);
-        grid.classList.toggle('single-item', recentArtists.length === 1);
+        const recentArtists = artists.slice(0, 6);
         grid.innerHTML = recentArtists.map(artist => `
             <a href="${artist.url || '/#featured-artists'}" class="news-article-card">
                 <img src="${artist.image || '/images/chrlogo.png'}" alt="${escapeHtml(artist.name)}" class="news-card-banner artist-card-banner" loading="lazy">
@@ -431,6 +569,7 @@
                 </div>
             </a>
         `).join('');
+        refreshShelfCarousel(grid.closest('.chr-shelf-carousel'));
     }
 
     async function loadFeaturedShowcase() {
@@ -477,9 +616,6 @@
 
             const recentPosts = posts.slice(0, 6);
 
-            // Center single card nicely if only 1 post exists so far
-            newsGrid.classList.toggle('single-item', recentPosts.length === 1);
-
             newsGrid.innerHTML = recentPosts.map(post => {
                 const safeTitle = escapeHtml(post.title);
                 const safeDate = escapeHtml(post.date);
@@ -509,6 +645,7 @@
                     </a>
                 `;
             }).join('');
+            refreshShelfCarousel(newsGrid.closest('.chr-shelf-carousel'));
         } catch (err) {
             // Keeps "Coming Soon" fallback if news.json is unavailable
             console.error('News feed error:', err);
