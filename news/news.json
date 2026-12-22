@@ -1,5 +1,78 @@
 [
   {
+    "slug": "your-next-100-listeners-are-waiting",
+    "title": "Your Next 100 Listeners Are Waiting on a Spin Cycle",
+    "topic": "Music Marketing",
+    "postType": "editorial",
+    "pinned": false,
+    "author": "Shaun Shotwell",
+    "date": "December 22, 2026",
+    "isoDate": "2026-12-22",
+    "modifiedIsoDate": "2026-12-22",
+    "excerpt": "Tired of fighting algorithms? Learn how indie artists can use low-cost QR code flyers on local bulletin boards to reach 100 real listeners with zero ad spend.",
+    "keywords": [
+      "County Heritage Records",
+      "Independent Country Music",
+      "Music Marketing",
+      "Offline Music Promotion",
+      "QR Code Flyers",
+      "Spotify Growth",
+      "Local Bulletin Boards",
+      "Our County Line"
+    ],
+    "mentionedArtists": [
+      {
+        "slug": "our-county-line",
+        "name": "Our County Line"
+      }
+    ],
+    "url": "/news/your-next-100-listeners-are-waiting/",
+    "image": "/news/images/your-next-100-listeners-are-waiting-banner-20861.jpg",
+    "bannerImage": "/news/images/your-next-100-listeners-are-waiting-banner-20861.jpg",
+    "bannerAlt": "Woman hanging QR code enhanced bulletin on a laundromat board.",
+    "bodyMarkdown": "Every independent artist has heard the same advice a hundred times: post three Reels a day, chase the trending audio, tweak the hashtags, and hope the algorithm blesses your release before you burn out.\n\nThe algorithm matters, sure. But while everyone else is fighting over a half-second thumb scroll on Instagram and TikTok, there is a completely untapped channel sitting right down the road in your own hometown.\n\n{color:gold}**Your next 100 listeners might be sitting in a plastic chair waiting on the spin cycle.**{/color}\n\n\n[IMAGE:IMG-2]\n\n\n## Why Small-Town Bulletin Boards Beat Street Poles\n\nFor most indie artists, offline marketing sounds like spending money on billboards or stapling flyers to telephone poles. Skip the poles. In Ohio and most other states, posting on utility poles or public right-of-ways can get your flyer pulled down or land you in trouble.\n\nWhat works better (and stays free and legal) are **high-dwell indoor community bulletin boards**. Think about places where people are forced to sit, wait, and kill 30 to 60 minutes with their phone already in their hand:\n\n- **Laundromats:** Boredom is your best friend when someone has 45 minutes left on the dryer.\n- **Auto repair shops and tire waiting rooms:** Heavy dwell time and a natural crowd for country and roots music.\n- **Barbershops and hair salons:** People stare at the exact same wall while waiting for a chair.\n- **Independent coffee shops, diners, and hardware stores:** Local owners are usually happy to support a hometown songwriter when you ask politely.\n- **Libraries and community centers:** Ask the front desk first so staff approves it and leaves it up.\n\n[IMAGE:IMG-1]\n\n## What Actually Makes Someone Scan a Music Flyer\n\nNobody stops folding laundry to scan a generic flyer that says *\"Check out my new single!\"* You have to earn the scan in two seconds flat.\n\n1. **Match the hook to the room.** On the poster I pinned in Morrow County, the headline reads *\"Need a different kind of spin cycle?\"* right above a warm vinyl turntable image. It speaks directly to where they are standing.\n2. **Make the QR code big enough to scan from a bench.** High contrast (black code on a bright cream or white background) matters. If someone has to stand up and walk across the room just to get their camera to focus, you already lost them.\n3. **Remove every click of friction.** Do not send a stranger to a messy website or an email signup wall. Send them straight to a fast-loading, mobile-first **smart link** with three unmistakable buttons: **Spotify**, **Apple Music**, and **YouTube Music**. Laundromats are notorious for spotty cell reception inside cinderblock walls, so speed matters.\n\n[IMAGE:IMG-3]\n\n> You lose 100% of listeners who have never heard your song or seen your posts.\n\n## Track Which Spots Actually Bring Listeners\n\nOffline marketing used to feel like a guessing game. You printed flyers, taped them to a wall, and hoped somebody scanned them.\n\nYou do not have to guess anymore. Over at [County Heritage Records](https://www.countyheritagerecords.com/chr-music/), we built simple tools that let you track your QR codes by location. Instead of dumping every scan into one big pile, you can label each flyer (Laundromat, Barbershop, Auto Shop) and see which rooms in your town are actually sending people to your music.\n\nLeave your flyers up for **30 days** so you capture the full cycle of neighborhood regulars. If you test ten local boards instead of just one, you quickly find out where your real listeners hang out without spending a dime on ads.\n\n> Sometimes the fastest way to break through the online noise is to put a real piece of cardstock on a real wall and let the music do the talking.\n\n\n\n[IMAGE:IMG-4]\n\n\n\n---\n\n### Ready to Build Your Own Scan-Friendly Link?\n\nIf you want to launch a fast, clean smart link for your next release without wrestling with spreadsheets or slow landing pages, check out the active releases and artist pages on [County Heritage Records](https://www.countyheritagerecords.com/chr-music/). You can also hear indie and AI-assisted country artists featured every week on [Our County Country Radio](https://www.youtube.com/@OurCountyCountryRadio).\n\nHave you ever tried promoting your music offline in your hometown? Leave a comment or share your results with us on socials.",
+    "inlinePhotos": [
+      {
+        "id": "IMG-1",
+        "ratioKey": "landscape_4x3",
+        "ratioClass": "ratio-4x3",
+        "ratioLabel": "4:3",
+        "caption": "Woman listens to music while waiting at the laundromat",
+        "publicPath": "/news/images/your-next-100-listeners-are-waiting-inline-1-20861.jpg",
+        "ext": "jpg"
+      },
+      {
+        "id": "IMG-2",
+        "ratioKey": "landscape_4x3",
+        "ratioClass": "ratio-4x3",
+        "ratioLabel": "4:3",
+        "caption": "Posted bulletin for Our County Line - Where'd Them Brown Eyes Go",
+        "linkUrl": "https://www.countyheritagerecords.com/our-county-line/songs/whered-them-brown-eyes-go",
+        "publicPath": "/news/images/your-next-100-listeners-are-waiting-inline-2-20861.jpg",
+        "ext": "jpg"
+      },
+      {
+        "id": "IMG-3",
+        "ratioKey": "landscape_4x3",
+        "ratioClass": "ratio-4x3",
+        "ratioLabel": "4:3",
+        "caption": "Man working out at the gym near a bulletin board",
+        "publicPath": "/news/images/your-next-100-listeners-are-waiting-inline-3-20861.jpg",
+        "ext": "jpg"
+      },
+      {
+        "id": "IMG-4",
+        "ratioKey": "portrait_3x4",
+        "ratioClass": "ratio-3x4",
+        "ratioLabel": "3:4",
+        "caption": "Design your own with County Heritage Records - Creator Services",
+        "linkUrl": "https://www.countyheritagerecords.com/services/",
+        "publicPath": "/news/images/your-next-100-listeners-are-waiting-inline-4-20861.jpg",
+        "ext": "jpg"
+      }
+    ]
+  },
+  {
     "slug": "occ-radio-monday-december-21",
     "title": "Our County Country Radio Announces Monday, December 21st Modern Country Lineup",
     "topic": "Our County Country Radio",

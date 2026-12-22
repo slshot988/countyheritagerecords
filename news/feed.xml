@@ -6,7 +6,16 @@
     <atom:link href="https://www.countyheritagerecords.com/news/feed.xml" rel="self" type="application/rss+xml" />
     <description>Official news, artist stories, and editorial features from County Heritage Records.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 11 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Your Next 100 Listeners Are Waiting on a Spin Cycle</title>
+      <link>https://www.countyheritagerecords.com/news/your-next-100-listeners-are-waiting/</link>
+      <guid isPermaLink="true">https://www.countyheritagerecords.com/news/your-next-100-listeners-are-waiting/</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Music Marketing</category>
+      <description>Tired of fighting algorithms? Learn how indie artists can use low-cost QR code flyers on local bulletin boards to reach 100 real listeners with zero ad spend.</description>
+      <media:content url="https://www.countyheritagerecords.com/news/images/your-next-100-listeners-are-waiting-banner-20861.jpg" medium="image" width="1280" height="720" />
+    </item>
     <item>
       <title>Why Is Facebook Showing an Old Link Preview? (And How to Fix It)</title>
       <link>https://www.countyheritagerecords.com/news/linkpreviewrefresh/</link>
