@@ -810,6 +810,36 @@ body {
     max-width: calc((100% - 48px) / 3);
 }
 
+/* Peek-ahead sizing when a carousel has extra cards to scroll */
+.chr-shelf-track.is-scrollable > .news-article-card,
+.chr-shelf-track.is-scrollable > .square-card {
+    flex: 0 0 calc((100% - 24px) / 2.15);
+    max-width: calc((100% - 24px) / 2.15);
+}
+
+.chr-shelf-carousel[data-per-view-desktop="3"] .chr-shelf-track.is-scrollable > .square-card,
+.chr-shelf-carousel[data-per-view-desktop="3"] .chr-shelf-track.is-scrollable > .news-article-card {
+    flex: 0 0 calc((100% - 48px) / 3.15);
+    max-width: calc((100% - 48px) / 3.15);
+}
+
+@keyframes chr-shelf-nudge {
+    0% { transform: translateX(0); }
+    45% { transform: translateX(-34px); }
+    78% { transform: translateX(4px); }
+    100% { transform: translateX(0); }
+}
+
+.chr-shelf-track.is-nudging {
+    animation: chr-shelf-nudge 0.72s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chr-shelf-track.is-nudging {
+        animation: none;
+    }
+}
+
 .chr-shelf-track > .news-coming-soon {
     flex: 0 0 100%;
     max-width: 100%;
@@ -894,6 +924,15 @@ body {
         flex: 0 0 100%;
         max-width: 100%;
         scroll-snap-align: center;
+    }
+
+    .chr-shelf-track.is-scrollable > .news-article-card,
+    .chr-shelf-track.is-scrollable > .square-card,
+    .chr-shelf-carousel[data-per-view-desktop="3"] .chr-shelf-track.is-scrollable > .square-card,
+    .chr-shelf-carousel[data-per-view-desktop="3"] .chr-shelf-track.is-scrollable > .news-article-card {
+        flex: 0 0 85%;
+        max-width: 85%;
+        scroll-snap-align: start;
     }
 
     .chr-shelf-arrow {

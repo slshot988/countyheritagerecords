@@ -22,7 +22,7 @@
     <meta name="twitter:image" content="https://www.countyheritagerecords.com/images/og-home.jpg">
 
     <!-- Stylesheet & Font Awesome -->
-    <link rel="stylesheet" href="/style.css?v=20261221">
+    <link rel="stylesheet" href="/style.css?v=20261221b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <!-- Google tag (gtag.js) -->
@@ -448,9 +448,35 @@
 
         track.classList.toggle('is-centered', cards.length > 0 && cards.length < perView);
         const showControls = cards.length > perView;
+        track.classList.toggle('is-scrollable', showControls);
         prevBtn.classList.toggle('is-hidden', !showControls);
         nextBtn.classList.toggle('is-hidden', !showControls);
         dotsEl.classList.toggle('is-hidden', !showControls);
+
+        if (
+            showControls &&
+            !carouselEl.dataset.nudgeObserved &&
+            !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+            'IntersectionObserver' in window
+        ) {
+            carouselEl.dataset.nudgeObserved = '1';
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    obs.disconnect();
+                    if (carouselEl.dataset.userScrolled === '1' || track.scrollLeft > 4) return;
+                    if (!track.classList.contains('is-scrollable')) return;
+                    setTimeout(() => {
+                        if (carouselEl.dataset.userScrolled === '1' || track.scrollLeft > 4) return;
+                        track.classList.add('is-nudging');
+                        track.addEventListener('animationend', () => {
+                            track.classList.remove('is-nudging');
+                        }, { once: true });
+                    }, 220);
+                });
+            }, { threshold: 0.35 });
+            obs.observe(carouselEl);
+        }
 
         if (!showControls) {
             dotsEl.innerHTML = '';
@@ -516,7 +542,12 @@
                 });
             });
             track.addEventListener('scroll', () => {
+                if (track.scrollLeft > 4) carouselEl.dataset.userScrolled = '1';
                 window.requestAnimationFrame(updateDots);
+            }, { passive: true });
+            track.addEventListener('touchstart', () => {
+                carouselEl.dataset.userScrolled = '1';
+                track.classList.remove('is-nudging');
             }, { passive: true });
         }
 

@@ -330,6 +330,22 @@
                 box-sizing: border-box;
                 overflow: hidden;
             }
+            .chr-rm-track.is-scrollable .chr-rm-card {
+                flex: 0 0 calc((100% - 24px) / 2.15);
+                max-width: calc((100% - 24px) / 2.15);
+            }
+            @keyframes chr-rm-nudge {
+                0% { transform: translateX(0); }
+                45% { transform: translateX(-34px); }
+                78% { transform: translateX(4px); }
+                100% { transform: translateX(0); }
+            }
+            .chr-rm-track.is-nudging {
+                animation: chr-rm-nudge 0.72s ease-in-out;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .chr-rm-track.is-nudging { animation: none; }
+            }
             .chr-rm-card:hover {
                 transform: translateY(-2px);
                 border-color: #1f4378;
@@ -468,6 +484,11 @@
                     flex: 0 0 100%;
                     max-width: 100%;
                     scroll-snap-align: center;
+                }
+                .chr-rm-track.is-scrollable .chr-rm-card {
+                    flex: 0 0 85%;
+                    max-width: 85%;
+                    scroll-snap-align: start;
                 }
                 .chr-rm-arrow { width: 34px; height: 34px; top: 34%; }
                 .chr-rm-prev { left: 6px; }
@@ -617,6 +638,7 @@
                 const totalPages = Math.max(1, Math.ceil(slots.length / perView));
                 track.classList.toggle('is-centered', slots.length < perView);
                 const show = slots.length > perView;
+                track.classList.toggle('is-scrollable', show);
                 prevBtn.classList.toggle('is-hidden', !show);
                 nextBtn.classList.toggle('is-hidden', !show);
                 dotsEl.classList.toggle('is-hidden', !show);
@@ -653,9 +675,38 @@
                 const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
                 track.scrollTo({ left: count <= 1 ? 0 : (target / (count - 1)) * maxScroll, behavior: 'smooth' });
             });
-            track.addEventListener('scroll', () => window.requestAnimationFrame(updateRmDots), { passive: true });
+            let rmUserScrolled = false;
+            track.addEventListener('scroll', () => {
+                if (track.scrollLeft > 4) rmUserScrolled = true;
+                window.requestAnimationFrame(updateRmDots);
+            }, { passive: true });
+            track.addEventListener('touchstart', () => {
+                rmUserScrolled = true;
+                track.classList.remove('is-nudging');
+            }, { passive: true });
             window.addEventListener('resize', updateRmControls);
             updateRmControls();
+
+            if (
+                !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+                'IntersectionObserver' in window
+            ) {
+                const rmObs = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (!entry.isIntersecting) return;
+                        rmObs.disconnect();
+                        if (rmUserScrolled || track.scrollLeft > 4 || !track.classList.contains('is-scrollable')) return;
+                        setTimeout(() => {
+                            if (rmUserScrolled || track.scrollLeft > 4) return;
+                            track.classList.add('is-nudging');
+                            track.addEventListener('animationend', () => {
+                                track.classList.remove('is-nudging');
+                            }, { once: true });
+                        }, 220);
+                    });
+                }, { threshold: 0.35 });
+                rmObs.observe(section);
+            }
         } catch (err) {
             console.warn('READ MORE carousel skipped:', err);
         }
