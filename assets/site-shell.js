@@ -53,28 +53,28 @@
             {
                 drawerLabel: 'All Artists',
                 footerLabel: 'All Artists',
-                href: '/chr-artists/',
+                href: '/chr-artists',
                 showInDrawer: true,
                 showInFooter: true
             },
             {
                 drawerLabel: 'Albums/EPs',
                 footerLabel: 'Albums/EPs',
-                href: '/chr-albums/',
+                href: '/chr-albums',
                 showInDrawer: true,
                 showInFooter: true
             },
             {
                 drawerLabel: 'Music',
                 footerLabel: 'Music',
-                href: '/chr-music/',
+                href: '/chr-music',
                 showInDrawer: true,
                 showInFooter: true
             },
             {
                 drawerLabel: 'News',
                 footerLabel: 'News',
-                href: '/news/',
+                href: '/news',
                 showInDrawer: true,
                 showInFooter: true
             },

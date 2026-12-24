@@ -9,5 +9,8 @@ Disallow: /ourcountyline/
 Disallow: /shawcreek/
 Disallow: /daletcunningham/
 Disallow: /amitylancaster/
+Disallow: /cdn-cgi/
 
 Sitemap: https://www.countyheritagerecords.com/sitemap.xml
+Sitemap: https://www.countyheritagerecords.com/catalog-sitemap.xml
+Sitemap: https://www.countyheritagerecords.com/news-sitemap.xml
