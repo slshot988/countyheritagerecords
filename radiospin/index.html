@@ -1594,7 +1594,7 @@
     }
 
     // Form Submission
-    const form = document.getElementById('radiospinForm');
+    const form = document.getElementById('radiospinForm'); let radiospinSubmitTracked = false;
     const errorBanner = document.getElementById('formErrorBanner');
     const submitBtn = document.getElementById('submitBtn');
     const receiptBox = document.getElementById('submissionReceipt');
@@ -1829,6 +1829,7 @@
             }
 
             const mins = Math.floor(durationSeconds / 60);
+            if (!radiospinSubmitTracked && typeof window.gtag === 'function') { radiospinSubmitTracked = true; window.gtag('event', 'radiospin_submit', { form_name: 'radiospin_airplay_submission', artist_name: artistName.slice(0, 100), song_title: songTitle.slice(0, 100), page_type: 'radiospin' }); }
             const secs = durationSeconds % 60;
             const formattedRuntime = `${mins}:${String(secs).padStart(2, '0')}`;
 
@@ -1872,7 +1873,7 @@
         }
     });
 
-    submitAnotherBtn.addEventListener('click', () => {
+    submitAnotherBtn.addEventListener('click', () => { radiospinSubmitTracked = false;
         form.reset();
         songTypeInput.value = 'ai_audio_human_lyrics';
         renderDisclosureCards();
